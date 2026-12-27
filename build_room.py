@@ -396,21 +396,27 @@ group('HALLN')
 DZ = 2.42
 # fitted L-shaped workstation. The main run is written as if on the left wall (x = depth, y = along), then turned onto the partition below
 TURN = set(cur.objects)
-mat('lam', '#ece7dc', .36); T = DZ+.1; U0, U1 = 4.14, 11.34
+mat('lam', '#ece7dc', .36); mat('char', '#2b2c32', .5)
+for n, c in (('rgb1', '#8a3cff'), ('rgb2', '#1fa8ff'), ('rgb3', '#ff3d9a')): mat(n, '#08080c', .4, em=c, es=2.2)   # colour-changing strips: the viewer animates them and adds their glow
+def deskmat():
+    n = noise(512, 512, 1.9, 21); n = (n-n.min())/(n.max()-n.min()); x = np.linspace(0, 1, 512)[None, :, None]; a = hexc('#1a1a22')*(1-x)+hexc('#22203a')*x
+    k = np.clip(1-np.abs((n*11) % 1-.5)*14, 0, 1)[..., None]; return a*(1-k*.6)+hexc('#6f63b8')*k*.6
+mat('dmat', tex=deskmat(), r=.9, tile=3); T = DZ+.1; U0, U1 = 4.14, 11.34
 def pull(x, y, z, l, ax='z'):   # slim brass handle on a front that faces +x
     box('Handle', x, x+.05, *((y-.02, y+.02, z-l/2, z+l/2) if ax == 'z' else (y-l/2, y+l/2, z-.02, z+.02)), 'brass', .008)
 box('Workstation top', 0, 2.3, U0, U1, DZ-.04, T, 'walnut', .012)
 boxes('Workstation carcass', [(0, 1.25, U0, U0+.08, T, 8.96), (0, 1.25, U1-.08, U1, T, 8.96), (0, 1.25, U0+.08, U1-.08, 5.12, 5.2), (0, 1.25, U0+.08, U1-.08, 6.3, 6.38), (0, 1.25, U0+.08, U1-.08, 8.88, 8.96), (0, 1.2, 6.5, 6.56, 5.2, 6.3), (0, 1.2, 8.92, 8.98, 5.2, 6.3)], 'walnut', bev=.006)
 boxes('Workstation back', [(.0, .05, U0+.08+i*.2, U0+.08+i*.2+.19, T, 5.12) for i in range(35)], 'walnut', bev=.008); box('Shelf back', 0, .04, U0+.08, U1-.08, 5.2, 6.3, 'walnut')
 W3 = (U1-U0-.16)/6
-boxes('Upper shutters', [(1.2, 1.27, U0+.08+i*W3+.008, U0+.08+(i+1)*W3-.008, 6.39, 8.87) for i in range(6)], 'lam', bev=.008); box('Upper cabinet', .05, 1.2, U0+.08, U1-.08, 6.38, 8.88, 'lam')
+boxes('Upper shutters', [(1.2, 1.27, U0+.08+i*W3+.008, U0+.08+(i+1)*W3-.008, 6.39, 8.87) for i in range(6)], 'char', bev=.008); box('Upper cabinet', .05, 1.2, U0+.08, U1-.08, 6.38, 8.88, 'char')
 for i in range(6): pull(1.27, U0+.08+(i+(.9 if i % 2 == 0 else .1))*W3, 6.85, .6)
-box('Task light', .55, .65, U0+.2, U1-.2, 5.09, 5.12, 'led'); box('Shelf light', .1, .16, U0+.2, U1-.2, 6.26, 6.3, 'led')
+box('Task light', .55, .65, U0+.2, U1-.2, 5.09, 5.12, 'rgb1'); box('Shelf light', .1, .16, U0+.2, U1-.2, 6.26, 6.3, 'rgb3')
+box('Desk edge light', 2.21, 2.25, U0+2.1, U1-.1, DZ-.075, DZ-.045, 'rgb2'); box('Monitor back light', .6, .62, 7.6, 9.8, T+.85, T+1.85, 'rgb1')
 # base: drawers and an open bay for the PC
 boxes('Base carcass', [(.05, 2.15, 9.92, 9.98, .3, DZ-.04), (.05, 2.15, 10.64, 10.7, .3, DZ-.04), (.05, 2.15, U1-.06, U1, .3, DZ-.04), (.05, 2.15, 9.98, U1-.06, .3, .36), (.05, .1, 9.98, U1, .36, DZ-.04)], 'walnut', bev=.006); box('Base plinth', .1, 2.0, 9.98, U1-.04, 0, .3, 'black')
-boxes('Drawer fronts', [(2.12, 2.18, 9.93, 10.69, z+.01, z+.66) for z in (.32, .99, 1.66)], 'lam', bev=.008); [pull(2.18, 10.31, z, .4, 'y') for z in (.82, 1.49, 2.16)]
+boxes('Drawer fronts', [(2.12, 2.18, 9.93, 10.69, z+.01, z+.66) for z in (.32, .99, 1.66)], 'char', bev=.008); [pull(2.18, 10.31, z, .4, 'y') for z in (.82, 1.49, 2.16)]
 box('Cable tray', .25, .65, 7.4, 9.8, 1.95, 2.15, 'black')
-box('Desk mat', 1.15, 2.4, 7.2, 10.1, T, T+.015, 'green')
+box('Desk mat', 1.15, 2.4, 7.2, 10.1, T, T+.015, 'dmat')
 screen('34in ultrawide monitor', .72, 8.7, T+1.35, 2.66, 1.15, 'code1', 0)
 tube('Monitor arm', (.3, 8.7, T), (.3, 8.7, T+1.25), .06, 'metal'); tube('Monitor arm', (.3, 8.7, T+1.25), (.68, 8.7, T+1.35), .06, 'metal'); cyl('Monitor arm clamp', .3, 8.7, .17, T, T+.06, 'metal')
 screen('24in vertical monitor', .98, 10.52, T+1.3, 1.02, 1.8, 'code2', -26)
@@ -424,6 +430,7 @@ def laptop(lx, ly, rz):
     b('Laptop base', 0, 0, .38, .58, T+.38, T+.43, 'alu', .015); b('Laptop keyboard', -.08, 0, .17, .5, T+.431, T+.437, 'black'); b('Laptop trackpad', .23, 0, .1, .17, T+.431, T+.436, 'metal')
     screen('Laptop display', *at(-.42, 0), T+.82, 1.12, .72, 'code3', rz)
 # keyboard, mouse, accessories
+box('Keyboard glow', 1.525, 2.025, 7.975, 9.275, T+.016, T+.032, 'rgb2', .005); box('Mouse glow', 1.6, 1.99, 9.485, 9.715, T+.016, T+.028, 'rgb3', .005)
 box('Mechanical keyboard', 1.55, 2.0, 8.0, 9.25, T+.015, T+.08, 'black', .02)
 boxes('Keycaps', [(1.58+r*.078, 1.645+r*.078, 8.03+k*.08, 8.095+k*.08, T+.08, T+.115) for r in range(5) for k in range(15) if not (r == 4 and 4 <= k <= 9)]+[(1.892, 1.957, 8.35, 8.815, T+.08, T+.115)], 'keys')
 soft('Mouse', 1.62, 1.97, 9.5, 9.7, T+.01, T+.13, 'black', .7); None
@@ -434,9 +441,17 @@ cyl('Headphone stand', 1.4, 10.78, .17, T, T+.03, 'walnut'); tube('Headphone sta
 for a in range(8):
     p = [(1.4+.27*math.cos(math.pi*(k)/8), 10.78, T+.62+.27*math.sin(math.pi*(k)/8)) for k in (a, a+1)]; tube('Headphone band', *p, .03, 'black', 8)
 for d in (-.27, .27): soft('Headphone cup', 1.4+d-.07, 1.4+d+.07, 10.62, 10.94, T+.42, T+.76, 'black', .7)
-box('LED strip', .06, .1, 4.3, 11.2, T+.03, T+.09, 'led')
+box('LED strip', .06, .1, 4.3, 11.2, T+.03, T+.09, 'rgb1')
 # under desk
-box('PC tower', .3, 1.75, 10.8, 11.17, .38, 1.95, 'black', .03); box('PC glass light', .5, 1.5, 10.785, 10.8, .6, 1.75, 'led'); box('PC front light', 1.752, 1.76, 10.96, 11.0, .6, 1.7, 'led'); box('UPS inverter', .25, 1.1, 4.4, 4.8, 0, .75, 'mesh', .03)
+box('UPS inverter', .3, 1.5, 10.8, 11.17, .38, 1.35, 'mesh', .03); box('UPS light', 1.5, 1.507, 10.96, 11.0, 1.1, 1.14, 'rgb2')
+# glass-sided PC on the desk, in the corner: its lit side faces the chair
+a, b, PT = .25, 1.65, T+1.5
+boxes('PC case', [(a, b, 4.36, 4.4, T+.04, PT), (a, b, 4.36, 5.02, PT-.05, PT), (a, b, 4.36, 5.02, T+.04, T+.12), (b-.05, b, 4.36, 5.02, T+.04, PT), (a, a+.05, 4.36, 5.02, T+.04, PT)], 'black', bev=.006); boxes('PC feet', [(x, x+.1, 4.4, 4.98, T, T+.04) for x in (a+.1, b-.2)], 'black')
+box('PC mainboard', a+.1, 1.02, 4.4, 4.43, T+.25, PT-.12, 'char'); box('PC graphics card', a+.08, 1.0, 4.45, 4.85, T+.42, T+.56, 'mesh', .01); box('PC card light', a+.1, .98, 4.851, 4.862, T+.47, T+.5, 'rgb3')
+boxes('PC memory light', [(.86+i*.045, .88+i*.045, 4.44, 4.56, T+.8, T+1.16) for i in range(4)], 'rgb1')
+for x, z, R0, m in ((1.32, T+.33, .185, 'rgb2'), (1.32, T+.76, .185, 'rgb1'), (1.32, T+1.19, .185, 'rgb3'), (.62, T+.98, .17, 'rgb2')):
+    o = lathe('PC fan ring', 0, 0, [(R0-.03, 0), (R0, 0), (R0, .03), (R0-.03, .03), (R0-.03, 0)], m, 32); o.location = (x*F, 4.9*F, z*F); o.rotation_euler = (-math.pi/2, 0, 0)
+    o = lathe('PC fan', 0, 0, [(0, 0), (R0-.04, 0), (R0-.04, .015), (0, .015)], 'mesh', 24); o.location = (x*F, 4.89*F, z*F); o.rotation_euler = (-math.pi/2, 0, 0)
 # open shelf: books, plants, router
 books(.15, .75, 4.4, 5.3, 5.2, 'y', 8); asset('ceramic_vase_03', .6, 5.95, 5.2, 0, .75); asset('book_encyclopedia_set_01', .5, 6.7, 5.2, 90, 1, [('book', .22)], only=['book0', 'book10', 'book11', 'book12']); books(.15, .75, 7.75, 8.4, 5.2, 'y', 5); asset('potted_plant_04', .6, 9.4, 5.2, 0, .8); books(.15, .75, 9.85, 10.55, 5.2, 'y', 6)
 box('Wi-Fi router', .3, .65, 10.72, 11.2, 5.2, 5.3, 'white', .02); [tube('Router antenna', (.33, y, 5.25), (.33, y, 5.85), .02, 'white', 6) for y in (10.78, 11.14)]
@@ -445,7 +460,7 @@ cx, cy = 3.25, 8.65
 for i in range(5):
     a = 2*math.pi*i/5+.3; e = (cx+.95*math.cos(a), cy+.95*math.sin(a)); tube('Chair base', (cx, cy, .35), (*e, .22), .06, 'black'); soft('Chair castor', e[0]-.1, e[0]+.1, e[1]-.1, e[1]+.1, 0, .2, 'mesh', .9, nu=12, nv=8)
 tube('Chair gas lift', (cx, cy, .3), (cx, cy, 1.35), .09, 'metal'); soft('Chair seat', cx-.85, cx+.8, cy-.85, cy+.85, 1.35, 1.75, 'mesh', .4)
-soft('Chair mesh back', cx+.78, cx+.98, cy-.8, cy+.8, 1.95, 3.95, 'mesh', .35, 0, 9); soft('Chair lumbar', cx+.68, cx+.85, cy-.6, cy+.6, 2.1, 2.6, 'green', .4); soft('Chair headrest', cx+1.0, cx+1.2, cy-.45, cy+.45, 4.05, 4.55, 'mesh', .45)
+soft('Chair mesh back', cx+.78, cx+.98, cy-.8, cy+.8, 1.95, 3.95, 'mesh', .35, 0, 9); soft('Chair lumbar', cx+.68, cx+.85, cy-.6, cy+.6, 2.1, 2.6, 'char', .4); soft('Chair headrest', cx+1.0, cx+1.2, cy-.45, cy+.45, 4.05, 4.55, 'mesh', .45)
 tube('Chair spine', (cx+.2, cy, 1.4), (cx+.95, cy, 2.0), .08, 'black'); tube('Chair spine', (cx+.95, cy, 2.0), (cx+1.18, cy, 4.2), .07, 'black')
 for d in (-1, 1): tube('Chair arm post', (cx+.2, cy+d*.88, 1.5), (cx+.2, cy+d*.95, 2.25), .06, 'black'); box('Chair arm pad', cx-.4, cx+.45, cy+d*.95-.14, cy+d*.95+.14, 2.23, 2.33, 'mesh', .04)
 # turn the main run onto the partition: depth now runs down from y = 11.5, along becomes x
@@ -455,9 +470,13 @@ for o in set(cur.objects)-TURN: o.matrix_world = M @ o.matrix_world
 Y0, YC = 6.5, 9.2; box('Wing top', 0, 2.0, Y0, YC, DZ-.04, T, 'walnut', .012); box('Wing back', .02, .06, Y0+.1, YC, .3, DZ-.04, 'walnut')
 boxes('Wing fluted end', [(.03+i*.16, .03+i*.16+.13, Y0+.02, Y0+.1, .06, DZ-.04) for i in range(12)], 'walnut', bev=.02); box('Wing end backing', .03, 1.95, Y0+.08, Y0+.13, 0, DZ-.04, 'walnut')
 box('Wing drawer box', .05, 1.88, Y0+.13, 7.5, .3, DZ-.04, 'walnut', .006); box('Wing plinth', .1, 1.75, Y0+.13, 7.48, 0, .3, 'black')
-boxes('Wing drawer fronts', [(1.88, 1.94, Y0+.14, 7.49, z+.01, z+.66) for z in (.32, .99, 1.66)], 'lam', bev=.008); [pull(1.94, 7.06, z, .42, 'y') for z in (.82, 1.49, 2.16)]
+boxes('Wing drawer fronts', [(1.88, 1.94, Y0+.14, 7.49, z+.01, z+.66) for z in (.32, .99, 1.66)], 'char', bev=.008); [pull(1.94, 7.06, z, .42, 'y') for z in (.82, 1.49, 2.16)]
 laptop(1.0, 8.35, 0); box('Writing pad', .75, 1.5, 6.75, 7.45, T, T+.05, 'bk0', .01, 8); tube('Pen', (.95, 6.95, T+.07), (1.3, 7.2, T+.07), .02, 'brass', 8)
-asset('desk_lamp_arm_01', .4, 7.25, T, 60, .8); lathe('Pen cup', .35, 6.8, [(0, T), (.13, T), (.13, T+.35), (.11, T+.35), (.11, T+.03), (0, T+.03)], 'terra'); [tube('Pencil', (.35+dx, 6.8, T+.05), (.35+dx*2.2, 6.8+dx*.6, T+.56), .014, m, 6) for dx, m in ((-.05, 'brass'), (.0, 'black'), (.05, 'green'))]
+asset('potted_plant_04', .45, 7.3, T, 0, .75)
+for k, (hy, hz) in enumerate(((7.2, 6.0), (7.98, 6.0), (8.76, 6.0), (7.59, 6.675), (8.37, 6.675), (7.98, 7.35))):   # hexagon light panels above the laptop side
+    for nm, R0, d0, m in (('Hex panel', .425, .0, 'white'), ('Hex light', .4, .04, 'rgb%d' % (k % 3+1))):
+        o = lathe(nm, 0, 0, [(0, 0), (R0, 0), (R0, .04), (0, .04)], m, 6); o.location = (d0*F, hy*F, hz*F); o.rotation_euler = (0, math.pi/2, 0)
+lathe('Pen cup', .35, 6.8, [(0, T), (.13, T), (.13, T+.35), (.11, T+.35), (.11, T+.03), (0, T+.03)], 'terra'); [tube('Pencil', (.35+dx, 6.8, T+.05), (.35+dx*2.2, 6.8+dx*.6, T+.56), .014, m, 6) for dx, m in ((-.05, 'brass'), (.0, 'black'), (.05, 'green'))]
 asset('wall_clock', 11.8, 11.47, 8.35, 0, .95)
 # sliding door
 box('Sliding track', 7.25, 13.4, 11.3, 11.5, 7.2, 7.4, 'black')
@@ -525,6 +544,24 @@ move(['BATH'], BX, 0); move(['HALLN', 'DOOR_SLIDE', 'BEDH'], 0, YP-11.5); move([
 exec(compile(open(ROOT+'house.py', encoding='utf8').read(), 'house', 'exec'))
 
 # ================= lights & cameras for renders =================
+# ================= outside walls in peach: every wall face that looks at open air, the parking, stairs or void =================
+finish('peach', np.ones((64, 64, 3))*hexc('#f7cfb2'), .9, .9, readimg(f'{ROOT}assets/tex/white_plaster_02/nor.jpg', 512), .35)
+def open_air(x, y):
+    if 34.92 < x < 45.2 and 15 < y < 25: return True
+    return not any(a <= x <= b and c <= y <= d for a, b, c, d in ((-.5, 14.5, -.5, 25.5), (14.5, 20.2, WY, 25.5), (19.72, 45.2, -.5, 10.67), (23.87, 45.2, 10.67, 14.67), (19.72, 45.2, 14.67, 25.5)))
+bpy.context.view_layer.update(); PEACH = []
+for o in bpy.data.objects:
+    if o.type != 'MESH' or o.name.startswith(('Hall inner wall', 'Partition')) or [s.material for s in o.material_slots] != [MAT['wall'][0]]: continue
+    q = o.matrix_world; hits = []
+    for p in o.data.polygons:
+        nn = q.to_3x3() @ p.normal
+        if abs(nn.z) > .5 or len(p.vertices) != 4: continue
+        v = [q @ o.data.vertices[i].co/F for i in p.vertices]; pts = [(v[0]*(1-s)+v[1]*s)*(1-t)+(v[3]*(1-s)+v[2]*s)*t+nn.normalized()*.12 for s in (.02, .15, .3, .5, .7, .85, .98) for t in (.02, .15, .3, .5, .7, .85, .98)]
+        if any(open_air(k.x, k.y) for k in pts): hits.append(p.index)
+    if hits:
+        if o.data.users > 1: o.data = o.data.copy()
+        o.data.materials.append(MAT['peach'][0]); PEACH.append(o.name)
+        for i in hits: o.data.polygons[i].material_index = 1
 group('RIG')
 def area(n, x, y, z, sx, sy, w, col=(1, .86, .7)):
     d = bpy.data.lights.new(n, 'AREA'); d.shape = 'RECTANGLE'; d.size = sx*F; d.size_y = sy*F; d.energy = w; d.color = col; o = bpy.data.objects.new(n, d); o.location = (x*F, y*F, z*F); o.visible_camera = o.visible_glossy = False; cur.objects.link(o); return o

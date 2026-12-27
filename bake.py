@@ -63,6 +63,7 @@ def setup(cfg, eve):
             o.hide_render = not eve and o.name.startswith('O '); o.data.energy = o['e']*(1 if eve else .55)
     bg = next(n for n in bpy.context.scene.world.node_tree.nodes if n.type == 'BACKGROUND'); bg.inputs[1].default_value = .012 if eve else .6
     for n in ('glow', 'led'): next(x for x in bpy.data.materials[n].node_tree.nodes if x.type == 'BSDF_PRINCIPLED').inputs['Emission Strength'].default_value = {'glow': 6, 'led': 5}[n]*(1 if eve else .6)
+    for n in ('rgb1', 'rgb2', 'rgb3'): next(x for x in bpy.data.materials[n].node_tree.nodes if x.type == 'BSDF_PRINCIPLED').inputs['Emission Strength'].default_value = 0   # their colours change, so the viewer adds this glow live
     next(x for x in bpy.data.materials['outside'].node_tree.nodes if x.type == 'BSDF_PRINCIPLED').inputs['Emission Strength'].default_value = .02 if eve else 1.6
 def srgb(a): return np.where(a <= .0031308, a*12.92, 1.055*np.power(np.maximum(a, 1e-9), 1/2.4)-.055)
 def fill(a, m):
