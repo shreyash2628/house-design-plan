@@ -544,24 +544,6 @@ move(['BATH'], BX, 0); move(['HALLN', 'DOOR_SLIDE', 'BEDH'], 0, YP-11.5); move([
 exec(compile(open(ROOT+'house.py', encoding='utf8').read(), 'house', 'exec'))
 
 # ================= lights & cameras for renders =================
-# ================= outside walls in peach: every wall face that looks at open air, the parking, stairs or void =================
-finish('peach', np.ones((64, 64, 3))*hexc('#f7cfb2'), .9, .9, readimg(f'{ROOT}assets/tex/white_plaster_02/nor.jpg', 512), .35)
-def open_air(x, y):
-    if 34.92 < x < 45.2 and 15 < y < 25: return True
-    return not any(a <= x <= b and c <= y <= d for a, b, c, d in ((-.5, 14.5, -.5, 25.5), (14.5, 20.2, WY, 25.5), (19.72, 45.2, -.5, 10.67), (23.87, 45.2, 10.67, 14.67), (19.72, 45.2, 14.67, 25.5)))
-bpy.context.view_layer.update(); PEACH = []
-for o in bpy.data.objects:
-    if o.type != 'MESH' or o.name.startswith(('Hall inner wall', 'Partition')) or [s.material for s in o.material_slots] != [MAT['wall'][0]]: continue
-    q = o.matrix_world; hits = []
-    for p in o.data.polygons:
-        nn = q.to_3x3() @ p.normal
-        if abs(nn.z) > .5 or len(p.vertices) != 4: continue
-        v = [q @ o.data.vertices[i].co/F for i in p.vertices]; pts = [(v[0]*(1-s)+v[1]*s)*(1-t)+(v[3]*(1-s)+v[2]*s)*t+nn.normalized()*.12 for s in (.02, .15, .3, .5, .7, .85, .98) for t in (.02, .15, .3, .5, .7, .85, .98)]
-        if any(open_air(k.x, k.y) for k in pts): hits.append(p.index)
-    if hits:
-        if o.data.users > 1: o.data = o.data.copy()
-        o.data.materials.append(MAT['peach'][0]); PEACH.append(o.name)
-        for i in hits: o.data.polygons[i].material_index = 1
 group('RIG')
 def area(n, x, y, z, sx, sy, w, col=(1, .86, .7)):
     d = bpy.data.lights.new(n, 'AREA'); d.shape = 'RECTANGLE'; d.size = sx*F; d.size_y = sy*F; d.energy = w; d.color = col; o = bpy.data.objects.new(n, d); o.location = (x*F, y*F, z*F); o.visible_camera = o.visible_glossy = False; cur.objects.link(o); return o
