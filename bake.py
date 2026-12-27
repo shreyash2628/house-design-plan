@@ -152,7 +152,7 @@ def start(R, cfgs, samples=160, probe=True):
                 q = np.empty(N*N*4, np.float32); im.pixels.foreach_get(q); lit = float((q.reshape(-1, 4)[:, :3].sum(1) > 0).mean()); st['lit_'+k[1]] = lit
                 if lit < .2: raise RuntimeError(f'{k[1]} bake is mostly empty: {lit:.2f}')
             elif k[0] == 'save': st['scale'][k[1]], st['mean_'+k[1]] = finish(im, f'{R}web_next/light/lm_{k[1]}.jpg')
-            else: probes(R, k[1][2:], {'hall': (8.6, 7.4, 4.6), 'bed': (9.6, 19.6, 4.6), 'bath': (16.2, 20.4, 4.6), 'phall': (38.8, 10.2, 4.6), 'pkit': (31.8, 6.4, 4.6), 'pbed': (27.8, 18.3, 4.6), 'pbath': (26.8, 12.6, 4.6), 'out': (-5, 9, 6)})
+            else: probes(R, k[1][2:], {'hall': (8.6, 7.4, 4.6), 'bed': (9.6, 19.6, 4.6), 'bath': (16.2, 20.4, 4.6), 'phall': (38.8, 10.2, 4.6), 'pkit': (32.0, 5.4, 4.6), 'pbed': (27.8, 16.6, 4.6), 'pbath': (25.6, 8.3, 4.6), 'out': (-5, 9, 6)})
             st['done'].append([str(k), round(time.time()-st['t0'], 1)])
         except Exception as e: st['error'] = repr(e); Q.clear()
         if not Q: st['finished'] = True; json.dump(st['scale'], open(R+'web_next/light/scale.json', 'w'))

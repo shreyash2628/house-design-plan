@@ -366,14 +366,21 @@ group('DOOR_MAIN')
 box('Main door leaf', 13.55, 13.7, .06, 3.2, .03, 6.88, 'walnut', .01); tube('Door handle', (13.5, 2.9, 3.4), (13.5, 2.9, 4), .04, 'brass'); tube('Door handle in', (13.75, 2.9, 3.4), (13.75, 2.9, 4), .04, 'brass')
 group('HALLS')
 box('Rug', 2.4, 8.4, 2.0, 7.3, 0, .07, 'rug', .03)
-X0, X1 = 2.3, 8.3
-box('Sofa base', X0+.1, X1-.1, .3, 3.05, .42, .95, 'sofa', .09); box('Sofa back frame', X0+.1, X1-.1, .2, .75, .42, 2.35, 'sofa', .16)
-for a in (X0, X1-.62): box('Sofa arm', a, a+.62, .2, 3.12, .42, 1.98, 'sofa', .2)
-for k, a in enumerate((X0+1.81, X1-1.81)):
-    sim('Sofa seat cushion', 'seat', 'sofa', (a, 2.0, 1.2), (0, 0, 180*k), (1.0, 1.02, .8)); sim('Sofa back cushion', 'back', 'sofa', (a, 1.02, 2.05), (76, 0, 180), (1.0-.02*k, 1, .85))
-sim('Cushion', 'square', 'terra', (3.35, 1.55, 2.0), (68, 0, 194)); sim('Cushion', 'square', 'cream', (7.2, 1.5, 2.0), (68, 0, 168)); sim('Cushion', 'square', 'mustard', (6.55, 1.72, 1.92), (62, 0, 176), (.85, .85, .9))
-boxes('Sofa legs', [(a, a+.13, b, b+.13, 0, .43) for a in (2.55, 7.92) for b in (.5, 2.75)], 'walnut', bev=.02)
-group('TABLE'); asset('coffee_table_round_01', 5.6, 5.3, .07, 0, .6); TT = .07+1.19*.6/.74; asset('ceramic_vase_01', 5.95, 5.6, TT, 0, .55); box('Magazine', 4.85, 5.5, 4.85, 5.35, TT+.005, TT+.04, 'bk1', 0, 15); box('Magazine', 4.9, 5.45, 4.9, 5.35, TT+.04, TT+.07, 'paper', 0, 28)
+# sofa bed: two sections sit inside the base; the viewer slides them out and lifts them level with the seat
+X0, X1, AR = 2.3, 8.3, .35
+box('Sofa base', X0+.05, X1-.05, .3, 3.05, .3, .97, 'sofa', .06); box('Sofa back frame', X0+.05, X1-.05, .2, .75, .3, 2.4, 'sofa', .14)
+for a in (X0, X1-AR): box('Sofa arm', a, a+AR, .2, 3.1, .3, 2.0, 'sofa', .13)
+for k, a in enumerate((3.975, 6.625)): box('Sofa seat pad', a-1.32, a+1.32, .7, 3.06, .95, 1.5, 'sofa', .12); sim('Sofa back cushion', 'back', 'sofa', (a, 1.02, 2.1), (76, 0, 180), (1.1-.02*k, 1, .85))
+box('Sofa pull handle', 4.6, 6.0, 3.05, 3.09, .55, .68, 'walnut', .015)
+sim('Cushion', 'square', 'terra', (3.3, 1.55, 2.0), (68, 0, 194)); sim('Cushion', 'square', 'cream', (7.35, 1.5, 2.0), (68, 0, 168))
+boxes('Sofa legs', [(a, a+.13, b, b+.13, 0, .33) for a in (2.55, 7.92) for b in (.5, 2.75)], 'walnut', bev=.02)
+for g in 'AB':
+    group('DOOR_BED'+g); box('Bed section', 2.72, 7.88, .95, 2.95, .53, .9, 'sofa', .1); box('Bed section frame', 2.78, 7.82, 1.0, 2.9, .45, .55, 'walnut', .01); boxes('Bed section legs', [(a, a+.12, b, b+.12, -.6, .46) for a in (2.95, 7.53) for b in (1.1, 2.65)], 'walnut')
+group('DOOR_BEDC')
+for x in (4.0, 6.6): sim('Bed pillow', 'pillow', 'linen', (x, 1.75, 1.72), (12, 0, 180), (1.05, 1, .8))
+box('Bed throw', 2.66, 7.94, 5.3, 6.9, 1.49, 1.56, 'knit', .03); box('Bed throw fold', 2.66, 7.94, 5.25, 5.75, 1.55, 1.62, 'cream', .03)
+group('DOOR_TABLE')
+asset('coffee_table_round_01', 5.6, 5.3, .07, 0, .6); TT = .07+1.19*.6/.74; asset('ceramic_vase_01', 5.95, 5.6, TT, 0, .55); box('Magazine', 4.85, 5.5, 4.85, 5.35, TT+.005, TT+.04, 'bk1', 0, 15); box('Magazine', 4.9, 5.45, 4.9, 5.35, TT+.04, TT+.07, 'paper', 0, 28)
 cur = bpy.data.collections['HALLS']
 asset('potted_plant_01', 1.2, 1.2, 0, 40, 1.0, [('leaves', .22), ('pebbles', .04), ('pot', .5), ('stem', .4)], nolm=True)
 asset('wicker_basket_01', 9.05, 3.0, 0, 90, 1.25, [('wicker', .5)]); sim('Basket throw', 'square', 'cream', (9.05, 3.0, .42), (8, 0, 20), (.62, .5, .8))
@@ -388,7 +395,7 @@ def rmirror(name, x, y, z, r, rz, fr='oak'):
 rmirror('Entry mirror', 13.98, 5.5, 5.1, 1.05, 180)
 boxes('Coat rail', [(13.92, 14, 7.6, 9.8, 5.6, 5.85)], 'walnut'); [tube('Coat hook', (13.92, 7.85+i*.42, 5.7), (13.75, 7.85+i*.42, 5.75), .03, 'brass') for i in range(5)]
 soft('Laptop backpack', 13.35, 13.92, 8.1, 9.1, 3.9, 5.6, 'bk4', .5)
-group('HALLS_onS'); frame('Art 1', 4.4, .03, 5.6, 1.7, 2.4, 'art1', 90); frame('Art 2', 6.5, .03, 5.6, 1.7, 2.4, 'art2', 90)
+group('HALLS_onS')   # the two stock market prints are hung further down, once their pictures are loaded
 group('HALLS_onW'); curtain('Hall curtain', 'y', .2, .5, 1.25, 2.62, 7.7, 'linen'); curtain('Hall curtain', 'y', .2, 4.35, 5.1, 2.62, 7.7, 'linen'); tube('Curtain rod', (.2, .35, 7.75), (.2, 5.3, 7.75), .05, 'brass')
 
 # ================= HALL, partition side: DEV WORKSTATION + TV (moves with the partition) =================
@@ -401,86 +408,167 @@ for n, c in (('rgb1', '#8a3cff'), ('rgb2', '#1fa8ff'), ('rgb3', '#ff3d9a')): mat
 def deskmat():
     n = noise(512, 512, 1.9, 21); n = (n-n.min())/(n.max()-n.min()); x = np.linspace(0, 1, 512)[None, :, None]; a = hexc('#1a1a22')*(1-x)+hexc('#22203a')*x
     k = np.clip(1-np.abs((n*11) % 1-.5)*14, 0, 1)[..., None]; return a*(1-k*.6)+hexc('#6f63b8')*k*.6
-mat('dmat', tex=deskmat(), r=.9, tile=3); T = DZ+.1; U0, U1 = 4.14, 11.34
+mat('dmat', tex=deskmat(), r=.9, tile=3)
 def pull(x, y, z, l, ax='z'):   # slim brass handle on a front that faces +x
     box('Handle', x, x+.05, *((y-.02, y+.02, z-l/2, z+l/2) if ax == 'z' else (y-l/2, y+l/2, z-.02, z+.02)), 'brass', .008)
-box('Workstation top', 0, 2.3, U0, U1, DZ-.04, T, 'walnut', .012)
-boxes('Workstation carcass', [(0, 1.25, U0, U0+.08, T, 8.96), (0, 1.25, U1-.08, U1, T, 8.96), (0, 1.25, U0+.08, U1-.08, 5.12, 5.2), (0, 1.25, U0+.08, U1-.08, 6.3, 6.38), (0, 1.25, U0+.08, U1-.08, 8.88, 8.96), (0, 1.2, 6.5, 6.56, 5.2, 6.3), (0, 1.2, 8.92, 8.98, 5.2, 6.3)], 'walnut', bev=.006)
-boxes('Workstation back', [(.0, .05, U0+.08+i*.2, U0+.08+i*.2+.19, T, 5.12) for i in range(35)], 'walnut', bev=.008); box('Shelf back', 0, .04, U0+.08, U1-.08, 5.2, 6.3, 'walnut')
-W3 = (U1-U0-.16)/6
-boxes('Upper shutters', [(1.2, 1.27, U0+.08+i*W3+.008, U0+.08+(i+1)*W3-.008, 6.39, 8.87) for i in range(6)], 'char', bev=.008); box('Upper cabinet', .05, 1.2, U0+.08, U1-.08, 6.38, 8.88, 'char')
-for i in range(6): pull(1.27, U0+.08+(i+(.9 if i % 2 == 0 else .1))*W3, 6.85, .6)
-box('Task light', .55, .65, U0+.2, U1-.2, 5.09, 5.12, 'rgb1'); box('Shelf light', .1, .16, U0+.2, U1-.2, 6.26, 6.3, 'rgb3')
-box('Desk edge light', 2.21, 2.25, U0+2.1, U1-.1, DZ-.075, DZ-.045, 'rgb2'); box('Monitor back light', .6, .62, 7.6, 9.8, T+.85, T+1.85, 'rgb1')
-# base: drawers and an open bay for the PC
-boxes('Base carcass', [(.05, 2.15, 9.92, 9.98, .3, DZ-.04), (.05, 2.15, 10.64, 10.7, .3, DZ-.04), (.05, 2.15, U1-.06, U1, .3, DZ-.04), (.05, 2.15, 9.98, U1-.06, .3, .36), (.05, .1, 9.98, U1, .36, DZ-.04)], 'walnut', bev=.006); box('Base plinth', .1, 2.0, 9.98, U1-.04, 0, .3, 'black')
-boxes('Drawer fronts', [(2.12, 2.18, 9.93, 10.69, z+.01, z+.66) for z in (.32, .99, 1.66)], 'char', bev=.008); [pull(2.18, 10.31, z, .4, 'y') for z in (.82, 1.49, 2.16)]
-box('Cable tray', .25, .65, 7.4, 9.8, 1.95, 2.15, 'black')
-box('Desk mat', 1.15, 2.4, 7.2, 10.1, T, T+.015, 'dmat')
-screen('34in ultrawide monitor', .72, 8.7, T+1.35, 2.66, 1.15, 'code1', 0)
-tube('Monitor arm', (.3, 8.7, T), (.3, 8.7, T+1.25), .06, 'metal'); tube('Monitor arm', (.3, 8.7, T+1.25), (.68, 8.7, T+1.35), .06, 'metal'); cyl('Monitor arm clamp', .3, 8.7, .17, T, T+.06, 'metal')
-screen('24in vertical monitor', .98, 10.52, T+1.3, 1.02, 1.8, 'code2', -26)
-tube('Side monitor arm', (.45, 10.62, T), (.45, 10.62, T+1.3), .05, 'metal'); tube('Side monitor arm', (.45, 10.62, T+1.3), (.93, 10.54, T+1.3), .05, 'metal')
-box('Monitor light bar', .74, .86, 7.95, 9.45, T+1.98, T+2.05, 'black', .02); box('Light bar led', .8, .87, 8.0, 9.4, T+1.965, T+1.98, 'glow'); box('Webcam', .68, .8, 8.6, 8.8, T+2.05, T+2.16, 'black', .02)
-# laptop on a slim stand
+def pngtex(f):
+    i = bpy.data.images.load(f'{ROOT}assets/gen/{f}.png'); w_, h_ = i.size; q = np.empty(w_*h_*4, np.float32); i.pixels.foreach_get(q); bpy.data.images.remove(i); return q.reshape(h_, w_, 4)[::-1, :, :3].copy()
+for n, e in (('film', .9), ('ticker', 1.3), ('clock', 1.2), ('poster', None), ('stock1', None), ('stock2', None)): mat(n, tex=pngtex(n), r=.4, em=1 if e else None, es=e or 1)
+mat('leaf', '#3a7a35', .45); mat('leafd', '#2f6b33', .5); mat('moon', tex=np.clip(hexc('#ffe3b0')*(.86+.1*noise(256, 512, 1.6, 31))[..., None], 0, 1), r=.8, em=1, es=.9); mat('rugg', tex=cloth('#6f6d73', .16), r=1, tile=.3)
+mat('amber', '#ffb45a', .5, em='#ff9a33', es=5); mat('terra2', '#d22a2a', .25)
+def dbooks(x0, x1, y0, y1, z, n):
+    p = y0
+    for i in range(n):
+        w_ = .1+.07*random.random()
+        if p+w_ > y1: break
+        box('Dark book', x0, x1, p, p+w_, z, z+.6+.22*random.random(), ('black', 'char', 'bk0', 'white', 'char', 'black')[(i*5+n) % 6]); p += w_+.006
+def nl(o): o['nolm'] = 1; return o
+def ball(n, x, y, z, r, m): return soft(n, x-r, x+r, y-r, y+r, z-r, z+r, m, 1.0)
+def trail(x, y, z, k, drop, seed, front):   # pot with a trailing plant: vines rise, bend over the front edge and hang down. Front is +x
+    q = np.random.default_rng(seed); lathe('Plant pot', x, y, [(0, z), (.17, z), (.22, z+.34), (.19, z+.34), (.17, z+.28), (0, z+.28)], 'black', 24); V, Q, U = [], [], []
+    def leaf(p, a, tilt, s):
+        c, sn = math.cos(a), math.sin(a); b = len(V)
+        for u, v, h in ((0, 0, 0), (-.42, .3, .1), (-.34, .68, .08), (0, 1.05, 0), (.34, .68, .08), (.42, .3, .1)):
+            fw = v*math.cos(tilt)+h*math.sin(tilt); V.append(((p[0]+s*(fw*c-u*sn))*F, (p[1]+s*(fw*sn+u*c))*F, (p[2]+s*(-v*math.sin(tilt)+h*math.cos(tilt)))*F))
+        Q.extend([(b, b+1, b+2, b+3), (b, b+3, b+4, b+5)]); U.extend([(0, 0)]*8)
+    for i in range(k):
+        a = q.uniform(-1.3, 1.3); L = drop*q.uniform(.35, 1); P = [(x, y, z+.28), (x+.12*math.cos(a), y+.16*math.sin(a), z+.52+.12*q.random()), (front+.03+.07*q.random(), y+(.32+.25*q.random())*math.sin(a), z+.3)]
+        n_ = max(2, int(L/.17)); yy = P[-1][1]
+        for j in range(1, n_+1): yy += q.uniform(-.045, .045); P.append((P[2][0]+q.uniform(-.02, .04), yy, z+.3-L*j/n_))
+        for a0, b0 in zip(P, P[1:]): nl(tube('Vine', a0, b0, .012, 'leafd', 5))
+        for j, p in enumerate(P[1:]): leaf(p, q.uniform(-1.2, 1.2), q.uniform(.5, 1.25), q.uniform(.15, .24))
+    for i in range(26): a = q.uniform(0, 6.28); r_ = q.uniform(.03, .2); leaf((x+r_*math.cos(a), y+r_*math.sin(a), z+.36+q.uniform(0, .26)), a, q.uniform(-.5, .7), q.uniform(.17, .27))
+    nl(mk('Plant leaves', V, Q, U, 'leaf'))
+def neon(n, P, m, r=.018, close=True):
+    P = P+[P[0]] if close else P
+    for a0, b0 in zip(P, P[1:]): tube(n, a0, b0, r, m, 8);
+mat('code4', tex=code(1376, 774, 3), r=.35, em=1, es=1.0); T = DZ+.1; DW = 8.7   # main side: x = depth from the wall, y = along it. The bedroom door slides behind the panel, so everything starts .22 ft off the wall
+box('Desk top', .22, 2.75, 0, DW, DZ-.04, T, 'oak', .012)
+box('Wall panel', .22, .28, 0, DW+.02, DZ-.3, 8.96, 'char'); boxes('Wall ribs', [(.28, .37, .02+i*.2, .02+i*.2+.13, T, 6.86) for i in range(43)], 'char', bev=.02)
+box('Upper cabinet', .28, 1.2, 0, DW, 6.88, 8.96, 'char'); boxes('Upper shutters', [(1.2, 1.26, i*DW/6+.008, (i+1)*DW/6-.008, 6.9, 8.94) for i in range(6)], 'oak', bev=.008); box('Cabinet light', .5, .58, .1, DW-.1, 6.85, 6.88, 'rgb1')
+box('Floating shelf', .37, 1.02, .3, DW-.3, 5.8, 5.88, 'oak', .008); box('Shelf light', .4, .46, .35, DW-.35, 5.77, 5.8, 'rgb3')
+boxes('Light lines', [(.37, .4, a, a+.05, T+.08, 5.7) for a in (2.8, 7.85)], 'rgb2'); box('Desk back light', .38, .42, .1, DW-.1, T+.01, T+.06, 'rgb1')
+screen('65in screen', .52, 5.3, 4.17, 4.72, 2.66, 'film', 0); box('Screen back light', .4, .46, 3.2, 7.4, 3.1, 5.25, 'rgb1'); box('Soundbar', .62, .95, 3.9, 6.7, T, T+.2, 'black', .04)
+boxes('Hanging drawers', [(.4, 2.45, 7.3, 8.66, 1.3, DZ-.04)], 'oak', bev=.01); boxes('Hanging drawer fronts', [(2.45, 2.51, 7.32, 8.64, z, z+.52) for z in (1.31, 1.85)], 'char', bev=.008); [pull(2.51, 7.98, z, .5, 'y') for z in (1.7, 2.24)]
+box('Cable tray', .4, .8, 2.4, 7.2, 1.95, 2.15, 'black')
+def keys(x, y, a, b):   # keyboard, mouse and mat, centred at (x, y)
+    box('Desk mat', x-.5, x+.42, y-1.45, y+1.35, T, T+.015, 'dmat')
+    box('Keyboard glow', x-.25, x+.25, y-.95, y+.35, T+.016, T+.032, a, .005); box('Mouse glow', x-.18, x+.21, y+.56, y+.79, T+.016, T+.028, b, .005); box('Mechanical keyboard', x-.225, x+.225, y-.925, y+.325, T+.015, T+.08, 'black', .02)
+    boxes('Keycaps', [(x-.195+r*.078, x-.13+r*.078, y-.895+k*.08, y-.83+k*.08, T+.08, T+.115) for r in range(5) for k in range(15) if not (r == 4 and 4 <= k <= 9)]+[(x+.117, x+.182, y-.575, y-.11, T+.08, T+.115)], 'keys'); soft('Mouse', x-.16, x+.19, y+.575, y+.775, T+.01, T+.13, 'black', .7)
 def laptop(lx, ly, rz):
     c, s = math.cos(math.radians(rz)), math.sin(math.radians(rz)); at = lambda u, v: (lx+u*c-v*s, ly+u*s+v*c)
     def b(n, u, v, du, dv, z0, z1, m, bev=0): x, y = at(u, v); box(n, x-du, x+du, y-dv, y+dv, z0, z1, m, bev, rz)
     b('Laptop stand', 0, 0, .34, .36, T, T+.03, 'alu', .01); b('Laptop stand', -.27, 0, .025, .16, T+.02, T+.36, 'alu', .01); b('Laptop stand', 0, 0, .34, .4, T+.35, T+.38, 'alu', .01)
     b('Laptop base', 0, 0, .38, .58, T+.38, T+.43, 'alu', .015); b('Laptop keyboard', -.08, 0, .17, .5, T+.431, T+.437, 'black'); b('Laptop trackpad', .23, 0, .1, .17, T+.431, T+.436, 'metal')
     screen('Laptop display', *at(-.42, 0), T+.82, 1.12, .72, 'code3', rz)
-# keyboard, mouse, accessories
-box('Keyboard glow', 1.525, 2.025, 7.975, 9.275, T+.016, T+.032, 'rgb2', .005); box('Mouse glow', 1.6, 1.99, 9.485, 9.715, T+.016, T+.028, 'rgb3', .005)
-box('Mechanical keyboard', 1.55, 2.0, 8.0, 9.25, T+.015, T+.08, 'black', .02)
-boxes('Keycaps', [(1.58+r*.078, 1.645+r*.078, 8.03+k*.08, 8.095+k*.08, T+.08, T+.115) for r in range(5) for k in range(15) if not (r == 4 and 4 <= k <= 9)]+[(1.892, 1.957, 8.35, 8.815, T+.08, T+.115)], 'keys')
-soft('Mouse', 1.62, 1.97, 9.5, 9.7, T+.01, T+.13, 'black', .7); None
-lathe('Coffee mug', 2.0, 7.35, [(0, T+.015), (.13, T+.015), (.14, T+.33), (.12, T+.33), (.11, T+.06), (0, T+.06)], 'terra')
-box('Thunderbolt dock', .35, .6, 7.15, 7.75, T, T+.12, 'alu', .02); box('Dock light', .6, .605, 7.2, 7.24, T+.04, T+.07, 'led')
-for y in (7.55, 9.88): box('Speaker', .3, .62, y-.05+(.3 if y < 8 else -.12), y+.2+(.3 if y < 8 else -.12), T+.0, T+.62, 'black', .03)
-cyl('Headphone stand', 1.4, 10.78, .17, T, T+.03, 'walnut'); tube('Headphone stand', (1.4, 10.78, T), (1.4, 10.78, T+.8), .025, 'walnut')
-for a in range(8):
-    p = [(1.4+.27*math.cos(math.pi*(k)/8), 10.78, T+.62+.27*math.sin(math.pi*(k)/8)) for k in (a, a+1)]; tube('Headphone band', *p, .03, 'black', 8)
-for d in (-.27, .27): soft('Headphone cup', 1.4+d-.07, 1.4+d+.07, 10.62, 10.94, T+.42, T+.76, 'black', .7)
-box('LED strip', .06, .1, 4.3, 11.2, T+.03, T+.09, 'rgb1')
-# under desk
-box('UPS inverter', .3, 1.5, 10.8, 11.17, .38, 1.35, 'mesh', .03); box('UPS light', 1.5, 1.507, 10.96, 11.0, 1.1, 1.14, 'rgb2')
-# glass-sided PC on the desk, in the corner: its lit side faces the chair
-a, b, PT = .25, 1.65, T+1.5
-boxes('PC case', [(a, b, 4.36, 4.4, T+.04, PT), (a, b, 4.36, 5.02, PT-.05, PT), (a, b, 4.36, 5.02, T+.04, T+.12), (b-.05, b, 4.36, 5.02, T+.04, PT), (a, a+.05, 4.36, 5.02, T+.04, PT)], 'black', bev=.006); boxes('PC feet', [(x, x+.1, 4.4, 4.98, T, T+.04) for x in (a+.1, b-.2)], 'black')
-box('PC mainboard', a+.1, 1.02, 4.4, 4.43, T+.25, PT-.12, 'char'); box('PC graphics card', a+.08, 1.0, 4.45, 4.85, T+.42, T+.56, 'mesh', .01); box('PC card light', a+.1, .98, 4.851, 4.862, T+.47, T+.5, 'rgb3')
-boxes('PC memory light', [(.86+i*.045, .88+i*.045, 4.44, 4.56, T+.8, T+1.16) for i in range(4)], 'rgb1')
-for x, z, R0, m in ((1.32, T+.33, .185, 'rgb2'), (1.32, T+.76, .185, 'rgb1'), (1.32, T+1.19, .185, 'rgb3'), (.62, T+.98, .17, 'rgb2')):
-    o = lathe('PC fan ring', 0, 0, [(R0-.03, 0), (R0, 0), (R0, .03), (R0-.03, .03), (R0-.03, 0)], m, 32); o.location = (x*F, 4.9*F, z*F); o.rotation_euler = (-math.pi/2, 0, 0)
-    o = lathe('PC fan', 0, 0, [(0, 0), (R0-.04, 0), (R0-.04, .015), (0, .015)], 'mesh', 24); o.location = (x*F, 4.89*F, z*F); o.rotation_euler = (-math.pi/2, 0, 0)
-# open shelf: books, plants, router
-books(.15, .75, 4.4, 5.3, 5.2, 'y', 8); asset('ceramic_vase_03', .6, 5.95, 5.2, 0, .75); asset('book_encyclopedia_set_01', .5, 6.7, 5.2, 90, 1, [('book', .22)], only=['book0', 'book10', 'book11', 'book12']); books(.15, .75, 7.75, 8.4, 5.2, 'y', 5); asset('potted_plant_04', .6, 9.4, 5.2, 0, .8); books(.15, .75, 9.85, 10.55, 5.2, 'y', 6)
-box('Wi-Fi router', .3, .65, 10.72, 11.2, 5.2, 5.3, 'white', .02); [tube('Router antenna', (.33, y, 5.25), (.33, y, 5.85), .02, 'white', 6) for y in (10.78, 11.14)]
+keys(2.2, 5.5, 'rgb2', 'rgb3'); laptop(1.55, 7.95, -22)
+lathe('Coffee mug', 2.3, 3.75, [(0, T+.005), (.13, T+.005), (.14, T+.33), (.12, T+.33), (.11, T+.06), (0, T+.06)], 'terra'); box('Thunderbolt dock', .8, 1.05, 7.15, 7.6, T, T+.12, 'alu', .02)
+# lit cabinet beside the bedroom door: storage, glass bay with the PC, shelves
+C0, C1 = DW+.03, 10.27
+boxes('PC cabinet', [(.22, 1.6, C0, C0+.06, 0, 8.96), (.22, 1.6, C1-.06, C1, 0, 8.96), (.22, .28, C0, C1, 0, 8.96)]+[(.28, 1.56, C0+.06, C1-.06, z, z+.07) for z in (.25, 2.48, 5.0, 5.95, 6.88, 8.89)], 'oak', bev=.006); box('PC cabinet plinth', .3, 1.5, C0+.06, C1-.06, 0, .25, 'black')
+boxes('PC cabinet doors', [(1.56, 1.62, a0+.01, a1-.01, z0, z1) for a0, a1 in ((C0, (C0+C1)/2), ((C0+C1)/2, C1)) for z0, z1 in ((.27, 2.48), (6.92, 8.94))], 'char', bev=.008); [pull(1.62, (C0+C1)/2+d, z, .6) for d in (-.1, .1) for z in (1.9, 7.4)]
+boxes('PC bay light', [(1.4, 1.45, C0+.07, C0+.11, 2.6, 4.95), (1.4, 1.45, C1-.11, C1-.07, 2.6, 4.95)], 'rgb2'); boxes('Shelf lights', [(.5, .56, C0+.1, C1-.1, z, z+.03) for z in (5.91, 6.85)], 'rgb3')
+p0, p1, z0, z1 = C0+.2, C1-.2, 2.6, 4.7
+boxes('PC case', [(.4, 1.36, p0, p0+.05, z0, z1), (.4, 1.36, p1-.05, p1, z0, z1), (.4, 1.36, p0, p1, z0, z0+.08), (.4, 1.36, p0, p1, z1-.06, z1), (.4, .46, p0, p1, z0, z1)], 'black', bev=.006); box('PC mainboard', .46, .5, p0+.12, p1-.35, 3.0, 4.5, 'char'); box('PC graphics card', .5, 1.05, p0+.1, p1-.38, 3.2, 3.38, 'mesh', .01); box('PC card light', 1.05, 1.062, p0+.12, p1-.4, 3.27, 3.31, 'rgb3')
+boxes('PC memory light', [(.5, .7, p0+.56+i*.05, p0+.58+i*.05, 3.75, 4.2) for i in range(4)], 'rgb1')
+for y, z, R0, m in ((p1-.2, 3.0, .15, 'rgb2'), (p1-.2, 3.6, .15, 'rgb1'), (p1-.2, 4.2, .15, 'rgb3'), (p0+.33, 3.95, .17, 'rgb2')):
+    o = lathe('PC fan ring', 0, 0, [(R0-.03, 0), (R0, 0), (R0, .03), (R0-.03, .03), (R0-.03, 0)], m, 32); o.location = (1.1*F, y*F, z*F); o.rotation_euler = (0, math.pi/2, 0)
+    o = lathe('PC fan', 0, 0, [(0, 0), (R0-.04, 0), (R0-.04, .015), (0, .015)], 'mesh', 24); o.location = (1.09*F, y*F, z*F); o.rotation_euler = (0, math.pi/2, 0)
+dbooks(.5, 1.1, C1-.62, C1-.12, 6.02, 4)
+# ---- main wall: shelf collection, ticker, desk toys (x = depth, y = along) ----
+S0 = 5.88
+trail(.68, 1.55, S0, 9, 1.15, 4, 1.02)
+ball('Moon lamp', .7, 2.95, S0+.36, .32, 'moon'); cyl('Moon lamp foot', .7, 2.95, .16, S0, S0+.07, 'oak')
+def astronaut(x, y, z):
+    for d in (-.09, .09): soft('Astronaut leg', x-.08, x+.08, y+d-.075, y+d+.075, z, z+.34, 'white', .7); soft('Astronaut boot', x-.09, x+.13, y+d-.08, y+d+.08, z, z+.1, 'alu', .6)
+    soft('Astronaut body', x-.13, x+.13, y-.18, y+.18, z+.26, z+.62, 'white', .6); soft('Astronaut pack', x-.24, x-.1, y-.15, y+.15, z+.3, z+.64, 'alu', .4); box('Astronaut panel', x+.115, x+.14, y-.07, y+.07, z+.42, z+.52, 'char'); box('Astronaut light', x+.14, x+.146, y-.05, y-.01, z+.45, z+.48, 'rgb2')
+    for d in (-1, 1): tube('Astronaut arm', (x, y+d*.17, z+.54), (x+.05, y+d*.27, z+.32), .055, 'white', 12); ball('Astronaut glove', x+.05, y+d*.275, z+.29, .062, 'alu')
+    ball('Astronaut helmet', x, y, z+.76, .17, 'white'); soft('Astronaut visor', x+.05, x+.185, y-.125, y+.125, z+.67, z+.86, 'black', .85)
+astronaut(.7, 3.75, S0)
+def car(x, y, z):   # little sports car, side on
+    soft('Model car body', x-.21, x+.21, y-.56, y+.56, z+.06, z+.27, 'terra2', .5); soft('Model car cabin', x-.16, x+.16, y-.36, y+.24, z+.18, z+.42, 'black', .7); box('Model car lights', x+.0, x+.17, y+.525, y+.545, z+.13, z+.16, 'led')
+    for a in (-.34, .34):
+        for d in (-.2, .13): o = lathe('Model car wheel', 0, 0, [(0, 0), (.1, 0), (.1, .07), (0, .07)], 'black', 24); o.location = ((x+d)*F, (y+a)*F, (z+.1)*F); o.rotation_euler = (0, math.pi/2, 0); o = lathe('Model car rim', 0, 0, [(0, 0), (.06, 0), (.06, .075), (0, .075)], 'alu', 16); o.location = ((x+d)*F, (y+a)*F, (z+.1)*F); o.rotation_euler = (0, math.pi/2, 0)
+car(.7, 4.95, S0)
+def bull(x, y, z):   # brass bull, head down and charging along the shelf
+    box('Bull base', x-.22, x+.22, y-.5, y+.5, z, z+.05, 'black', .01); z += .05
+    soft('Bull body', x-.15, x+.15, y-.4, y+.18, z+.2, z+.52, 'brass', .85); soft('Bull shoulders', x-.18, x+.18, y-.06, y+.32, z+.2, z+.66, 'brass', .9); soft('Bull neck', x-.12, x+.12, y+.16, y+.42, z+.22, z+.5, 'brass', .9); soft('Bull head', x-.085, x+.085, y+.3, y+.5, z+.1, z+.36, 'brass', .8)
+    for a, b0, r0 in ((-.3, -.42, .06), (-.24, -.2, .06), (.14, .3, .055), (.1, .08, .055)):
+        d = .09 if r0 == .06 and a == -.3 or b0 == .3 else -.09; tube('Bull thigh', (x+d, y+a, z+.36), (x+d, y+(a+b0)/2, z+.17), r0+.02, 'brass', 12); tube('Bull leg', (x+d, y+(a+b0)/2, z+.19), (x+d, y+b0, z), .035, 'brass', 10)
+    for d in (-1, 1): tube('Bull horn', (x+d*.06, y+.4, z+.32), (x+d*.2, y+.42, z+.36), .028, 'brass', 10); tube('Bull horn', (x+d*.2, y+.42, z+.36), (x+d*.2, y+.54, z+.46), .018, 'brass', 10)
+    tube('Bull tail', (x, y-.39, z+.46), (x+.02, y-.47, z+.62), .018, 'brass', 8); tube('Bull tail', (x+.02, y-.47, z+.62), (x+.04, y-.36, z+.7), .022, 'brass', 8)
+bull(.7, 6.25, S0); 
+def bear(x, y, z):   # silver bear rearing up, facing the bull
+    box('Bear base', x-.22, x+.22, y-.34, y+.34, z, z+.05, 'black', .01); z += .05
+    soft('Bear body', x-.17, x+.17, y-.12, y+.2, z+.12, z+.58, 'alu', .9); soft('Bear chest', x-.15, x+.15, y-.17, y+.14, z+.36, z+.66, 'alu', .9); soft('Bear head', x-.1, x+.1, y-.24, y+.02, z+.58, z+.78, 'alu', .9); soft('Bear nose', x-.045, x+.045, y-.34, y-.18, z+.61, z+.7, 'alu', .8)
+    for d in (-1, 1):
+        ball('Bear ear', x+d*.08, y-.06, z+.77, .035, 'alu'); tube('Bear leg', (x+d*.1, y+.06, z+.26), (x+d*.11, y+.0, z+.04), .07, 'alu', 12); soft('Bear foot', x+d*.11-.06, x+d*.11+.06, y-.12, y+.06, z, z+.08, 'alu', .8)
+        tube('Bear arm', (x+d*.14, y-.06, z+.54), (x+d*.15, y-.24, z+.44), .05, 'alu', 12); ball('Bear paw', x+d*.15, y-.27, z+.44, .055, 'alu')
+bear(.7, 7.12, S0)
+dbooks(.42, .95, .42, 1.15, S0, 6); dbooks(.42, .95, 7.7, 8.35, S0, 5)
+box('Ticker case', .4, .58, 2.92, 7.68, 5.55, 5.765, 'black', .01); pic('Ticker screen', .586, 5.3, 5.657, 4.7, .18, 'ticker', 0)
+def speaker(x, y):
+    box('Speaker', x-.2, x+.2, y-.21, y+.21, T, T+.82, 'black', .04)
+    for z, R0, m in ((T+.26, .14, 'rgb2'), (T+.6, .09, 'rgb1')):
+        o = lathe('Speaker ring', 0, 0, [(R0-.02, 0), (R0, 0), (R0, .012), (R0-.02, .012), (R0-.02, 0)], m, 32); o.location = ((x+.2)*F, y*F, z*F); o.rotation_euler = (0, math.pi/2, 0); o = lathe('Speaker cone', 0, 0, [(0, .004), (R0-.03, .008), (0, .008)], 'mesh', 24); o.location = ((x+.2)*F, y*F, z*F); o.rotation_euler = (0, math.pi/2, 0)
+speaker(.85, 2.45); speaker(.7, 8.38)
+box('Desk clock', 1.12, 1.3, 4.93, 5.67, T, T+.33, 'black', .06); pic('Desk clock face', 1.306, 5.3, T+.165, .6, .25, 'clock', 0)
+def pad(x, y, z):
+    soft('Gamepad body', x-.12, x+.13, y-.2, y+.2, z, z+.13, 'white', .6)
+    for d in (-1, 1): soft('Gamepad grip', x-.02, x+.26, y+d*.21-.075, y+d*.21+.075, z, z+.12, 'white', .75); cyl('Gamepad stick', x+.07, y+d*.08, .035, z+.1, z+.165, 'black', 14); cyl('Gamepad buttons', x-.01, y+d*.16, .04, z+.1, z+.135, 'char', 14)
+    box('Gamepad light', x-.1, x-.02, y-.07, y+.07, z+.125, z+.134, 'rgb2')
+pad(2.1, 2.75, T); lathe('Water bottle', 1.0, 3.0, [(0, T), (.13, T), (.13, T+.6), (.07, T+.7), (.07, T+.82), (0, T+.82)], 'black', 24)
+asset('potted_plant_02', .95, .85, T, 0, .55, [('', .3)], nolm=True)
+trail(.85, C0+.42, 6.02, 7, .55, 9, 1.55)
+neon('Code sign', [(1.0, C0+.44, 5.55), (1.0, C0+.22, 5.4), (1.0, C0+.44, 5.25)], 'rgb2', .02, False); neon('Code sign', [(1.0, C0+.62, 5.22), (1.0, C0+.78, 5.6)], 'rgb1', .02, False); neon('Code sign', [(1.0, C0+.96, 5.55), (1.0, C0+1.18, 5.4), (1.0, C0+.96, 5.25)], 'rgb3', .02, False); box('Code sign foot', .9, 1.1, C0+.2, C0+1.2, 5.07, 5.13, 'black', .01)
+box('Modesty panel', .3, .36, 2.3, 7.3, .95, DZ-.04, 'char'); boxes('Warm floor light', [(.34, .42, 2.3, 7.3, .9, .95), (2.3, 2.38, 7.32, 8.64, 1.25, 1.3), (1.44, 1.5, C0+.08, C1-.08, .2, .25)], 'amber'); box('Desk edge light', 2.6, 2.66, 2.2, 7.2, DZ-.08, DZ-.045, 'amber')
+# turn the main side onto the partition
+bpy.context.view_layer.update(); M = Matrix.Translation((0, 11.5*F, 0)) @ Matrix.Rotation(-math.pi/2, 4, 'Z')
+for o in set(cur.objects)-TURN: o.matrix_world = M @ o.matrix_world
+# window side: 42 inch screen and the second laptop. y here is 2 ft less than in the finished room
+Y0, YC, YS = 3.6, 8.75, 6.3; box('Wing top', 0, 2.2, Y0, YC, DZ-.04, T, 'oak', .012)
+boxes('Wing fluted end', [(.03+i*.165, .03+i*.165+.13, Y0+.02, Y0+.1, 0, DZ-.04) for i in range(13)], 'oak', bev=.02); box('Wing end backing', .03, 2.15, Y0+.08, Y0+.13, 0, DZ-.04, 'oak')
+box('Wing drawers', .1, 1.95, Y0+.13, 4.75, 1.3, DZ-.04, 'oak', .006); boxes('Wing drawer fronts', [(1.95, 2.01, Y0+.15, 4.74, z, z+.52) for z in (1.31, 1.85)], 'char', bev=.008); [pull(2.01, 4.25, z, .42, 'y') for z in (1.7, 2.24)]
+box('Wing wall panel', 0, .05, 4.65, 7.95, T, 5.1, 'char'); boxes('Wing ribs', [(.05, .12, 4.67+i*.2, 4.8+i*.2, T, 5.1) for i in range(16)], 'char', bev=.015); box('Wing back light', .13, .17, 4.75, 7.85, T+.01, T+.06, 'rgb3')
+screen('42in screen', .42, YS, 3.8, 3.05, 1.72, 'code4', 0); tube('42in arm', (.12, YS, 3.8), (.4, YS, 3.8), .09, 'metal'); box('42in back light', .2, .24, YS-1.3, YS+1.3, 3.1, 4.5, 'rgb3')
+keys(1.6, YS+.15, 'rgb1', 'rgb2'); laptop(1.1, 4.35, 18); lathe('Pen cup', .5, 8.2, [(0, T), (.13, T), (.13, T+.35), (.11, T+.35), (.11, T+.03), (0, T+.03)], 'terra'); [tube('Pencil', (.5+dx, 8.2, T+.05), (.5+dx*2.2, 8.2+dx*.6, T+.56), .014, m, 6) for dx, m in ((-.05, 'brass'), (.0, 'black'), (.05, 'green'))]
+for k, (hy, hz) in enumerate(((5.52, 5.7), (6.3, 5.7), (7.08, 5.7), (5.91, 6.375), (6.69, 6.375), (6.3, 7.05))):   # hexagon light panels above the 42 inch
+    for nm, R0, d0, m in (('Hex panel', .425, .0, 'white'), ('Hex light', .4, .04, 'rgb%d' % (k % 3+1))):
+        o = lathe(nm, 0, 0, [(0, 0), (R0, 0), (R0, .04), (0, .04)], m, 6); o.location = (d0*F, hy*F, hz*F); o.rotation_euler = (0, math.pi/2, 0)
+# ---- window wall: shelves, poster, neon controller, headphones (y is 2 ft less than in the finished room) ----
+for z, y1 in ((5.55, 4.85), (7.0, 5.05)): box('Wall shelf', 0, .72, 3.3, y1, z, z+.09, 'char', .01); box('Wall shelf light', .08, .14, 3.36, y1-.06, z-.03, z, 'amber')
+trail(.42, 3.72, 7.09, 13, 2.6, 21, .74); dbooks(.1, .62, 4.15, 4.75, 5.64, 5)
+def robot(x, y, z):   # small collectible robot
+    for d in (-.08, .08): box('Robot leg', x-.06, x+.06, y+d-.05, y+d+.05, z+.06, z+.3, 'alu', .02); box('Robot foot', x-.08, x+.12, y+d-.065, y+d+.065, z, z+.08, 'terra', .02)
+    box('Robot body', x-.1, x+.1, y-.17, y+.17, z+.28, z+.58, 'terra', .04); box('Robot chest', x+.1, x+.112, y-.09, y+.09, z+.36, z+.5, 'rgb2'); box('Robot head', x-.11, x+.11, y-.13, y+.13, z+.61, z+.83, 'white', .05); box('Robot eyes', x+.11, x+.118, y-.09, y+.09, z+.7, z+.76, 'rgb1')
+    for d in (-1, 1): tube('Robot arm', (x, y+d*.2, z+.52), (x+.08, y+d*.26, z+.3), .035, 'alu', 10); ball('Robot hand', x+.08, y+d*.26, z+.28, .05, 'terra')
+    tube('Robot aerial', (x, y, z+.82), (x, y, z+.95), .01, 'alu', 6); ball('Robot aerial tip', x, y, z+.96, .025, 'rgb3')
+robot(.4, 4.72, 7.09)
+box('Poster frame', 0, .06, 7.68, 8.92, 5.4, 7.26, 'black', .01); pic('Poster', .066, 8.3, 6.33, 1.12, 1.72, 'poster', 0)
+G0 = [(-.5, -.33), (-.63, -.1), (-.6, .12), (-.5, .28), (-.32, .35), (-.14, .27), (.14, .27), (.32, .35), (.5, .28), (.6, .12), (.63, -.1), (.5, -.33), (.36, -.3), (.2, -.08), (-.2, -.08), (-.36, -.3)]; gy, gz = 3.98, 4.72
+neon('Neon controller', [(.09, gy+a*.92, gz+b0*.92) for a, b0 in G0], 'rgb2', .022)
+for a0, b0 in (((-.38, .1), (-.2, .1)), ((-.29, .01), (-.29, .19))): neon('Neon buttons', [(.09, gy+a0[0], gz+a0[1]), (.09, gy+b0[0], gz+b0[1])], 'rgb3', .018, False)
+for a, b0 in ((.21, .1), (.37, .1), (.29, .02), (.29, .18)): ball('Neon buttons', .09, gy+a, gz+b0, .032, 'rgb3')
+hx, hy = 1.75, 3.86; cyl('Headphone stand', hx, hy, .2, T, T+.05, 'black'); box('Headphone stand light', hx-.14, hx+.14, hy-.14, hy+.14, T+.05, T+.056, 'rgb1'); tube('Headphone stand', (hx, hy, T), (hx, hy, T+.86), .025, 'alu')
+for a in range(10): tube('Headphone band', *[(hx, hy+.27*math.cos(math.pi*k/10), T+.62+.29*math.sin(math.pi*k/10)) for k in (a, a+1)], .035, 'black', 8)
+for d in (-.27, .27): soft('Headphone cup', hx-.17, hx+.17, hy+d-.075, hy+d+.075, T+.4, T+.78, 'black', .7)
+box('Wing modesty panel', .06, .1, 4.8, 8.7, .95, DZ-.04, 'char'); boxes('Warm floor light', [(.08, .16, 4.8, 8.7, .9, .95), (1.8, 1.88, Y0+.15, 4.72, 1.25, 1.3), (2.05, 2.1, Y0+.2, YC, DZ-.08, DZ-.045)], 'amber')
+box('Desk rug', 2.7, 8.2, 5.5, 8.7, 0, .05, 'rugg', .02)
+for a in (1.2, 3.2, 5.2, 7.2): cyl('Cabinet downlight', a, 9.7, .13, 8.97, 8.995, 'glow', 18)
+asset('wall_clock', 11.8, 11.47, 8.35, 0, .95)
+# sliding door
+box('Sliding track', 7.25, 13.4, 11.3, 11.5, 7.2, 7.4, 'black')
+cur = bpy.data.collections['HALLS_onS']; frame('Stock print 1', 4.4, .03, 5.6, 1.7, 2.4, 'stock1', 90); frame('Stock print 2', 6.5, .03, 5.6, 1.7, 2.4, 'stock2', 90)
+group('DOOR_SLIDE'); boxes('Sliding door frame', [(7.3, 10.3, 11.36, 11.46, .05, .2), (7.3, 10.3, 11.36, 11.46, 7.05, 7.2)]+[(a, a+.1, 11.36, 11.46, .05, 7.2) for a in (7.3, 8.25, 9.2, 10.2)], 'black'); box('Sliding fluted glass', 7.35, 10.25, 11.4, 11.42, .15, 7.1, 'frost')
+group('DOOR_CHAIR')   # rolls between the two screens in the viewer
 # ergonomic chair
-cx, cy = 3.25, 8.65
+cx, cy = 2.55, 6.3
 for i in range(5):
     a = 2*math.pi*i/5+.3; e = (cx+.95*math.cos(a), cy+.95*math.sin(a)); tube('Chair base', (cx, cy, .35), (*e, .22), .06, 'black'); soft('Chair castor', e[0]-.1, e[0]+.1, e[1]-.1, e[1]+.1, 0, .2, 'mesh', .9, nu=12, nv=8)
 tube('Chair gas lift', (cx, cy, .3), (cx, cy, 1.35), .09, 'metal'); soft('Chair seat', cx-.85, cx+.8, cy-.85, cy+.85, 1.35, 1.75, 'mesh', .4)
 soft('Chair mesh back', cx+.78, cx+.98, cy-.8, cy+.8, 1.95, 3.95, 'mesh', .35, 0, 9); soft('Chair lumbar', cx+.68, cx+.85, cy-.6, cy+.6, 2.1, 2.6, 'char', .4); soft('Chair headrest', cx+1.0, cx+1.2, cy-.45, cy+.45, 4.05, 4.55, 'mesh', .45)
 tube('Chair spine', (cx+.2, cy, 1.4), (cx+.95, cy, 2.0), .08, 'black'); tube('Chair spine', (cx+.95, cy, 2.0), (cx+1.18, cy, 4.2), .07, 'black')
 for d in (-1, 1): tube('Chair arm post', (cx+.2, cy+d*.88, 1.5), (cx+.2, cy+d*.95, 2.25), .06, 'black'); box('Chair arm pad', cx-.4, cx+.45, cy+d*.95-.14, cy+d*.95+.14, 2.23, 2.33, 'mesh', .04)
-# turn the main run onto the partition: depth now runs down from y = 11.5, along becomes x
-bpy.context.view_layer.update(); M = Matrix.Translation((-U0*F, 11.5*F, 0)) @ Matrix.Rotation(-math.pi/2, 4, 'Z')
-for o in set(cur.objects)-TURN: o.matrix_world = M @ o.matrix_world
-# laptop wing along the left wall
-Y0, YC = 6.5, 9.2; box('Wing top', 0, 2.0, Y0, YC, DZ-.04, T, 'walnut', .012); box('Wing back', .02, .06, Y0+.1, YC, .3, DZ-.04, 'walnut')
-boxes('Wing fluted end', [(.03+i*.16, .03+i*.16+.13, Y0+.02, Y0+.1, .06, DZ-.04) for i in range(12)], 'walnut', bev=.02); box('Wing end backing', .03, 1.95, Y0+.08, Y0+.13, 0, DZ-.04, 'walnut')
-box('Wing drawer box', .05, 1.88, Y0+.13, 7.5, .3, DZ-.04, 'walnut', .006); box('Wing plinth', .1, 1.75, Y0+.13, 7.48, 0, .3, 'black')
-boxes('Wing drawer fronts', [(1.88, 1.94, Y0+.14, 7.49, z+.01, z+.66) for z in (.32, .99, 1.66)], 'char', bev=.008); [pull(1.94, 7.06, z, .42, 'y') for z in (.82, 1.49, 2.16)]
-laptop(1.0, 8.35, 0); box('Writing pad', .75, 1.5, 6.75, 7.45, T, T+.05, 'bk0', .01, 8); tube('Pen', (.95, 6.95, T+.07), (1.3, 7.2, T+.07), .02, 'brass', 8)
-asset('potted_plant_04', .45, 7.3, T, 0, .75)
-for k, (hy, hz) in enumerate(((7.2, 6.0), (7.98, 6.0), (8.76, 6.0), (7.59, 6.675), (8.37, 6.675), (7.98, 7.35))):   # hexagon light panels above the laptop side
-    for nm, R0, d0, m in (('Hex panel', .425, .0, 'white'), ('Hex light', .4, .04, 'rgb%d' % (k % 3+1))):
-        o = lathe(nm, 0, 0, [(0, 0), (R0, 0), (R0, .04), (0, .04)], m, 6); o.location = (d0*F, hy*F, hz*F); o.rotation_euler = (0, math.pi/2, 0)
-lathe('Pen cup', .35, 6.8, [(0, T), (.13, T), (.13, T+.35), (.11, T+.35), (.11, T+.03), (0, T+.03)], 'terra'); [tube('Pencil', (.35+dx, 6.8, T+.05), (.35+dx*2.2, 6.8+dx*.6, T+.56), .014, m, 6) for dx, m in ((-.05, 'brass'), (.0, 'black'), (.05, 'green'))]
-asset('wall_clock', 11.8, 11.47, 8.35, 0, .95)
-# sliding door
-box('Sliding track', 7.25, 13.4, 11.3, 11.5, 7.2, 7.4, 'black')
-group('DOOR_SLIDE'); boxes('Sliding door frame', [(7.3, 10.3, 11.36, 11.46, .05, .2), (7.3, 10.3, 11.36, 11.46, 7.05, 7.2)]+[(a, a+.1, 11.36, 11.46, .05, 7.2) for a in (7.3, 8.25, 9.2, 10.2)], 'black'); box('Sliding fluted glass', 7.35, 10.25, 11.4, 11.42, .15, 7.1, 'frost')
 
 # ================= BEDROOM =================
 group('BEDH'); by = 20.0
@@ -530,7 +618,7 @@ group('CEIL'); boxes('Ceiling slab', [(-.5, 14.5, -.5, 25.5, H, H+.3), (14.5, 20
 group('CEIL_A')
 for (x0, x1, y0, y1) in ((0, 14, 0, YP), (0, 14, YP+.33, 25)):
     e = 1.3; Z = (9.0, H); boxes('False ceiling', [(x0, x1, y0, y0+e)+Z, (x0, x1, y1-e, y1)+Z, (x0, x0+e, y0+e, y1-e)+Z, (x1-e, x1, y0+e, y1-e)+Z], 'ceiling')
-    boxes('Cove light', [(x0+e, x1-e, y0+e, y0+e+.05, 9.3, 9.36), (x0+e, x1-e, y1-e-.05, y1-e, 9.3, 9.36), (x0+e, x0+e+.05, y0+e, y1-e, 9.3, 9.36), (x1-e-.05, x1-e, y0+e, y1-e, 9.3, 9.36)], 'led')
+    boxes('Cove light', [(x0+e, x1-e, y0+e, y0+e+.05, 9.3, 9.36), (x0+e, x1-e, y1-e-.05, y1-e, 9.3, 9.36), (x0+e, x0+e+.05, y0+e, y1-e, 9.3, 9.36), (x1-e-.05, x1-e, y0+e, y1-e, 9.3, 9.36)], 'rgb1' if y0 == 0 else 'led')
 group('CEIL2')
 def fan(x, y):
     cyl('Fan rod', x, y, .05, 8.3, H, 'black', 12); lathe('Fan motor', x, y, [(0, 8.1), (.35, 8.12), (.4, 8.25), (.2, 8.4), (0, 8.4)], 'black')
@@ -539,7 +627,7 @@ def fan(x, y):
 fan(5.4, 6.4); fan(4.9, 19.6)
 for x, y in ((2, 2), (8, 2), (2, 6.5), (8, 6.5), (12, 2), (12, 7), (12, 11), (2, 16), (8, 16), (2, 22), (8, 22), (12, 16), (12, 21), (17.4, 23.6), (17.6, 20.8)): cyl('Downlight', x, y, .22, H-.04, H-.01, 'glow', 20)
 
-move(['BATH'], BX, 0); move(['HALLN', 'DOOR_SLIDE', 'BEDH'], 0, YP-11.5); move(['TABLE'], 0, .5)
+move(['BATH'], BX, 0); move(['HALLN', 'DOOR_SLIDE', 'DOOR_CHAIR', 'BEDH'], 0, YP-11.5); move(['DOOR_TABLE'], 0, .5)
 
 exec(compile(open(ROOT+'house.py', encoding='utf8').read(), 'house', 'exec'))
 
@@ -547,14 +635,14 @@ exec(compile(open(ROOT+'house.py', encoding='utf8').read(), 'house', 'exec'))
 group('RIG')
 def area(n, x, y, z, sx, sy, w, col=(1, .86, .7)):
     d = bpy.data.lights.new(n, 'AREA'); d.shape = 'RECTANGLE'; d.size = sx*F; d.size_y = sy*F; d.energy = w; d.color = col; o = bpy.data.objects.new(n, d); o.location = (x*F, y*F, z*F); o.visible_camera = o.visible_glossy = False; cur.objects.link(o); return o
-area('Hall light', 6, 6.2, 9.3, 8, 8, 28); area('Bed light', 6, 19.4, 9.3, 8, 7, 26); area('Bath light', 17.1, 21, 9.3, 3, 5, 24); area('Passage light', 12, 16, 9.3, 2, 3, 6)
+area('Hall light', 6, 6.2, 9.3, 8, 8, 34); area('Bed light', 6, 19.4, 9.3, 8, 7, 26); area('Bath light', 17.1, 21, 9.3, 3, 5, 24); area('Passage light', 12, 16, 9.3, 2, 3, 6)
 for n, x, y, r, sx in (('Hall window light', .1, 2.8, (0, -math.pi/2, 0), 4), ('Bed window light', .1, 20, (0, -math.pi/2, 0), 4.8)):
     o = area(n, x, y, 5, 4, sx, 70, (.85, .93, 1)); o.rotation_euler = r
-for n, x, y, sx, sy, e in (('P hall', 39.7, 7.5, 7, 10, 34), ('P kitchen', 26.5, 5, 9, 7, 34), ('P corridor', 32.4, 14.5, 2, 8, 9), ('P bedroom', 25.2, 20, 7, 7, 26), ('P bath', 27.2, 12.7, 4, 2, 14), ('P toilet', 32.4, 22.4, 2, 3, 12), ('O parking', 40, 20.2, 6, 6, 16), ('O void', 17, 12, 3, 4, 5), ('O stair', 17, 3, 3, 3, 5), ('O front', 12, -1.5, 4, 1, 5), ('O front2', 42.6, -1.5, 4, 1, 5), ('O garden', -7, 11, 8, 14, 9), ('O road', 52, 10, 4, 24, 18)): area(n+' light', x, y, 9.2 if n[2:] not in ('front', 'front2') else 7.8, sx, sy, e)
+for n, x, y, sx, sy, e in (('P hall', 39.7, 7.5, 7, 10, 34), ('P kitchen', 27, 3.7, 11, 4, 30), ('P corridor', 32.4, 10.6, 2, 6, 11), ('P bedroom', 25.2, 18.2, 7, 10, 30), ('P bath', 25.2, 9, 8, 2, 20), ('O parking', 37.8, 20.2, 9, 6, 20), ('O void', 17, 12, 3, 4, 5), ('O stair', 17, 3, 3, 3, 5), ('O front', 12, -1.5, 4, 1, 5), ('O front2', 42.6, -1.5, 4, 1, 5), ('O garden', -7, 11, 8, 14, 9), ('O road', 52, 10, 4, 24, 18)): area(n+' light', x, y, 9.2 if n[2:] not in ('front', 'front2') else 7.8, sx, sy, e)
 for n, x, y, r, sx, e in (('Hall road window light', 44.62, 7.5, (0, math.pi/2, 0), 4.8, 45), ('Kitchen window light', 24.9, .08, (math.pi/2, 0, 0), 3.2, 28), ('Hall side window light', 37.4, .15, (math.pi/2, 0, 0), 3.6, 28), ('Parents window light', 25, 24.72, (-math.pi/2, 0, 0), 4.6, 32)):
     o = area(n, x, y, 5, *((4, sx) if 'road' in n else (sx, 3.4)), e, (.85, .93, 1)); o.rotation_euler = r
 sd = bpy.data.lights.new('Sun', 'SUN'); sd.energy = 5; sd.color = (1, .93, .82); sd.angle = .012; so = bpy.data.objects.new('Sun', sd); so.rotation_euler = (Vector((0, 0, 0))-Vector((-1, -.42, .95))).to_track_quat('-Z', 'Y').to_euler(); cur.objects.link(so)
-CAMS = {'19_street': ((82, -20, 17), (42, 13, 9), 24), '20_open_parking': ((57.6, 8.5, 6.0), (46.6, 20.6, 2.6), 22), '21_side_gap': ((57, -15, 5.6), (44, 14, 9), 20), '1_overview': ((74, -44, 62), (22, 9.5, 0), 38), '8_family_hall': ((36.0, 13.6, 5.6), (42.6, 4.6, 2.4), 17), '9_kitchen': ((33.6, 9.7, 5.7), (24.5, 2.6, 3.0), 17), '18_pooja_ghar': ((32.3, 9.8, 5.3), (32.2, 0, 4.4), 21), '10_parents_bedroom': ((29.6, 18.6, 5.6), (22.0, 22.6, 2.2), 17), '14_parents_bath': ((29.9, 11.75, 5.6), (25.4, 13.4, 2.6), 15), '15_toilet': ((32.2, 19.0, 5.6), (32.5, 24, 2.0), 17), '16_passage': ((46.6, -3.4, 5.4), (20, -2.4, 0.4), 25), '17_corridor': ((32.0, 3.6, 5.6), (32.6, 18, 3.6), 17), '11_void': ((15.2, 13.6, 5.4), (20.6, 9.6, 3.0), 16), '12_parking': ((57.4, 11.0, 6.4), (42, 19.6, 2.6), 24), '13_garden': ((-1.6, 1.2, 5.6), (-9.8, 18, 2.6), 20), '2_workstation': ((8.8, 5.8, 5.5), (3.4, 12.4, 3.7), 20), '3_hall': ((12.9, 11.6, 5.6), (4.2, 3.4, 2.3), 19), '4_bedroom': ((12.6, 22.4, 5.6), (4.2, 15.4, 2.2), 18), '5_washroom': ((14.8, 17.75, 5.6), (18.1, 21.9, 2.8), 16), '6_plan': ((21.5, 11, 110), (21.5, 11, 0), 50), '7_wardrobe': ((1.0, 15.0, 5.7), (9.4, 23.4, 3.0), 18)}
+CAMS = {'22_tv_wall': ((41.9, 1.2, 5.6), (38.6, 14.5, 3.5), 18), '19_street': ((82, -20, 17), (42, 13, 9), 24), '20_open_parking': ((57.6, 8.5, 6.0), (46.6, 20.6, 2.6), 22), '21_side_gap': ((57, -15, 5.6), (44, 14, 9), 20), '1_overview': ((74, -44, 62), (22, 9.5, 0), 38), '8_family_hall': ((36.0, 11.9, 5.6), (39.4, 1.6, 1.9), 17), '9_kitchen': ((33.7, 6.3, 5.7), (23.5, 2.4, 3.0), 17), '18_pooja_ghar': ((32.3, 9.8, 5.3), (32.2, 0, 4.4), 21), '10_parents_bedroom': ((29.7, 15.0, 5.7), (22.4, 21.2, 2.2), 17), '14_parents_bath': ((29.8, 7.9, 5.6), (23.4, 9.9, 2.4), 15), '15_two_doors': ((33.8, 6.3, 5.5), (29.6, 11.8, 3.2), 16), '16_passage': ((46.6, -3.4, 5.4), (20, -2.4, 0.4), 25), '17_corridor': ((32.4, 3.4, 5.6), (32.0, 14.5, 3.4), 17), '11_void': ((15.2, 13.6, 5.4), (20.6, 9.6, 3.0), 16), '12_parking': ((57.4, 11.0, 6.4), (42, 19.6, 2.6), 24), '13_garden': ((-1.6, 1.2, 5.6), (-9.8, 18, 2.6), 20), '2_workstation': ((9.9, 3.7, 5.3), (4.4, 12.4, 3.9), 17), '23_sofa_bed': ((9.9, 11.3, 6.2), (4.9, 3.6, 1.6), 17), '24_from_sofa': ((5.3, .9, 4.0), (5.0, 13, 3.9), 18), '3_hall': ((12.9, 11.6, 5.6), (4.2, 3.4, 2.3), 19), '4_bedroom': ((12.6, 22.4, 5.6), (4.2, 15.4, 2.2), 18), '5_washroom': ((14.8, 17.75, 5.6), (18.1, 21.9, 2.8), 16), '6_plan': ((21.5, 11, 110), (21.5, 11, 0), 50), '7_wardrobe': ((1.0, 15.0, 5.7), (9.4, 23.4, 3.0), 18)}
 for n, (p, t, l) in CAMS.items():
     c = bpy.data.cameras.new(n); c.lens = l; c.clip_start = .02; o = bpy.data.objects.new(n, c); o.location = Vector(p)*F; cur.objects.link(o)
     o.rotation_euler = (0, 0, 0) if 'plan' in n else (Vector(t)-Vector(p)).to_track_quat('-Z', 'Y').to_euler()

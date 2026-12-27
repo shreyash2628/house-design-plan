@@ -1,8 +1,12 @@
 # House design plan
 
-A 3D plan of our whole home that you can walk through in the browser: our 1RK (hall, workstation, bedroom, washroom), the parents' 1BHK (hall, kitchen, pooja ghar, bedroom, bath, toilet), parking, garden, open void and side passage.
+A 3D plan of our whole home that you can walk through in the browser: our 1RK (hall, workstation, bedroom, washroom), the parents' 1BHK (hall, kitchen, pooja ghar, bedroom, washroom), parking, garden, open void and side passage.
 
 ![Plan from above](renders/6_plan.jpg)
+
+![Workstation](renders/2_workstation.jpg)
+
+**Live site:** https://shreyash2628.github.io/house-design-plan/
 
 ## Open the walkthrough
 
@@ -14,7 +18,7 @@ node serve.mjs
 
 Then open http://localhost:4178. Opening `index.html` by double-click won't work.
 
-Walk with W A S D or the arrow keys, drag to look around, and click a door to open it. Press G near the desk to change its lights. Walk up to the car and press E to enter it, then drive with W A S D: every size is real, so you can test whether a Nexon-sized car fits the parking.
+Walk with W A S D or the arrow keys, drag to look around, and click a door to open it. Press G near the desk to change its lights and L for evening. The 65 inch screen plays a film; **Play my movie** shows a video file from your own computer (it is not uploaded). At the sofa, E sits, F pulls out the bed and R folds it back. Walk up to the car and press E to enter it, then drive with W A S D: every size is real, so you can test whether a Nexon-sized car fits the parking.
 
 ## What is where
 
@@ -27,6 +31,8 @@ Walk with W A S D or the arrow keys, drag to look around, and click a door to op
 | `sim_soft.py` | Makes the cushion and bedding shapes in `assets/sim.npz` |
 | `bake.py`, `render.py` | Lighting for the walkthrough, and still pictures |
 | `assets/` | Furniture models and textures from [Poly Haven](https://polyhaven.com) (CC0) |
+| `assets/gen/` | Pictures made for the film screen, ticker, clock and prints |
+| `evening.py` | Evening light for the still pictures |
 | `renders/` | Still pictures of every room |
 
 ## Change the design
@@ -42,4 +48,4 @@ If you only changed `viewer.src.html`, run `node build_viewer.mjs`.
 
 ## Check before building
 
-Sizes come from a hand-drawn sketch. The parking is set to 10 × 10 ft plus a 100 cm strip to a 10 ft road, which leaves 14.5 ft for the hall. Ceiling height, 1BHK window sizes, the neighbouring buildings and the fence across the road are assumptions. Measure on site and ask a structural engineer before breaking any wall.
+Sizes come from a hand-drawn sketch. The parking is 10 ft wide and about 14.7 ft deep up to the parents' bedroom wall, with a 100 cm strip in front and a 10 ft road. The parents' hall is 10 × 14.5 ft. The market ticker shows sample names, not live prices. Ceiling height, 1BHK window sizes, the neighbouring buildings and the fence across the road are assumptions. Measure on site and ask a structural engineer before breaking any wall.
