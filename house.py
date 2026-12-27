@@ -175,21 +175,18 @@ leaf('DOOR_PBED', (27.4, 30.15, 15.35, 15.47), [((27.7, 15.54, 3.3), (28.1, 15.5
 
 # ================= OUTDOORS =================
 group('O_GROUND')
-boxes('Land', [(-40, -15, -34, 60, -.4, -.12), (58.7, 86, -34, 60, -.4, -.12), (-15, -4, -34, -6, -.4, -.12), (-15, -4, 26, 60, -.4, -.12)], 'grass'); boxes('Neighbour ground', [(-4, 48.2, -10, -6, -.4, -.1), (-4, 48.2, 25.5, 29.5, -.4, -.1), (45.2, 48.2, -34, -10, -.4, -.1), (45.2, 48.2, 29.5, 60, -.4, -.1), (-4, 45.2, -34, -33, -.4, -.1), (-4, 45.2, 56, 60, -.4, -.1)], 'concrete'); boxes('Lawn', [(-14.5, -.5, -5.5, 25.5, -.3, -.06)], 'grass')
-boxes('Passage paving', [(-.5, 48.2, -5.5, -.5, -.3, -.03), (45.2, 48.2, -.5, 25.5, -.3, -.03), (XH, 45.2, 14.9, 25, -.3, -.03)], 'paver'); boxes('Void paving', [(14.5, 19.72, 7.2, 16.8, -.3, -.04), (19.72, 23.87, 10.67, 14.67, -.3, -.04)], 'paver'); boxes('Stair base', [(14.5, 19.72, -.5, 7.2, -.3, -.03)], 'concrete')
-boxes('Colony road', [(48.2, 58.2, -34, 60, -.35, -.07)], 'cement'); boxes('Road joints', [(48.45, 57.95, -28+i*11, -27.93+i*11, -.075, -.055) for i in range(8)]+[(53.17, 53.24, -34, 60, -.075, -.056)], 'joint'); boxes('Road edge', [(48.2, 48.45, -34, 60, -.3, -.03), (57.95, 58.2, -34, 60, -.3, -.03)], 'concrete')
+DR, RY = .46, 9.5   # the road lies DR lower, so it is half a foot below the floor and passage; the car slope starts at y RY
+boxes('Land', [(-40, -15, -34, 60, -.4, -.12), (58.7, 86, -34, 60, -.4-DR, -.12-DR), (-15, -4, -34, -6, -.4, -.12), (-15, -4, 26, 60, -.4, -.12)], 'grass'); boxes('Neighbour ground', [(-4, 48.2, -10, -5.5, -.7, -.1), (-4, 48.2, 25.5, 29.5, -.7, -.1), (45.2, 48.2, -34, -10, -.7, -.1), (45.2, 48.2, 29.5, 60, -.7, -.1), (-4, 45.2, -34, -33, -.4, -.1), (-4, 45.2, 56, 60, -.4, -.1)], 'concrete'); boxes('Lawn', [(-14.5, -.5, -5.5, 25.5, -.3, -.06)], 'grass')
+boxes('Passage paving', [(-.5, 48.2, -5.5, -.5, -.7, -.03), (45.2, 48.2, -.5, RY, -.7, -.03), (45.2, 48.2, 25, 25.5, -.7, -.03), (XH, 45.2, 14.9, 25, -.3, -.03)], 'paver'); boxes('Void paving', [(14.5, 19.72, 7.2, 16.8, -.3, -.04), (19.72, 23.87, 10.67, 14.67, -.3, -.04)], 'paver'); boxes('Stair base', [(14.5, 19.72, -.5, 7.2, -.3, -.03)], 'concrete')
+boxes('Kerb', [(48.0, 48.2, -34, RY, -.7, -.02), (48.0, 48.2, 25, 60, -.7, -.02)], 'stone'); boxes('Colony road', [(48.2, 58.2, -34, 60, -.35-DR, -.07-DR)], 'cement'); boxes('Road joints', [(48.45, 57.95, -28+i*11, -27.93+i*11, -.075-DR, -.055-DR) for i in range(8)]+[(53.17, 53.24, -34, 60, -.075-DR, -.056-DR)], 'joint'); boxes('Road edge', [(48.2, 48.45, -34, 60, -.3-DR, -.055-DR), (57.95, 58.2, -34, 60, -.3-DR, -.03-DR)], 'concrete')
+slope = lambda x: -.03-(x-45.2)/3*(DR+.02)
+def sloped(name, a, b, up, m): mk(name, [(x*F, y*F, (slope(x)+up)*F) for x, y in ((a, RY), (b, RY), (b, 25), (a, 25))], [(0, 1, 2, 3)], [(x*F/2, y*F/2) for x, y in ((a, RY), (b, RY), (b, 25), (a, 25))], m)
+sloped('Car slope', 45.2, 48.2, 0, 'concrete'); [sloped('Slope groove', 45.6+i*.45, 45.66+i*.45, .006, 'joint') for i in range(6)]
 for i in range(9): t = i/8; box('Stepping stone', -2.6-5.2*t, -1.2-5.2*t, -2.6+13*t**1.2, -1.2+13*t**1.2, -.08, -.01, 'concrete', .04, 12*i)
 group('O_FENCE')
-for x in (-15, 58.2):
-    boxes('Fence base', [(x, x+.5, -34, 60, -.1, 1.5)], 'concrete'); boxes('Fence posts', [(x+.1, x+.4, -34+i*6.7, -33.7+i*6.7, 1.5, 6) for i in range(15)], 'fence'); boxes('Fence rails', [(x+.18, x+.32, -34, 60, z, z+.12) for z in (1.8, 3.6, 5.6)], 'fence'); boxes('Fence bars', [(x+.21, x+.29, -34+i*.9, -33.92+i*.9, 1.8, 5.7) for i in range(105)], 'fence')
-boxes('Boundary wall', [(-14.5, 48.2, -6, -5.5, -.1, 5), (-14.5, -.5, 25.5, 26, -.1, 5)], 'wall'); boxes('Boundary coping', [(-14.6, 48.2, -6.08, -5.42, 5, 5.12), (-14.6, -.4, 25.42, 26.08, 5, 5.12)], 'stone')
-group('O_GATE')   # low concrete wall inside the plot line at x 48.2; the parking has no gate and opens straight onto the road
-GL = 9.1   # the low wall stops here, so the car's nose can swing over the strip in front of the hall
-boxes('Crash wall', [(47.75, 48.2, -.5, GL, -.3, 2.6)], 'concrete', bev=.03); boxes('Crash wall coping', [(47.7, 48.2, -.55, GL, 2.6, 2.72)], 'stone')
-boxes('Crash wall rail', [(47.93, 48.03, .2+i*2.2, .3+i*2.2, 2.7, 4.3) for i in range(5)]+[(47.93, 48.03, .2, GL, z, z+.1) for z in (3.4, 4.25)], 'black')
-for k in range(3): box('Wall end stripe', 48.2, 48.215, GL-.42, GL-.03, .3+k*.7, .65+k*.7, 'fence'); box('Wall end stripe dark', 48.2, 48.215, GL-.42, GL-.03, .65+k*.7, 1.0+k*.7, 'black')
-boxes('Wall reflector', [(48.2, 48.22, 1.2+i*2.6, 1.6+i*2.6, 1.7, 1.95) for i in range(3)], 'fence'); boxes('Front return wall', [(45.2, 47.2, 25, 25.5, -.1, 5)], 'wall'); boxes('Return coping', [(45.2, 47.2, 24.98, 25.55, 5, 5.12)], 'stone')
-tube('Mirror pole', (47.95, 8.6, 2.7), (47.95, 8.6, 6.3), .05, 'black', 10); soft('Convex mirror', 47.85, 48.1, 8.0, 9.2, 6.2, 7.4, 'steel', 1, rz=20, nu=24, nv=14); soft('Convex mirror rim', 47.8, 48.0, 7.92, 9.28, 6.12, 7.48, 'fence', 1, rz=20, nu=24, nv=14)
+for x, d in ((-15, 0), (58.2, -DR)):
+    boxes('Fence base', [(x, x+.5, -34, 60, d-.3, d+1.5)], 'concrete'); boxes('Fence posts', [(x+.1, x+.4, -34+i*6.7, -33.7+i*6.7, d+1.5, d+6) for i in range(15)], 'fence'); boxes('Fence rails', [(x+.18, x+.32, -34, 60, d+z, d+z+.12) for z in (1.8, 3.6, 5.6)], 'fence'); boxes('Fence bars', [(x+.21, x+.29, -34+i*.9, -33.92+i*.9, d+1.8, d+5.7) for i in range(105)], 'fence')
+boxes('Boundary wall', [(-14.5, 45.2, -6, -5.5, -.1, 5), (-14.5, -.5, 25.5, 26, -.1, 5)], 'wall'); boxes('Boundary coping', [(-14.6, 45.25, -6.08, -5.42, 5, 5.12), (-14.6, -.4, 25.42, 26.08, 5, 5.12)], 'stone')
 group('O_NEIGH')   # full 3-floor buildings, 4 ft beyond the boundary on both sides
 def neighbour(y0, y1, s, body, trim, seed):   # s: +1 when our house is towards +y
     X0, X1, FH, TOP = -4, 45.2, 10.5, 31.5; ys = y1 if s > 0 else y0; q = np.random.default_rng(seed); G, W, S2, B = [], [], [], []

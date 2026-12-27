@@ -43,7 +43,7 @@ ul{margin:0;padding-left:18px;color:var(--soft)}li{margin-bottom:8px}li b{color:
 <section id="stage" aria-label="3D model of the home"><canvas id="c"></canvas><div id="load">Loading the 3D home…</div>
 <div id="hint"></div>
 <div id="inset" hidden><span>From above</span></div>
-<div id="tools"><button id="vw" class="dr" hidden>Change view</button><button id="mir" class="dr" aria-pressed="false" hidden>Fold mirrors</button><button id="side" class="dr" hidden>Start: from left</button><button id="rst" class="dr" hidden>Start again</button><button id="who" hidden>Switch person</button><button id="fp" aria-pressed="false" hidden>First person</button><button id="dim" aria-pressed="true">Sizes</button><button id="eve" aria-pressed="false">Evening</button></div>
+<div id="tools"><button id="vw" class="dr" hidden>Change view</button><button id="mir" class="dr" aria-pressed="false" hidden>Fold mirrors</button><button id="side" class="dr" hidden>Start: from left</button><button id="rst" class="dr" hidden>Start on road</button><button id="who" hidden>Switch person</button><button id="fp" aria-pressed="false" hidden>First person</button><button id="dim" aria-pressed="true">Sizes</button><button id="eve" aria-pressed="false">Evening</button></div>
 <button id="act" hidden></button><div id="pad" hidden><span></span><button data-k="f" aria-label="Walk forward">↑</button><span></span><button data-k="l" aria-label="Step left">←</button><button data-k="b" aria-label="Walk back">↓</button><button data-k="r" aria-label="Step right">→</button></div>
 <div id="views"><div></div></div></section>
 <aside><h1>Our whole home, 1RK and 1BHK</h1>
@@ -52,7 +52,8 @@ ul{margin:0;padding-left:18px;color:var(--soft)}li{margin-bottom:8px}li b{color:
 <h2>Check before any work starts</h2><ul>
 <li><b>Parking and hall depth.</b> The parking is now exactly 10 × 10 ft, so the hall beside it is 14.5 ft instead of your sketch's 16 ft. The plot depth of 25 ft does not allow both. Measure it.</li>
 <li><b>The car.</b> A Nexon needs 399.5 cm of your 404.8 cm. Measure from the finished back wall to the road edge before you buy, and try it with a real car.</li>
-<li><b>No gate.</b> The parking is open to the road, so anyone can walk up to the car and to both main doors. The low wall protects only the front of the hall.</li>
+<li><b>No gate.</b> The parking is open to the road, so anyone can walk up to the car and to both main doors. Nothing stands between the road and the front of the house now, so consider a camera or a light there.</li>
+<li><b>Half-foot rise.</b> A car can't climb a half-foot step, so the 100 cm in front of the parking slopes down to the road. Rain will run along the road side, so ask for a small drain at the kerb.</li>
 <li><b>Neighbouring buildings.</b> They block much of the light on the east and west, so the parents' bedroom needs good lamps, and frosted glass or a sheer curtain for privacy.</li>
 <li><b>Storeroom walls.</b> Have a structural engineer confirm that they carry no beam or slab before you break them.</li>
 <li><b>Windows and vents.</b> Your sketch shows none in the 1BHK. I placed one each in the kitchen, hall and bedroom, and high vents to the void for the kitchen and bath. Use frosted glass there for privacy.</li>
@@ -70,11 +71,11 @@ const HOMES={
  bhk:["Parents' 1BHK",'For your family. The walls and doors stay where you drew them, and everything inside is new.']};
 const VIEWS={
  walk:{n:'Walk around',t:'Walk through your home',p:'You are the person in the home. Go up to a door, sofa, desk or bed and press E. Leave by a main door to reach the passage, garden and road.',d:[['Walk','W A S D or arrow keys'],['Look around','Drag with the mouse'],['Open, sit, lie down','E, or the orange button'],['Run','Hold Shift'],['First person','V'],['Lights','L'],['Switch person','C']]},
- drive:{h:'all',n:'Drive the car',t:'Can a Nexon fit? Try it',p:'The car, the parking and the road are all at real size, and the car stops when it touches anything. You start on the left side as you face the house. Nose first takes about 5 short moves. It is much easier to reverse down the road from the left and turn in backwards: press B to try that.',d:[['Easy way in, step 1','Press B once, then hold S to go straight back'],['Step 2','Stop when the back wheels reach the striped end of the low wall'],['Step 3','Hold Space and D to turn the wheel fully'],['Step 4','Hold S and D until almost straight, pause, then S'],['Drive and reverse','W and S, or the arrows'],['Steer','A and D'],['Brake','Space'],['Faster','Hold Shift'],['Change view','V'],['Fold mirrors','M'],['Start again','R'],['Change where you start','B'],['Get out','E'],['Car','3995 × 1804 mm, turning radius 5.1 m'],['Parking','10 × 10 ft, then 100 cm to the road']]},
- over:{n:'Overview',t:'The whole plan',p:'The walls are cut at 6.4 ft so you can see into every room.',d:{all:[['Your 1RK','14 × 25 ft, plus washroom'],["Parents' 1BHK",'About 24.5 × 25 ft with parking'],['Open void','5.2 × 9.6 ft, plus 3.7 × 4 ft'],['Garden','14 × 31 ft'],['Side passage, by the doors','5 ft'],['Front strip, by the road','100 cm, open to the road'],['Cement road','10 ft'],['Buildings either side','3 floors, 4 ft away']],rk:[['Hall and work','14 × 13.5 ft'],['Bedroom','14 × 11.2 ft'],['Washroom','5.2 × 7.9 ft'],['Void door','Opens from your hall']],bhk:[['Family hall','10 × 14.5 ft'],['Kitchen','14 × 10.3 ft'],['Pooja ghar','3.7 × 2.4 ft, in the kitchen'],['Bedroom','10 × 10 ft'],['Bath','6 × 4 ft'],['Toilet','3.7 × 5.3 ft'],['Parking','10 × 10 ft']]}},
+ drive:{h:'all',n:'Enter the car',t:'Can a Nexon fit? Try it',p:'You get in where the car stands, also when it is parked. Drive it out, or press R to start on the road. The car, the parking and the road are all at real size, and the car stops when it touches anything. On the road you start on the left side as you face the house. Nose first takes about 5 short moves. It is much easier to reverse down the road from the left and turn in backwards: press B to try that.',d:[['Easy way in, step 1','Press B once, then hold S to go straight back'],['Step 2','Stop when the back wheels are just before the car slope'],['Step 3','Hold Space and D to turn the wheel fully'],['Step 4','Hold S and D until almost straight, pause, then S'],['Drive and reverse','W and S, or the arrows'],['Steer','A and D'],['Brake','Space'],['Faster','Hold Shift'],['Change view','V'],['Fold mirrors','M'],['Start on the road','R'],['Change where you start','B'],['Get out','E'],['Car','3995 × 1804 mm, turning radius 5.1 m'],['Parking','10 × 10 ft, then a 100 cm slope to the road']]},
+ over:{n:'Overview',t:'The whole plan',p:'The walls are cut at 6.4 ft so you can see into every room.',d:{all:[['Your 1RK','14 × 25 ft, plus washroom'],["Parents' 1BHK",'About 24.5 × 25 ft with parking'],['Open void','5.2 × 9.6 ft, plus 3.7 × 4 ft'],['Garden','14 × 31 ft'],['Side passage, by the doors','5 ft'],['Front strip, by the road','100 cm, half a foot above the road'],['Cement road','10 ft'],['Buildings either side','3 floors, 4 ft away']],rk:[['Hall and work','14 × 13.5 ft'],['Bedroom','14 × 11.2 ft'],['Washroom','5.2 × 7.9 ft'],['Void door','Opens from your hall']],bhk:[['Family hall','10 × 14.5 ft'],['Kitchen','14 × 10.3 ft'],['Pooja ghar','3.7 × 2.4 ft, in the kitchen'],['Bedroom','10 × 10 ft'],['Bath','6 × 4 ft'],['Toilet','3.7 × 5.3 ft'],['Parking','10 × 10 ft']]}},
  plan:{n:'Plan',like:'over'},
  pass:{h:'all',n:'Passage',at:[47,-3.2,20,-2.6],t:'Side passage',p:'Both main doors open onto this passage, so each home comes and goes on its own. It stays level with the floors, with no steps for your parents.',d:[['Width','5 ft'],['Paving','2 ft matt anti-skid pavers'],['At each door','Lamp, name plate, mat, canopy']]},
- park:{h:'all',n:'Parking',at:[57,6.5,45.5,19],t:'Open car parking',p:'There is no gate, so the car comes straight in from the road. Walk up to the car and press E to enter it, or tap the car.',d:[['Parking','10 × 10 ft'],['To the road','100 cm more'],['Open front','16 ft wide'],['Car shown','Nexon size, 13.1 × 5.9 ft'],['Spare length','About 2 in (5.3 cm)'],['Low wall','2.6 ft, only in front of the hall'],['Mirror','Shows the road before you drive out']]},
+ park:{h:'all',n:'Parking',at:[57,6.5,45.5,19],t:'Open car parking',p:'There is no gate, so the car comes straight in from the road. Press Enter the car, or tap it, to drive.',d:[['Parking','10 × 10 ft'],['To the road','100 cm slope, half a foot down'],['Open front','16 ft wide'],['Car shown','Nexon size, 13.1 × 5.9 ft'],['Spare length','About 2 in (5.3 cm)'],['Your passage','Half a foot above the road']]},
  street:{h:'all',n:'Street',at:[84.5,10,45,10,17],t:'Your house from the road',p:'A cement colony road, with a 3-floor building on each side of your home.',d:[['Neighbours','3 floors, about 35 ft with parapet'],['Gap','4 ft from your boundary, both sides'],['Road','10 ft, cement slabs with joints']]},
  gard:{h:'all',n:'Garden',at:[-1.6,.6,-9.8,18],t:'Garden',p:'Lawn with a bench, a tea table and two shade trees. A hedge with flowers softens the colony fence.',d:[['Size','14 × 31 ft'],['Path','Stepping stones from the passage'],['Lights','Three low garden lamps']]},
  door:{h:'rk',n:'Main door',at:[12,.9,2.6,9.5],t:'Entry and mini hall',p:'You walk in along a clear passage. Shoes, keys and the laptop bag go on the right wall, and seating stays on the left.',d:[['Hall','14 × 13.5 ft'],['Floor tile','2 × 4 ft glossy white marble, vitrified'],['Sofa','6 ft, 2 to 3 seats'],['Shoe cabinet','3.5 ft, with mirror']]},
@@ -168,13 +169,17 @@ const D={x:37.115,y:20,a:0,v:0,st:0,roll:0,view:0,fold:false,moves:0,dir:0,touch
 const world=(f,l)=>[D.x+f*Math.cos(D.a)-l*Math.sin(D.a),D.y+f*Math.sin(D.a)+l*Math.cos(D.a)];
 const inCar=(x,y,m=0)=>{const u=x-D.x,v=y-D.y,f=u*Math.cos(D.a)+v*Math.sin(D.a),l=-u*Math.sin(D.a)+v*Math.cos(D.a);return f>-CAR.back-m&&f<CAR.front+m&&Math.abs(l)<CAR.half+m};
 // everything the car can touch, to the exact size drawn
-const BUMP=[[-.5,45.2,-.5,15,'the hall wall'],[34,34.92,14.9,25.1,'the back wall'],[-.5,45.2,25,25.5,'the side wall'],[45.2,47.2,25,25.5,'the side wall'],[47.7,48.2,-.55,9.1,'the low wall'],[-15,48.2,-6.08,-5.42,'the boundary wall'],[47.8,48.2,-34,-10,"the neighbour's wall"],[47.8,48.2,29.5,60,"the neighbour's wall"],[-4,45.2,-33,-10,"the neighbour's building"],[-4,45.2,29.5,56,"the neighbour's building"],[58.2,58.7,-34,60,'the fence across the road'],[48,59,-34,-32,'the end of the road'],[48,59,58,60,'the end of the road']];
+const BUMP=[[-.5,45.2,-.5,15,'the hall wall'],[34,34.92,14.9,25.1,'the back wall'],[-.5,45.2,25,25.5,'the side wall'],[-15,45.25,-6.08,-5.42,'the boundary wall'],[47.8,48.2,-34,-10,"the neighbour's wall"],[47.8,48.2,29.5,60,"the neighbour's wall"],[-4,45.2,-33,-10,"the neighbour's building"],[-4,45.2,29.5,56,"the neighbour's building"],[58.2,58.7,-34,60,'the fence across the road'],[48,59,-34,-32,'the end of the road'],[48,59,58,60,'the end of the road']];
 
 // does a box of the car, f0..f1 along it and l0..l1 across it, overlap a wall?
 function over(b,f0,f1,l0,l1,x=D.x,y=D.y,a=D.a){const c=Math.cos(a),n=Math.sin(a),C=Math.abs(c),N=Math.abs(n),p=(f1-f0)/2,q=(l1-l0)/2,mf=(f0+f1)/2,ml=(l0+l1)/2,X=x+mf*c-ml*n-(b[0]+b[1])/2,Y=y+mf*n+ml*c-(b[2]+b[3])/2,h=(b[1]-b[0])/2,k=(b[3]-b[2])/2;
  return Math.abs(X)<h+p*C+q*N&&Math.abs(Y)<k+p*N+q*C&&Math.abs(X*c+Y*n)<p+h*C+k*N&&Math.abs(-X*n+Y*c)<q+h*N+k*C}
 const walls=()=>BUMP;
-function bump(x,y,a){const h=CAR.half,m=CAR.mir;for(const b of walls()){if(over(b,-CAR.back,CAR.front,-h,h,x,y,a))return b[4];if(!D.fold&&over(b,CAR.mx-.33,CAR.mx,-m,m,x,y,a))return b[4]+' (mirror)'}return''}
+// height of the ground: the road is half a foot lower, with a slope only in front of the parking
+const RY=9.5,ground=(x,y)=>x<=45.2?0:x>=48.2?-.5:y>RY&&y<25?-.5*(x-45.2)/3:0;
+// a wheel cannot climb the half-foot kerb beside the slope
+const kerb=(x,y,a)=>{const c=Math.cos(a),s=Math.sin(a);for(const f of[0,CAR.wb])for(const l of[-CAR.half,CAR.half]){const u=x+f*c-l*s,v=y+f*s+l*c;if(u<48.22&&u>45.2&&(v<RY||v>25))return true}return false};
+function bump(x,y,a){const h=CAR.half,m=CAR.mir;for(const b of walls()){if(over(b,-CAR.back,CAR.front,-h,h,x,y,a))return b[4];if(!D.fold&&over(b,CAR.mx-.33,CAR.mx,-m,m,x,y,a))return b[4]+' (mirror)'}return kerb(x,y,a)?'the kerb: use the slope':''}
 
 // free space on one side of the car, in cm, up to 200
 function gap(k){const h=CAR.half,W=walls(),t=d=>{const q=d/30.48,z=k==='f'?[CAR.front,CAR.front+q,-h,h]:k==='b'?[-CAR.back-q,-CAR.back,-h,h]:k==='l'?[-CAR.back,CAR.front,h,h+q]:[-CAR.back,CAR.front,-h-q,-h];return W.some(b=>over(b,...z))};if(!t(200))return 201;let a=0,b=200;for(let i=0;i<11;i++){const m=(a+b)/2;t(m)?b=m:a=m}return a}
@@ -196,12 +201,12 @@ function leave(){D.v=0;D.st=0;for(const p of[[3.6,-3.9],[3.6,3.9],[-1,-3.9],[-1,
 let SOL=[];
 const WALLS=[[-.5,10.4,-.5,0],[13.6,14.5,-.5,0],[-.5,0,-.5,25.5],[-.5,45.2,25,25.5],[14,14.5,0,10.25],[14,14.5,12.75,17.45],[14,14.5,19.85,25],[14,20.2,16.8,17.13],[19.72,20.2,14.67,25],[0,10.3,13.36,13.83],[13.3,14,13.36,13.83],[8,14,22.9,25],
  [14.5,19.72,6.9,7.23],[19.72,20.2,-.5,10.67],[19.72,41.05,-.5,0],[44.15,45.2,-.5,0],[20.2,30.53,10.33,10.67],[23.87,24.2,10.67,14.67],[19.72,30.53,14.67,15],[30.2,30.53,10.67,11.25],[30.2,30.53,13.65,15.35],[30.2,30.53,18.05,25],[30.53,31.25,19.37,19.7],[33.55,34.2,19.37,19.7],[34.2,34.7,0,11.25],[34.2,34.7,14.15,15],[34.2,34.92,15,25],[34.2,45.2,14.5,15],[44.7,45.2,-.5,15],[20.2,26.4,15,17.05],[20.2,22.2,7.8,10.33],[17,19.72,.3,4.6],[14.5,19.72,4.4,7]].map(a=>[...a,1]);
-const THINGS=[[-15,48.2,-7,-5.5,1],[-15,-14.5,-6,26],[-14.5,-.5,25.5,26],[-.5,48.2,25.5,26],[58.2,58.7,-34,60],[47.7,48.2,-34,-6],[47.7,48.2,26,60],[48,59,-20,-19],[48,59,44,45],[14.5,17.1,.3,4.6],
+const THINGS=[[-15,45.2,-7,-5.5,1],[45.2,48.2,-34,-6],[-15,-14.5,-6,26],[-14.5,-.5,25.5,26],[-.5,48.2,25.5,26],[58.2,58.7,-34,60],[47.7,48.2,26,60],[48,59,-20,-19],[48,59,44,45],[14.5,17.1,.3,4.6],
  [0,7.25,11.15,13.5],[0,2.05,8.45,11.2],[3.65,5.4,9.45,11.15],[2.3,8.3,.2,3.1],[4.5,6.7,4.7,6.9],[8.4,9.7,2.4,3.6],[8.7,9.5,.4,1.3],[.1,2.3,.1,2.3],[12.95,14,3.75,7.35],[1.8,8,13.8,20.8],[.4,9.4,13.8,15.5],[1.2,5.4,23.6,25],[3.45,4.75,22.85,24.2],
  [18.07,19.72,17.6,19.75],[17.5,19.72,19.95,21.95],[17.02,19.72,22.1,22.3],[14.6,16.3,7.4,9.2],[17.7,19.7,7.6,9.4],[17.4,19.7,14.4,16.8],[21.7,23.87,12.5,14.67],[21.9,23.87,10.67,12.5],
  [41.6,44.7,4.3,10.5],[38.5,40.1,5.8,9],[41.1,44.7,10.7,14.5],[39.5,40.9,12.9,14.5],[37.9,39.4,12.9,14.5],[34.7,36.15,3.2,10.6],[37.15,40.65,0,1.1],[34.7,36.2,0,1.5],[20.2,30.25,0,2.08],[20.2,22.3,2,7.45],[30.4,34.2,0,2.65],[24.8,27.35,7.85,10.33],
  [20.2,27.2,18.75,24.1],[20.2,21.7,17.1,18.3],[28.75,30.2,20.6,24.2],[27.45,29.65,13.25,14.67],[24.2,25.5,11.3,13.3],[31.6,33.1,22.8,25],[33.05,34.2,20.2,21.3],
- [47.7,48.2,-.5,9.1],[45.2,47.3,25,25.5],[-14.5,-13.4,4,17.5],[-9,-1,24.2,25.5],[-9.5,-7.8,13,17.4],[-6.5,-4.3,14.1,18],[-2.3,-.5,10.7,12.5],[-11.5,-10.8,21,21.8],[-11.7,-11,-.6,.2],[7.8,8.6,-1.3,-.5],[38.2,39,-1.3,-.5]];
+ [-14.5,-13.4,4,17.5],[-9,-1,24.2,25.5],[-9.5,-7.8,13,17.4],[-6.5,-4.3,14.1,18],[-2.3,-.5,10.7,12.5],[-11.5,-10.8,21,21.8],[-11.7,-11,-.6,.2],[7.8,8.6,-1.3,-.5],[38.2,39,-1.3,-.5]];
 function solids(){SOL=[...WALLS,...THINGS];if(goal.slide<.5)SOL.push([10.3,13.3,13.3,13.55,1]);for(const k in DOORS)SOL.push(goal[k]>.5?DOORS[k][5]:[...DOORS[k][4],1])}
 const hit=(x,y,m=.4)=>SOL.some(([a,b,c,d])=>x>a-m&&x<b+m&&y>c-m&&y<d+m)||inCar(x,y,m);
 const blocked=(x,y,z,m=.22)=>z<5.4&&inCar(x,y,m)||z>9.2&&zone(x,y)!=='out'||SOL.some(([a,b,c,d,t])=>t&&x>a-m&&x<b+m&&y>c-m&&y<d+m);
@@ -224,11 +229,13 @@ const car=new THREE.Group,wheel={};S.add(car);{const o=V(37.115,20);for(const n 
  for(const[n,x,y,z]of[['FL',37.115+CAR.wb,20+CAR.half-.38,1.09],['FR',37.115+CAR.wb,20-CAR.half+.38,1.09],['RL',37.115,20+CAR.half-.38,1.09],['RR',37.115,20-CAR.half+.38,1.09],['SW',37.115-CAR.back+7.45,18.75,3.62]]){const q=new THREE.Group,v=V(x,y,z),g=G['DOOR_NX'+n+'__p'];q.rotation.order='YXZ';q.position.copy(v).sub(o);g.position.sub(v);q.add(g);car.add(q);wheel[n]=q}}
 const shade=new THREE.Mesh(new THREE.PlaneGeometry(15.4*F,8.2*F),blob.material);shade.rotation.x=-Math.PI/2;shade.position.set((CAR.front-CAR.back)/2*F,.012,0);car.add(shade);
 const tcam=new THREE.OrthographicCamera(-1,1,1,-1,.01,20);
-function place(){car.position.copy(V(D.x,D.y));car.rotation.y=D.a;const t=Math.atan(CAR.wb/CAR.turn*D.st);for(const k of['FL','FR','RL','RR'])wheel[k].rotation.set(0,k[0]==='F'?t:0,D.roll%6.28318);wheel.SW.rotation.x=-D.st*7}
+const tilt=()=>{const g=(f,l)=>ground(...world(f,l)),h=CAR.half-.38,a=g(0,h),b=g(0,-h),c=g(CAR.wb,h),d=g(CAR.wb,-h);return{z:(a+b)/2,p:Math.asin((c+d-a-b)/2/CAR.wb),r:Math.asin((a+c-b-d)/4/h)}};
+car.rotation.order='YXZ';
+function place(){const q=tilt();car.position.copy(V(D.x,D.y,q.z));car.rotation.set(q.r,D.a,q.p);const t=Math.atan(CAR.wb/CAR.turn*D.st);for(const k of['FL','FR','RL','RR'])wheel[k].rotation.set(0,k[0]==='F'?t:0,D.roll%6.28318);wheel.SW.rotation.x=-D.st*7}
 const seat=v=>{G.DOOR_NXIN__p.visible=wheel.SW.visible=v;G.DOOR_NXTOP__p.visible=!v};
 const VN=['Behind the car','From above','Driver\'s seat'];
-function aim(){const c=[Math.cos(D.a),Math.sin(D.a)],W=stage.clientWidth/stage.clientHeight;if(D.view===0){const p=Math.max(-1.1,Math.min(-.22,w.pitch)),h=D.a+w.yaw,m=world(4.4,0),d=25*Math.max(1,1.15/W),x=Math.min(84,m[0]-Math.cos(h)*Math.cos(p)*d),y=Math.max(-32,Math.min(57,m[1]-Math.sin(h)*Math.cos(p)*d));cam.position.copy(V(x,y,2-Math.sin(p)*d));cam.lookAt(V(m[0]+c[0]*2,m[1]+c[1]*2,2.2))}
- else if(D.view===2){const e=world(3.35,-1.25);cam.position.copy(V(...e,4.4));cam.rotation.order='YXZ';cam.rotation.set(w.pitch,D.a-Math.PI/2+w.yaw,0)}}
+function aim(){const c=[Math.cos(D.a),Math.sin(D.a)],W=stage.clientWidth/stage.clientHeight;if(D.view===0){const p=Math.max(-1.1,Math.min(-.22,w.pitch)),h=D.a+w.yaw,m=world(4.4,0),d=25*Math.max(1,1.15/W),x=Math.min(84,m[0]-Math.cos(h)*Math.cos(p)*d),y=Math.max(-32,Math.min(57,m[1]-Math.sin(h)*Math.cos(p)*d));const g=tilt().z;cam.position.copy(V(x,y,g+2-Math.sin(p)*d));cam.lookAt(V(m[0]+c[0]*2,m[1]+c[1]*2,g+2.2))}
+ else if(D.view===2){const e=world(3.35,-1.25),q=tilt();cam.position.copy(V(...e,q.z+4.4+Math.sin(q.p)*3.35));cam.rotation.order='YXZ';cam.rotation.set(w.pitch+q.p*Math.cos(w.yaw),D.a-Math.PI/2+w.yaw,0)}}
 // a flat view from 7.9 ft up looking down, so roofs never hide the car
 function above(x,y,half,up,W){tcam.left=-half*W*F;tcam.right=half*W*F;tcam.top=half*F;tcam.bottom=-half*F;tcam.position.copy(V(x,y,7.9));tcam.up.copy(up);tcam.lookAt(V(x,y,0));tcam.updateProjectionMatrix()}
 function inset(){const b=$('inset').getBoundingClientRect(),q=stage.getBoundingClientRect(),x=b.left-q.left,y=q.bottom-b.bottom,m=world(4.4,0);above(...m,10.5,new THREE.Vector3(Math.cos(D.a),0,-Math.sin(D.a)),1);seat(false);const c=cut.value;cut.value=0;R.setScissorTest(true);R.setScissor(x,y,b.width,b.height);R.setViewport(x,y,b.width,b.height);R.render(S,tcam);R.setScissorTest(false);R.setViewport(0,0,stage.clientWidth,stage.clientHeight);cut.value=c;seat(D.view===2)}
@@ -240,6 +247,7 @@ $('vw').onclick=()=>dv(D.view+1);$('mir').onclick=fold;$('rst').onclick=again;co
 // where the visitor is: the person in 'walk', the camera in the other eye-level views
 const spot=()=>st.view==='walk'?[P.x,P.y]:[cam.position.x/F,-cam.position.z/F];
 // the point of the car body closest to the visitor
+const step=()=>{const g=ground(P.x,P.y);return P.x>47.9&&P.x<48.5&&(P.y<RY||P.y>25)?-.5*(P.x-47.9)/.6:g};
 const beside=(x,y)=>{const c=Math.cos(D.a),s=Math.sin(D.a),u=(x-D.x)*c+(y-D.y)*s,v=(y-D.y)*c-(x-D.x)*s;return world(Math.max(-CAR.back,Math.min(CAR.front,u)),Math.max(-CAR.half,Math.min(CAR.half,v)))};
 const enter=()=>{D.keep=1;D.view=2;go('drive')};
 const isDoor=n=>/(door|void)$/.test(n);
@@ -249,7 +257,7 @@ const near=()=>{const[px,py]=spot(),o=(k,n)=>(goal[k]>.5?'Close the ':'Open the 
   [42.4,7.4,2.6,'Sit on the sofa',()=>sit(42.9,7.4,Math.PI/2,1.9,'sit')],[42.4,12.1,2.4,'Sit in the reading chair',()=>sit(42.7,12.5,Math.PI*.75,1.75,'sit')],
   [25.5,18.4,2.3,'Lie down on the bed',()=>lie(26.9,20.2,-Math.PI/2)],[27.4,21.4,1.8,'Lie down on the bed',()=>lie(26.9,20.2,-Math.PI/2)],[-7.6,15.2,2.2,'Sit on the bench',()=>sit(-8.5,14.6,-Math.PI/2,1.55,'sit')],[-5.4,17.6,2,'Sit at the tea table',()=>sit(-5.4,17.2,Math.PI,1.75,'sit')]];
  for(const k in DOORS){const d=DOORS[k];L.push([d[7],d[8],2.4,o(k,d[6]),()=>tog(k)])}
- let best=null,bd=9;for(const a of L){const d=Math.hypot(a[0]-px,a[1]-py);if(d<a[2]&&d<bd&&(isDoor(a[3])||st.view==='walk'&&clear(px,py,a[0],a[1]))){best=a;bd=d}}return best};
+ let best=null,bd=9;for(const a of L){const d=Math.hypot(a[0]-px,a[1]-py);if(d<a[2]&&d<bd&&(isDoor(a[3])||(st.view==='walk'||a[4]===enter)&&clear(px,py,a[0],a[1]))){best=a;bd=d}}return best||(/^(park|street)$/.test(st.view)?[0,0,0,'Enter the car',enter]:null)};
 // nothing can be used through a wall
 const clear=(x,y,a,b)=>{for(let i=1;i<10;i++){const u=x+(a-x)*i/10,v=y+(b-y)*i/10;if(SOL.some(s=>s[4]&&u>s[0]&&u<s[1]&&v>s[2]&&v<s[3]))return false}return true};
 const tog=k=>{goal[k]=goal[k]>.5?0:1;solids()};
@@ -261,11 +269,11 @@ let fp=false;const tp=()=>st.view==='walk';
 function pose(dt,move){const k=Math.min(1,dt*12),to=(o,a,v)=>{o.rotation[a]+=(v-o.rotation[a])*k};P.t+=dt*(w.run?12:8)*(move?1:0);
  const sw=move?Math.sin(P.t)*(w.run?.85:.55):0,sitg=P.pose==='sit'||P.pose==='type',ty=P.pose==='type';
  for(const[n,d]of[['L',1],['R',-1]]){to(J['leg'+n],'x',sitg?1.5:sw*d);to(J['kn'+n],'x',sitg?-1.5:move?-Math.max(0,-Math.cos(P.t)*d)*.9:0);to(J['arm'+n],'x',ty?.75:sitg?.45:-sw*d*.8);to(J['el'+n],'x',ty?.85+Math.sin(performance.now()/90+d)*.04:sitg?.8:move?.35:.12)}
- me.position.copy(V(P.x,P.y,P.pose==='stand'?0:P.pose==='lie'?P.z:P.z-2.95));me.position.y+=move?Math.abs(Math.cos(P.t))*.05*F:0;
+ me.position.copy(V(P.x,P.y,P.pose==='stand'?step():P.pose==='lie'?P.z:P.z-2.95));me.position.y+=move?Math.abs(Math.cos(P.t))*.05*F:0;
  me.rotation.set(P.pose==='lie'?Math.PI/2:0,P.h,0)}
-function follow(){const c=Math.cos(w.pitch),f=[-Math.sin(w.yaw)*c,Math.cos(w.yaw)*c,Math.sin(w.pitch)],low=P.pose==='lie',head=low?[P.x+Math.sin(P.h)*4.6,P.y-Math.cos(P.h)*4.6,4.2]:[P.x,P.y,P.pose==='stand'?5.2:P.z+2.35];
+function follow(){const c=Math.cos(w.pitch),f=[-Math.sin(w.yaw)*c,Math.cos(w.yaw)*c,Math.sin(w.pitch)],low=P.pose==='lie',head=low?[P.x+Math.sin(P.h)*4.6,P.y-Math.cos(P.h)*4.6,4.2]:[P.x,P.y,P.pose==='stand'?5.2+step():P.z+2.35];
  let d=0;if(!fp){while(d<7&&!blocked(head[0]-f[0]*(d+.15),head[1]-f[1]*(d+.15),head[2]-f[2]*(d+.15)))d+=.15}
- me.visible=!fp&&d>(P.pose==='stand'?1.3:2.4);blob.visible=me.visible&&P.pose==='stand';blob.position.copy(V(P.x,P.y,.085));const rm=zone(P.x,P.y);if(PR&&M.top.envMap!==PR[rm])for(const k in M){if(!M[k].envMap)M[k].needsUpdate=true;M[k].envMap=PR[rm]}cam.position.copy(V(head[0]-f[0]*d,head[1]-f[1]*d,Math.max(.5,head[2]-f[2]*d)));look()}
+ me.visible=!fp&&d>(P.pose==='stand'?1.3:2.4);blob.visible=me.visible&&P.pose==='stand';blob.position.copy(V(P.x,P.y,step()+.085));const rm=zone(P.x,P.y);if(PR&&M.top.envMap!==PR[rm])for(const k in M){if(!M[k].envMap)M[k].needsUpdate=true;M[k].envMap=PR[rm]}cam.position.copy(V(head[0]-f[0]*d,head[1]-f[1]*d,Math.max(.5+ground(head[0]-f[0]*d,head[1]-f[1]*d),head[2]-f[2]*d)));look()}
 const look=()=>{cam.rotation.order='YXZ';cam.rotation.set(w.pitch,w.yaw,0);draw()};
 function layers(){const x=cam.position.x/F,y=-cam.position.z/F,drv=st.view==='drive',out=orbit(),zn=out?'':drv?'out':zone(x,y),rk=/^(hall|bed|bath)$/.test(zn),bhk=zn[0]==='p';const cw=drv&&D.view===0;cut.value=out||cw?1:0;place();
  // skip whichever home can't be seen from here
@@ -281,7 +289,7 @@ const SPAN={all:[22,9.7,1.45,166],rk:[8.6,12.2,1,104],bhk:[32.6,12.2,1,104]};
 function go(k){st.view=k;const v=VIEWS[k],o=orbit(),W=stage.clientWidth/stage.clientHeight,touch=matchMedia('(pointer:coarse),(max-width:820px)').matches;oc.enabled=o;$('pad').hidden=o;$('who').hidden=$('fp').hidden=k!=='walk';$('act').hidden=true;w.keys.clear();me.visible=blob.visible=k==='walk';relight();for(const b of document.querySelectorAll('.dr'))b.hidden=k!=='drive';$('dim').hidden=k==='drive';$('inset').hidden=true;hud='';
  if(!o&&k!=='walk'){for(const d of{bath:['wc'],door:['main'],pass:['pmain','main'],void:['void'],pbath:['pbath'],pwc:['pwc'],pbed:['pbed']}[k]||[])goal[d]=door[d]=1}solids();
  if(o){const[x,y,z,far]=SPAN[st.home];cam.fov=k==='plan'?14:38;const f=z*Math.max(1,(st.home==='all'?1.5:1.25)/W);oc.target.copy(V(x,k==='plan'?y+.01:y,0));cam.position.copy(k==='plan'?V(x,y,Math.max(far,(st.home==='all'?320:125)/W+10)):V(x+17*f,y-25*f,32*f));oc.maxDistance=k==='plan'?140:50;oc.update();$('hint').textContent='Drag to turn, scroll or pinch to zoom.'}
- else if(k==='drive'){if(D.fresh&&!D.keep)road();D.keep=0;D.v=0;solids();dv(D.view)}
+ else if(k==='drive'){D.keep=0;D.v=0;solids();dv(D.view)}
  else if(k==='walk'){stand();if(hit(P.x,P.y,.35)){P.x=11.6;P.y=6}cam.fov=W<1?72:60;follow();$('hint').textContent=touch?'Hold the arrows to walk. Tap a door to open it, or the car to enter it.':'W A S D to walk, drag to look. Click a door to open it, or the car to enter it. E also works.'}
  else{cam.fov=W<1?78:64;const[x,y,a,c,h=5.3]=v.at;cam.position.copy(V(x,y,h));w.yaw=Math.atan2(-(a-x),c-y);w.pitch=/^p?bath$|pwc/.test(k)?-.3:k==='street'?-.02:-.17;look();if(h>6)$('pad').hidden=true;$('hint').textContent=h>6?'Drag to look around. Pick Walk around or Parking to walk.':touch?'Hold the arrows to walk. Tap a door to open it.':'W A S D to walk, drag to look. Click a door to open it.'}
  cam.updateProjectionMatrix();text();if(k!=='drive')seat(false);draw()}
@@ -292,7 +300,7 @@ async function relight(){const k=lmKey(),e=st.eve;const n=++job;if(relight.k===k
  stage.classList.toggle('night',e);draw()}
 function light(){$('eve').setAttribute('aria-pressed',st.eve);return relight()}
 $('modes').onclick=e=>{const k=e.target.dataset.k;if(k){st.home=k;const h=VIEWS[st.view].h;bar();if(tp()){stand();[P.x,P.y,P.h]=k==='bhk'?[42.4,2,.6]:k==='rk'?[11.6,6,.3]:[P.x,P.y,P.h];if(k!=='all')w.yaw=P.h}go(h&&h!==k?'over':st.view)}};
-vb.onclick=e=>{const k=e.target.dataset.k;if(k)go(k)};
+vb.onclick=e=>{const k=e.target.dataset.k;if(k)k==='drive'&&st.view!=='drive'?enter():go(k)};
 $('dim').onclick=()=>{st.dim=!st.dim;$('dim').setAttribute('aria-pressed',st.dim);if(st.dim&&!orbit())go('over');draw()};const lights=()=>{st.eve=!st.eve;light()},swap=()=>{who=1-who;dress();draw()},eyes=()=>{fp=!fp;$('fp').setAttribute('aria-pressed',fp);draw()};$('eve').onclick=lights;$('who').onclick=swap;$('fp').onclick=eyes;$('act').onclick=act;
 const c=R.domElement;let drag=null,press=null;
 c.addEventListener('pointerdown',e=>{if(!orbit()){drag=[e.clientX,e.clientY];press=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)}});
@@ -303,7 +311,7 @@ for(const t of['pointerup','pointercancel'])c.addEventListener(t,()=>drag=press=
 const ray=new THREE.Raycaster;
 function knock(e){const b=c.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-b.left)/b.width*2-1,y:1-(e.clientY-b.top)/b.height*2},cam);const[px,py]=spot();let best=null;
  for(const[k,o]of[...Object.entries(hinge),['slide',G.DOOR_SLIDE__p],...Object.entries(G).filter(([k])=>/^DOOR_NX(BODY|TOP|F|R)/.test(k)).map(([,o])=>['car',o])]){const h=ray.intersectObject(o,true)[0];if(h&&(!best||h.distance<best.h.distance))best={k,h}}
- if(!best)return;const x=best.h.point.x/F,y=-best.h.point.z/F,d=Math.hypot(x-px,y-py),t=Math.max(0,1-.7/d);if(d<9&&clear(px,py,px+(x-px)*t,py+(y-py)*t)){best.k==='car'?tp()&&P.pose==='stand'&&enter():tog(best.k);draw()}}
+ if(!best)return;const x=best.h.point.x/F,y=-best.h.point.z/F,d=Math.hypot(x-px,y-py),t=Math.max(0,1-.7/d);if(d<(best.k==='car'?60:9)&&clear(px,py,px+(x-px)*t,py+(y-py)*t)){best.k==='car'?enter():tog(best.k);draw()}}
 const K={KeyW:'f',ArrowUp:'f',KeyS:'b',ArrowDown:'b',KeyA:'l',ArrowLeft:'l',KeyD:'r',ArrowRight:'r'};
 addEventListener('keydown',e=>{w.run=e.shiftKey;if(st.view==='drive'&&!e.ctrlKey&&!e.metaKey){if(e.code==='Space'){e.preventDefault();w.keys.add('stop');draw();return}const f={KeyV:()=>dv(D.view+1),KeyM:fold,KeyR:again,KeyB:side,KeyL:lights}[e.code];if(f){if(!e.repeat){f();draw()}return}}if(e.code==='KeyE'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!orbit()){act();return}if(tp()&&!e.repeat&&!e.ctrlKey&&!e.metaKey){const f={KeyV:eyes,KeyC:swap,KeyL:lights}[e.code];if(f){f();return}}if(K[e.code]&&!orbit()&&!e.ctrlKey&&!e.metaKey){e.preventDefault();w.keys.add(K[e.code]);draw()}});addEventListener('keyup',e=>{w.run=e.shiftKey;w.keys.delete(e.code==='Space'?'stop':K[e.code])});addEventListener('blur',()=>w.keys.clear());
 for(const p of $('pad').querySelectorAll('button')){p.onpointerdown=e=>{e.preventDefault();w.keys.add(p.dataset.k);draw()};for(const t of['pointerup','pointerleave','pointercancel'])p.addEventListener(t,()=>w.keys.delete(p.dataset.k))}
