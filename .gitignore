@@ -1,0 +1,26 @@
+# Blender backups
+*.blend1
+*.blend2
+
+# Half-finished builds and logs
+web_next/
+progress.json
+dist/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Tools and system files
+node_modules/
+__pycache__/
+*.pyc
+.vercel/
+.netlify/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
