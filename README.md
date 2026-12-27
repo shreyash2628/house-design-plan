@@ -14,7 +14,7 @@ node serve.mjs
 
 Then open http://localhost:4178. Opening `index.html` by double-click won't work.
 
-Walk with W A S D or the arrow keys, drag to look around, and click a door to open it.
+Walk with W A S D or the arrow keys, drag to look around, and click a door to open it. Walk up to the car and press E to enter it, then drive with W A S D: every size is real, so you can test whether a Nexon-sized car fits the parking.
 
 ## What is where
 
@@ -42,4 +42,4 @@ If you only changed `viewer.src.html`, run `node build_viewer.mjs`.
 
 ## Check before building
 
-Sizes come from a hand-drawn sketch. The hall (15 ft) and parking (9.5 ft) depths, ceiling height and 1BHK windows are assumptions. Measure on site and ask a structural engineer before breaking any wall.
+Sizes come from a hand-drawn sketch. The parking is set to 10 × 10 ft plus a 100 cm strip to a 10 ft road, which leaves 14.5 ft for the hall. Ceiling height, 1BHK window sizes, the neighbouring buildings and the fence across the road are assumptions. Measure on site and ask a structural engineer before breaking any wall.

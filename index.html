@@ -24,6 +24,8 @@ button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 #pad{position:absolute;right:16px;bottom:84px;display:grid;grid-template-columns:repeat(3,48px);gap:4px}
 #pad button{background:#182d29cc;height:48px;padding:0;font-size:20px;touch-action:none;user-select:none}
 #act{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);background:var(--hot);color:#1d120d;z-index:2;padding:0 20px;white-space:nowrap;box-shadow:0 4px 16px #0005}
+#inset{position:absolute;left:16px;bottom:84px;width:min(26%,220px);aspect-ratio:1;border:2px solid #f3efe6;border-radius:4px;pointer-events:none}#inset span{position:absolute;left:4px;top:2px;font-size:12px;font-weight:600;color:#fff;text-shadow:0 1px 3px #000}
+#hint b{display:block}#hint .bad{color:#ffb59a}#hint .ok{color:#a9e3b4}
 #hint{position:absolute;left:16px;top:16px;max-width:min(320px,34%);background:#182d29cc;border-radius:8px;padding:8px 12px;font-size:14px}
 .tag{position:absolute;left:0;top:0;background:#182d29;color:#f3efe6;font-size:13px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap;pointer-events:none}
 .tag.z{background:var(--hot);color:#1d120d}
@@ -36,19 +38,22 @@ dl{margin:0}dl div{display:flex;justify-content:space-between;gap:16px;padding:8
 dt{color:var(--soft)}dd{margin:0;font-weight:600;text-align:right}
 ul{margin:0;padding-left:18px;color:var(--soft)}li{margin-bottom:8px}li b{color:var(--ink)}
 [hidden]{display:none!important}
-@media(max-width:820px){main{display:block;height:auto}#stage{height:68svh}#views div{max-width:100%}#hint{font-size:13px;padding:6px 10px;max-width:33%}#act{left:16px;transform:none;bottom:92px;max-width:calc(100% - 200px);white-space:normal}aside{overflow:visible;padding:24px 16px 48px}#tools{gap:4px}#tools button{padding:0 10px;font-size:14px}}
+@media(max-width:820px){main{display:block;height:auto}#stage{height:68svh}#views div{max-width:100%}#hint{font-size:13px;padding:6px 10px;max-width:33%}#inset{bottom:148px;width:min(30%,180px)}#act{left:16px;transform:none;bottom:92px;max-width:calc(100% - 200px);white-space:normal}aside{overflow:visible;padding:24px 16px 48px}#tools{gap:4px}#tools button{padding:0 10px;font-size:14px}}
 </style></head><body><main>
 <section id="stage" aria-label="3D model of the home"><canvas id="c"></canvas><div id="load">Loading the 3D home…</div>
 <div id="hint"></div>
-<div id="tools"><button id="who" hidden>Switch person</button><button id="fp" aria-pressed="false" hidden>First person</button><button id="dim" aria-pressed="true">Sizes</button><button id="eve" aria-pressed="false">Evening</button></div>
+<div id="inset" hidden><span>From above</span></div>
+<div id="tools"><button id="vw" class="dr" hidden>Change view</button><button id="mir" class="dr" aria-pressed="false" hidden>Fold mirrors</button><button id="side" class="dr" hidden>Start: from left</button><button id="rst" class="dr" hidden>Start again</button><button id="who" hidden>Switch person</button><button id="fp" aria-pressed="false" hidden>First person</button><button id="dim" aria-pressed="true">Sizes</button><button id="eve" aria-pressed="false">Evening</button></div>
 <button id="act" hidden></button><div id="pad" hidden><span></span><button data-k="f" aria-label="Walk forward">↑</button><span></span><button data-k="l" aria-label="Step left">←</button><button data-k="b" aria-label="Walk back">↓</button><button data-k="r" aria-label="Step right">→</button></div>
 <div id="views"><div></div></div></section>
 <aside><h1>Our whole home, 1RK and 1BHK</h1>
 <div id="modes"></div><p id="modetext"></p>
 <h2 id="rt"></h2><p id="rp"></p><dl id="rd"></dl>
 <h2>Check before any work starts</h2><ul>
-<li><b>Parking and hall depth.</b> Your sketch gives 10 ft of parking and a 16 ft hall, which is more than the 25 ft plot depth. I used 9.5 ft and 15 ft plus the wall between them. Measure both.</li>
-<li><b>The car.</b> An 11.8 ft hatchback is longer than the 10 ft bay, so its nose covers most of the 3 ft front passage.</li>
+<li><b>Parking and hall depth.</b> The parking is now exactly 10 × 10 ft, so the hall beside it is 14.5 ft instead of your sketch's 16 ft. The plot depth of 25 ft does not allow both. Measure it.</li>
+<li><b>The car.</b> A Nexon needs 399.5 cm of your 404.8 cm. Measure from the finished back wall to the road edge before you buy, and try it with a real car.</li>
+<li><b>No gate.</b> The parking is open to the road, so anyone can walk up to the car and to both main doors. The low wall protects only the front of the hall.</li>
+<li><b>Neighbouring buildings.</b> They block much of the light on the east and west, so the parents' bedroom needs good lamps, and frosted glass or a sheer curtain for privacy.</li>
 <li><b>Storeroom walls.</b> Have a structural engineer confirm that they carry no beam or slab before you break them.</li>
 <li><b>Windows and vents.</b> Your sketch shows none in the 1BHK. I placed one each in the kitchen, hall and bedroom, and high vents to the void for the kitchen and bath. Use frosted glass there for privacy.</li>
 <li><b>Void.</b> It has only the door from your 1RK, so your family can't reach it. It needs a floor drain, and the door needs a raised sill against rain.</li>
@@ -65,10 +70,12 @@ const HOMES={
  bhk:["Parents' 1BHK",'For your family. The walls and doors stay where you drew them, and everything inside is new.']};
 const VIEWS={
  walk:{n:'Walk around',t:'Walk through your home',p:'You are the person in the home. Go up to a door, sofa, desk or bed and press E. Leave by a main door to reach the passage, garden and road.',d:[['Walk','W A S D or arrow keys'],['Look around','Drag with the mouse'],['Open, sit, lie down','E, or the orange button'],['Run','Hold Shift'],['First person','V'],['Lights','L'],['Switch person','C']]},
- over:{n:'Overview',t:'The whole plan',p:'The walls are cut at 6.4 ft so you can see into every room.',d:{all:[['Your 1RK','14 × 25 ft, plus washroom'],["Parents' 1BHK",'About 24.5 × 25 ft with parking'],['Open void','5.2 × 9.6 ft, plus 3.7 × 4 ft'],['Garden','14 × 31 ft'],['Side passage, by the doors','5 ft'],['Front passage, by the road','3 ft'],['Colony road','10 ft']],rk:[['Hall and work','14 × 13.5 ft'],['Bedroom','14 × 11.2 ft'],['Washroom','5.2 × 7.9 ft'],['Void door','Opens from your hall']],bhk:[['Family hall','10 × 15 ft'],['Kitchen','14 × 10.3 ft'],['Pooja ghar','3.7 × 2.4 ft, in the kitchen'],['Bedroom','10 × 10 ft'],['Bath','6 × 4 ft'],['Toilet','3.7 × 5.3 ft'],['Parking','10 × 9.5 ft']]}},
+ drive:{h:'all',n:'Drive the car',t:'Can a Nexon fit? Try it',p:'The car, the parking and the road are all at real size, and the car stops when it touches anything. You start on the left side as you face the house. Nose first takes about 5 short moves. It is much easier to reverse down the road from the left and turn in backwards: press B to try that.',d:[['Easy way in, step 1','Press B once, then hold S to go straight back'],['Step 2','Stop when the back wheels reach the striped end of the low wall'],['Step 3','Hold Space and D to turn the wheel fully'],['Step 4','Hold S and D until almost straight, pause, then S'],['Drive and reverse','W and S, or the arrows'],['Steer','A and D'],['Brake','Space'],['Faster','Hold Shift'],['Change view','V'],['Fold mirrors','M'],['Start again','R'],['Change where you start','B'],['Get out','E'],['Car','3995 × 1804 mm, turning radius 5.1 m'],['Parking','10 × 10 ft, then 100 cm to the road']]},
+ over:{n:'Overview',t:'The whole plan',p:'The walls are cut at 6.4 ft so you can see into every room.',d:{all:[['Your 1RK','14 × 25 ft, plus washroom'],["Parents' 1BHK",'About 24.5 × 25 ft with parking'],['Open void','5.2 × 9.6 ft, plus 3.7 × 4 ft'],['Garden','14 × 31 ft'],['Side passage, by the doors','5 ft'],['Front strip, by the road','100 cm, open to the road'],['Cement road','10 ft'],['Buildings either side','3 floors, 4 ft away']],rk:[['Hall and work','14 × 13.5 ft'],['Bedroom','14 × 11.2 ft'],['Washroom','5.2 × 7.9 ft'],['Void door','Opens from your hall']],bhk:[['Family hall','10 × 14.5 ft'],['Kitchen','14 × 10.3 ft'],['Pooja ghar','3.7 × 2.4 ft, in the kitchen'],['Bedroom','10 × 10 ft'],['Bath','6 × 4 ft'],['Toilet','3.7 × 5.3 ft'],['Parking','10 × 10 ft']]}},
  plan:{n:'Plan',like:'over'},
  pass:{h:'all',n:'Passage',at:[47,-3.2,20,-2.6],t:'Side passage',p:'Both main doors open onto this passage, so each home comes and goes on its own. It stays level with the floors, with no steps for your parents.',d:[['Width','5 ft'],['Paving','2 ft matt anti-skid pavers'],['At each door','Lamp, name plate, mat, canopy']]},
- park:{h:'all',n:'Parking',at:[56,6.5,40,19.5],t:'Car parking',p:'Covered parking off the colony road, with a point for charging.',d:[['Bay','10 × 9.5 ft'],['Car shown','Hatchback, 11.8 × 5.4 ft'],['Overhang','About 2 ft into the front passage']]},
+ park:{h:'all',n:'Parking',at:[57,6.5,45.5,19],t:'Open car parking',p:'There is no gate, so the car comes straight in from the road. Walk up to the car and press E to enter it, or tap the car.',d:[['Parking','10 × 10 ft'],['To the road','100 cm more'],['Open front','16 ft wide'],['Car shown','Nexon size, 13.1 × 5.9 ft'],['Spare length','About 2 in (5.3 cm)'],['Low wall','2.6 ft, only in front of the hall'],['Mirror','Shows the road before you drive out']]},
+ street:{h:'all',n:'Street',at:[84.5,10,45,10,17],t:'Your house from the road',p:'A cement colony road, with a 3-floor building on each side of your home.',d:[['Neighbours','3 floors, about 35 ft with parapet'],['Gap','4 ft from your boundary, both sides'],['Road','10 ft, cement slabs with joints']]},
  gard:{h:'all',n:'Garden',at:[-1.6,.6,-9.8,18],t:'Garden',p:'Lawn with a bench, a tea table and two shade trees. A hedge with flowers softens the colony fence.',d:[['Size','14 × 31 ft'],['Path','Stepping stones from the passage'],['Lights','Three low garden lamps']]},
  door:{h:'rk',n:'Main door',at:[12,.9,2.6,9.5],t:'Entry and mini hall',p:'You walk in along a clear passage. Shoes, keys and the laptop bag go on the right wall, and seating stays on the left.',d:[['Hall','14 × 13.5 ft'],['Floor tile','2 × 4 ft glossy white marble, vitrified'],['Sofa','6 ft, 2 to 3 seats'],['Shoe cabinet','3.5 ft, with mirror']]},
  desk:{h:'rk',n:'Workstation',at:[8.4,6.4,3.1,12.6],t:'Fitted L-shaped workstation',p:'One built-in unit in walnut and off-white fills the wall. Monitors sit on the main side, and your laptop is on the left side, a swivel of the chair away.',d:[['Main side','7.2 ft wide, 2.3 ft deep'],['Laptop side','5 ft along the left wall, 2 ft deep'],['Drawers','3 under the laptop side, 3 beside the PC'],['Above the desk','Lit open shelf, 6 closed cabinets to the ceiling'],['Main monitor','34 in ultrawide on arm'],['Second monitor','24 in vertical, for logs and docs'],['Laptop','On a stand, wired to a Thunderbolt dock'],['Under the desk','PC bay, UPS, cable tray'],['Wiring to ask for','8 sockets, LAN point, router shelf']]},
@@ -76,7 +83,7 @@ const VIEWS={
  bed:{h:'rk',n:'Bedroom',at:[12.8,22.3,4.2,15.4],t:'Bedroom for two',p:'The partition moved 2 ft back so it clears the void door. Your heads still point east, and the south window stays clear beside the bed.',d:[['Bed','King, 6 × 6.5 ft, with storage'],['Wardrobe','6 ft wide, 2 ft deep, with loft'],['Bed to wardrobe','2.1 ft, sliding shutters'],['Dresser','4.2 ft, on the back wall']]},
  bath:{h:'rk',n:'Washroom',at:[14.9,18.65,18.6,21.3],t:'Your washroom',p:'The dry side is at the door and the wet side at the far end, so the floor you step on stays dry.',d:[['Floor tile','2 × 2 ft matt grey, anti-skid'],['Wall tile','2 × 4 ft white marble, green in the shower'],['Shower','5.2 × 2.8 ft'],['Vanity','2 ft, with mirror cabinet'],['WC','Wall-hung, with health faucet']]},
  void:{h:'rk',n:'Void',at:[15.3,13.8,20.6,9.6],t:'Open void with plants',p:'It stays open to the sky and brings light and air to the middle of the plot. A glass door from your hall opens into it.',d:[['Size','5.2 × 9.6 ft, plus 3.7 × 4 ft'],['Door','2.6 ft, glass, black frame'],['Floor','Matt pavers with a drain'],['Plants','Large pots and two wall planters']]},
- phall:{h:'bhk',n:'Family hall',at:[36,13.6,42.6,4.6],t:'Family hall',p:'The sofa has its back to the road window and faces the TV. An open passage, with no door, leads to the kitchen and bedroom.',d:[['Size','10 × 15 ft'],['Sofa','6 ft, higher seat for easy standing'],['TV','55 in, on a walnut panel'],['Reading chair','In the quiet corner'],['By the door','Shoe cabinet and a bench to sit on']]},
+ phall:{h:'bhk',n:'Family hall',at:[36,13.6,42.6,4.6],t:'Family hall',p:'The sofa has its back to the road window and faces the TV. An open passage, with no door, leads to the kitchen and bedroom.',d:[['Size','10 × 14.5 ft'],['Sofa','6 ft, higher seat for easy standing'],['TV','55 in, on a walnut panel'],['Reading chair','In the quiet corner'],['By the door','A window, with a shoe cabinet and a bench below']]},
  pkit:{h:'bhk',n:'Kitchen',at:[33.6,9.7,24.5,2.6],t:'Kitchen',p:'An L-shaped counter in green and off-white, with the fridge on the wall opposite. The sink is under the window, and you face east while cooking.',d:[['Size','14 × 10.3 ft'],['Counter','10 ft plus 5.4 ft, 2 ft deep'],['Hob','With chimney and exhaust'],['Storage','Tall pantry, upper cabinets, drawers'],['Fridge','Opposite the counter, 5.8 ft between them'],['Appliances','Washing machine, purifier']]},
  pooja:{h:'bhk',n:'Pooja ghar',at:[32.3,8.6,32.2,0],t:'Pooja ghar',p:'White marble and walnut, on the east wall beside the kitchen, so you face east while praying. The steps have room for your own idols.',d:[['Size','3.7 ft wide, 2.4 ft deep'],['Height','9.2 ft to the top of the dome'],['Platform','1.9 ft high, easy to reach sitting or standing'],['Storage','2 drawers for pooja items'],['Light','Ring behind the Om, and a warm strip']]},
  pbed:{h:'bhk',n:'Bedroom',at:[29.6,18.6,22,22.6],t:"Parents' bedroom",p:'You can get in from both sides of the bed, and the walk to the bath and toilet is short, straight and step-free.',d:[['Size','10 × 10 ft'],['Bed','Queen, 5 × 6.5 ft'],['Wardrobe','6.2 ft, sliding, with loft'],['Space at the foot','About 2 ft, by the drawers']]},
@@ -103,11 +110,11 @@ async function grab(url,size){for(let n=0;;n++){const ac=new AbortController;let
   for(;;){const{done,value}=await rd.read();if(done)break;alive();parts.push(value);got+=value.length;say('Loading the 3D home… '+Math.min(99,Math.round(got/size*100))+'%')}
   clearTimeout(t);return await new Blob(parts).arrayBuffer()}
  catch(e){clearTimeout(t);if(n>=4)throw e;say('The download paused. Trying again…');await new Promise(r=>setTimeout(r,800*(n+1)))}}}
-const g=await new GLTFLoader().parseAsync(await grab('web/room.glb',27827828),'');S.add(g.scene);say('Switching on the lights…');
+const g=await new GLTFLoader().parseAsync(await grab('web/room.glb',28765832),'');S.add(g.scene);say('Switching on the lights…');
 const G={};for(const o of [...g.scene.children])G[o.name]=o;
 // ---- baked light and reflections. Light maps hold real bounced light, probes hold what shiny surfaces mirror
-const BOX={hall:[[0,0,0],[14,13.5,9.5],[8.6,7.4,4.6]],bed:[[0,13.83,0],[14,25,9.5],[9.6,19.6,4.6]],bath:[[14.5,17.13,0],[19.7,25,9.5],[16.2,20.4,4.6]],phall:[[34.7,0,0],[44.7,15,9.5],[38.8,10.2,4.6]],pkit:[[20.2,0,0],[34.2,10.33,9.5],[31.8,6.4,4.6]],pbed:[[20.2,15,0],[30.2,25,9.5],[27.8,18.3,4.6]],pbath:[[24.2,10.67,0],[30.2,14.67,9.5],[26.8,12.6,4.6]],out:[[-900,-900,-900],[900,900,900],[-5,9,6]]};
-const zone=(x,y)=>x>0&&x<14.25&&y>0&&y<25?(y<13.66?'hall':'bed'):x>14.2&&x<20&&y>17&&y<25?'bath':x>34.45&&x<44.9&&y>0&&y<15.2?'phall':x>20&&x<34.5&&y>0&&y<10.5||x>30.36&&x<34.5&&y>0&&y<19.5?'pkit':x>20&&x<30.4&&y>14.8&&y<25?'pbed':x>24&&x<30.4&&y>10.5&&y<14.8||x>30.4&&x<34.3&&y>19.4&&y<25?'pbath':'out';
+const BOX={hall:[[0,0,0],[14,13.5,9.5],[8.6,7.4,4.6]],bed:[[0,13.83,0],[14,25,9.5],[9.6,19.6,4.6]],bath:[[14.5,17.13,0],[19.7,25,9.5],[16.2,20.4,4.6]],phall:[[34.7,0,0],[44.7,14.5,9.5],[38.8,10.2,4.6]],pkit:[[20.2,0,0],[34.2,10.33,9.5],[31.8,6.4,4.6]],pbed:[[20.2,15,0],[30.2,25,9.5],[27.8,18.3,4.6]],pbath:[[24.2,10.67,0],[30.2,14.67,9.5],[26.8,12.6,4.6]],out:[[-900,-900,-900],[900,900,900],[-5,9,6]]};
+const zone=(x,y)=>x>0&&x<14.25&&y>0&&y<25?(y<13.66?'hall':'bed'):x>14.2&&x<20&&y>17&&y<25?'bath':x>34.45&&x<44.9&&y>0&&y<14.7?'phall':x>20&&x<34.5&&y>0&&y<10.5||x>30.36&&x<34.5&&y>0&&y<19.5?'pkit':x>20&&x<30.4&&y>14.8&&y<25?'pbed':x>24&&x<30.4&&y>10.5&&y<14.8||x>30.4&&x<34.3&&y>19.4&&y<25?'pbath':'out';
 for(const k in BOX){const[a,b,c]=BOX[k].map(p=>V(...p));BOX[k]={lo:a.clone().min(b),hi:a.clone().max(b),at:c}}
 const LMI=await(await fetch('web/light/scale.json')).json(),TL=new THREE.TextureLoader(),PM=new THREE.PMREMGenerator(R),tex=u=>TL.loadAsync(u).then(t=>{t.colorSpace=THREE.SRGBColorSpace;return t}),keep={};
 const lightmap=k=>keep[k]??=tex('web/light/lm_'+k+'.jpg').then(t=>{t.flipY=false;t.channel=1;t.generateMipmaps=false;t.minFilter=THREE.LinearFilter;return t});
@@ -120,11 +127,11 @@ const cutH=6.4*F;function patch(m,p,lit,whole){const solid=/^(wall|tilew|tileg|w
  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;uniform vec3 bLo,bHi,bAt;uniform float occ,cut;').replace('#include <envmap_physical_pars_fragment>',ENV);if(!whole)s.fragmentShader=s.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif(cut>.5&&vWP.y>'+cutH.toFixed(4)+')discard;').replace('#include <dithering_fragment>','#include <dithering_fragment>\n'+(solid?'if(cut>.5&&!gl_FrontFacing)gl_FragColor=vec4(.2,.27,.245,1.);':''));if(lit)s.fragmentShader=s.fragmentShader.replace('#include <lights_fragment_maps>',LMF)};
  m.customProgramCacheKey=()=>'home'+[+lit,+whole,+solid];m.userData.p=p;m.userData.lit=lit;return m}
 const back=[],MATS=new Map,glowing=[],mirrors=[];
-const roomOf=(o,n,k)=>k.startsWith('O_')||k==='VIEW__p'?'out':/^P_|^DOOR_P/.test(k)?(/BATH|WC/.test(k)||/^tile[fw]$/.test(n)?'pbath':/BED/.test(k)?'pbed':/HALL|MAIN|CEIL/.test(k)?'phall':'pkit'):/^BATH|^W_[XZ]/.test(k)||/^tile/.test(n)?'bath':/^(BED|WARD|SHELL_BED|A$|W_I|W_N|DOOR_WC)/.test(k)?'bed':'hall';
+const roomOf=(o,n,k)=>/^(O_|DOOR_(NX|GATE))/.test(k)||k==='VIEW__p'?'out':/^P_|^DOOR_P/.test(k)?(/BATH|WC/.test(k)||/^tile[fw]$/.test(n)?'pbath':/BED/.test(k)?'pbed':/HALL|MAIN|CEIL/.test(k)?'phall':'pkit'):/^BATH|^W_[XZ]/.test(k)||/^tile/.test(n)?'bath':/^(BED|WARD|SHELL_BED|A$|W_I|W_N|DOOR_WC)/.test(k)?'bed':'hall';
 const sheet=k=>k.startsWith('P_')?'B':k.startsWith('O_')?'C':'A';
 for(const[k,root]of Object.entries(G))root.traverse(o=>{if(!o.isMesh)return;const n=o.material.name;if(n==='mirror')mirrors.push([k,o]);
  if(n==='outside'){o.material=new THREE.MeshBasicMaterial({map:o.material.emissiveMap||o.material.map,side:THREE.DoubleSide});back.push(o.material);return}
- const clear=/^(glass|frost)$/.test(n),lit=!clear&&!k.endsWith('__p')&&!!o.geometry.attributes.uv1&&!(o.material.metalness>.5&&!o.material.metalnessMap),p=roomOf(o,n,k),whole=/^O_(GROUND|FENCE|GARDEN|CAR|FRONT)|^VIEW/.test(k),key=o.material.uuid+p+lit+sheet(k)+whole;
+ const clear=/^(glass|frost)$/.test(n),lit=!clear&&!k.endsWith('__p')&&!!o.geometry.attributes.uv1&&!(o.material.metalness>.5&&!o.material.metalnessMap),p=roomOf(o,n,k),whole=/^O_(GROUND|FENCE|GARDEN|CAR|FRONT|NEIGH|BLOCK)|^VIEW|^DOOR_NX/.test(k),key=o.material.uuid+p+lit+sheet(k)+whole;
  let m=MATS.get(key);if(!m){m=patch(o.material.clone(),p,lit,whole);m.userData.s=sheet(k);MATS.set(key,m);for(const t of['map','normalMap','roughnessMap'])if(m[t])m[t].anisotropy=8;if(clear){m.transparent=true;m.depthWrite=false;if(m.opacity>.5&&n!=='frost')m.opacity=.16}
   if(/^(glow|led|outside)$/.test(n))glowing.push([m,m.emissiveIntensity,n])}o.material=m});
 // real mirrors: each one renders the room again from behind the glass, only while it is in view
@@ -137,15 +144,15 @@ for(const[k,o]of mirrors){o.updateWorldMatrix(true,false);const e=o.geometry.clo
  m.userData.flat=o;live.push(m);G[k].add(m)}
 // polished tiles: a live reflection laid over the marble, stronger at low angles like real vitrified tile
 const small=matchMedia('(pointer:coarse)').matches?512:1024;
-const FLOOR=(()=>{const a=[[[0,0],[14,0],[14,25],[0,25]],[[34.7,0],[44.7,0],[44.7,15],[34.7,15]],[[20.2,0],[34.2,0],[34.2,19.4],[30.53,19.4],[30.53,10.33],[20.2,10.33]],[[20.2,15],[30.2,15],[30.2,25],[20.2,25]]].map(q=>new THREE.Shape(q.map(([x,y])=>new THREE.Vector2(x*F,y*F)))),m=new Reflector(new THREE.ShapeGeometry(a),{textureWidth:small,textureHeight:small,multisample:0,clipBias:.001,shader:{name:'tile',uniforms:{color:{value:null},tDiffuse:{value:null},textureMatrix:{value:null}},
+const FLOOR=(()=>{const a=[[[0,0],[14,0],[14,25],[0,25]],[[34.7,0],[44.7,0],[44.7,14.5],[34.7,14.5]],[[20.2,0],[34.2,0],[34.2,19.4],[30.53,19.4],[30.53,10.33],[20.2,10.33]],[[20.2,15],[30.2,15],[30.2,25],[20.2,25]]].map(q=>new THREE.Shape(q.map(([x,y])=>new THREE.Vector2(x*F,y*F)))),m=new Reflector(new THREE.ShapeGeometry(a),{textureWidth:small,textureHeight:small,multisample:0,clipBias:.001,shader:{name:'tile',uniforms:{color:{value:null},tDiffuse:{value:null},textureMatrix:{value:null}},
  vertexShader:'uniform mat4 textureMatrix;varying vec4 u;varying vec3 p;void main(){u=textureMatrix*vec4(position,1.);p=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}',
  fragmentShader:'uniform sampler2D tDiffuse;varying vec4 u;varying vec3 p;void main(){vec2 c=u.xy/u.w;vec3 s=vec3(0.);float n=0.;for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++){float k=exp(-float(i*i+j*j)*.35);s+=k*min(texture2D(tDiffuse,c+vec2(i,j)*.0016).rgb,vec3(4.));n+=k;}float f=clamp(normalize(cameraPosition-p).y,0.,1.);gl_FragColor=vec4(s/n,.09+.62*pow(1.-f,3.2));\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'}}),f=m.onBeforeRender;
  m.rotation.x=-Math.PI/2;m.position.y=.006;m.material.transparent=true;m.material.depthWrite=false;m.onBeforeRender=(...x)=>{if(inMirror)return;inMirror=true;const b=blob.visible;blob.visible=false;f.apply(m,x);blob.visible=b;inMirror=false};S.add(m);return m})();
 const SKY=(()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(130*F,24,16),new THREE.MeshBasicMaterial({color:'#9cc3e6',side:THREE.BackSide}));m.position.copy(V(23,13,0));S.add(m);return m})();
 // ---- measurements
-const DIMS=[[[0,27.2],[14,27.2],'14 ft'],[[-1.7,0],[-1.7,25],'25 ft'],[[-14.5,27.2],[-.5,27.2],'Garden 14 ft'],[[14.5,27.2],[19.7,27.2],'5.2 ft'],[[20.2,27.2],[30.2,27.2],'10 ft'],[[30.5,27.2],[34.2,27.2],'3.7 ft'],[[34.7,27.2],[44.7,27.2],'10 ft'],[[46.7,0],[46.7,15],'15 ft'],[[46.7,15.5],[46.7,25],'9.5 ft'],[[48.2,-9],[58.2,-9],'Road 10 ft'],[[8,-.5],[8,-5.5],'5 ft'],
+const DIMS=[[[0,27.2],[14,27.2],'14 ft'],[[-1.7,0],[-1.7,25],'25 ft'],[[-14.5,27.2],[-.5,27.2],'Garden 14 ft'],[[14.5,27.2],[19.7,27.2],'5.2 ft'],[[20.2,27.2],[30.2,27.2],'10 ft'],[[30.5,27.2],[34.2,27.2],'3.7 ft'],[[34.7,27.2],[44.7,27.2],'10 ft'],[[46.7,0],[46.7,14.5],'14.5 ft'],[[46.7,15],[46.7,25],'10 ft'],[[48.2,-9],[58.2,-9],'Road 10 ft'],[[8,-.5],[8,-5.5],'5 ft'],[[30,-6],[30,-10],'4 ft'],[[47,25.5],[47,29.5],'4 ft'],
  [[13.2,0],[13.2,13.4],'13.5 ft','rk'],[[13.2,13.9],[13.2,22.9],'9 ft','rk',1],[[1,22.9],[1,13.9],'9 ft','rk',1],[[21,8.2],[34.1,8.2],'14 ft','bhk',1],[[24.2,11.2],[30.2,11.2],'6 ft','bhk',1],[[23.6,.2],[23.6,10.2],'10.3 ft','bhk',1],
- ...[[7,6,'Hall and desk'],[7,18.4,'Bedroom'],[17.1,21,'Washroom'],[17.3,12.2,'Void'],[17.1,3,'Stairs'],[25.6,5.2,'Kitchen'],[32.3,1.6,'Pooja'],[25.2,21,'Bedroom'],[27.2,12.8,'Bath'],[32.4,22,'Toilet'],[39.7,8.6,'Hall'],[40,20.2,'Parking'],[-7.5,9,'Garden'],[24,-3,'Side passage']].map(([x,y,t])=>[[x,y],[x,y],t,'all',0,1]),[[22,-11],[22,-11],'East','allrkbhk',1,1],[[22,31.5],[22,31.5],'West','allrkbhk',1,1],[[-17.5,11],[-17.5,11],'South','allrkbhk',1,1],[[61,11],[61,11],'North, road side','allrkbhk',1,1]].map(([a,c,t,m='allrkbhk',po,z])=>{
+ ...[[7,6,'Hall and desk'],[7,18.4,'Bedroom'],[17.1,21,'Washroom'],[17.3,12.2,'Void'],[17.1,3,'Stairs'],[25.6,5.2,'Kitchen'],[32.3,1.6,'Pooja'],[25.2,21,'Bedroom'],[27.2,12.8,'Bath'],[32.4,22,'Toilet'],[39.7,8.6,'Hall'],[40,20.2,'Parking'],[-7.5,9,'Garden'],[24,-3,'Side passage'],[8,-14.5,'3-floor building'],[8,34,'3-floor building']].map(([x,y,t])=>[[x,y],[x,y],t,'all',0,1]),[[22,-15],[22,-15],'East','allrkbhk',1,1],[[22,34.5],[22,34.5],'West','allrkbhk',1,1],[[-17.5,11],[-17.5,11],'South','allrkbhk',1,1],[[61,11],[61,11],'North, road side','allrkbhk',1,1]].map(([a,c,t,m='allrkbhk',po,z])=>{
  const p=V(...a,.15),q=V(...c,.15),dir=q.clone().sub(p).normalize(),s=new THREE.Vector3(-dir.z,0,dir.x).multiplyScalar(.1),pts=[p,q,p.clone().add(s),p.clone().sub(s),q.clone().add(s),q.clone().sub(s)];
  const l=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:'#b8492a',depthTest:false,transparent:true}));l.renderOrder=9;S.add(l);const e=document.createElement('div');e.className=z?'tag z':'tag';e.textContent=t;stage.append(e);return{l,e,m,po,at:p.clone().lerp(q,.5)}});
 const orbit=()=>st.view==='over'||st.view==='plan';
@@ -155,19 +162,49 @@ const DOORS={ // hinge x, y, how far it turns to close, opening it blocks when c
  main:['MAIN',13.62,.1,1,[10.4,13.6,-.3,.1],[13.5,13.75,0,3.2],'main door',12,-.1],wc:['WC',14.57,17.56,1,[14.3,14.65,17.4,19.9],[14.57,16.9,17.1,17.65],'washroom door',14.3,18.65],void:['VOID',14.57,10.37,1,[14.3,14.65,10.2,12.8],[14.57,16.93,10.28,10.45],'door to the void',14.3,11.5],
  pmain:['PMAIN',44.07,.1,1,[41,44.2,-.3,.1],[43.95,44.2,0,3.2],'main door',42.6,-.1],pbed:['PBED',30.15,15.41,-1,[30.1,30.4,15.3,18.1],[27.4,30.2,15,15.5],'bedroom door',30.35,16.7],pbath:['PBATH',30.15,11.31,-1,[30.1,30.4,11.2,13.7],[27.7,30.2,10.7,11.4],'bath door',30.35,12.45],pwc:['PWC',33.5,19.32,-1,[31.2,33.6,19.2,19.45],[33.4,33.6,16.95,19.3],'toilet door',32.3,19.4]};
 const door={slide:0},goal={slide:0};for(const k in DOORS)door[k]=goal[k]=0;const hinge={},P={x:11.6,y:6,h:.3,pose:'stand',t:0,seat:null};
+// ---- the car: Tata Nexon size, in feet. x, y is the middle of the rear axle and a its heading (0 = nose to the road)
+const FT=1/F,CAR={back:.657*FT,front:3.338*FT,half:.902*FT,mir:1.0*FT,mx:1.80*FT,turn:3.65*FT,wb:2.498*FT,r:1.09};
+const D={x:37.115,y:20,a:0,v:0,st:0,roll:0,view:0,fold:false,moves:0,dir:0,touch:'',msg:'',keep:0,fresh:true,from:0};
+const world=(f,l)=>[D.x+f*Math.cos(D.a)-l*Math.sin(D.a),D.y+f*Math.sin(D.a)+l*Math.cos(D.a)];
+const inCar=(x,y,m=0)=>{const u=x-D.x,v=y-D.y,f=u*Math.cos(D.a)+v*Math.sin(D.a),l=-u*Math.sin(D.a)+v*Math.cos(D.a);return f>-CAR.back-m&&f<CAR.front+m&&Math.abs(l)<CAR.half+m};
+// everything the car can touch, to the exact size drawn
+const BUMP=[[-.5,45.2,-.5,15,'the hall wall'],[34,34.92,14.9,25.1,'the back wall'],[-.5,45.2,25,25.5,'the side wall'],[45.2,47.2,25,25.5,'the side wall'],[47.7,48.2,-.55,9.1,'the low wall'],[-15,48.2,-6.08,-5.42,'the boundary wall'],[47.8,48.2,-34,-10,"the neighbour's wall"],[47.8,48.2,29.5,60,"the neighbour's wall"],[-4,45.2,-33,-10,"the neighbour's building"],[-4,45.2,29.5,56,"the neighbour's building"],[58.2,58.7,-34,60,'the fence across the road'],[48,59,-34,-32,'the end of the road'],[48,59,58,60,'the end of the road']];
+
+// does a box of the car, f0..f1 along it and l0..l1 across it, overlap a wall?
+function over(b,f0,f1,l0,l1,x=D.x,y=D.y,a=D.a){const c=Math.cos(a),n=Math.sin(a),C=Math.abs(c),N=Math.abs(n),p=(f1-f0)/2,q=(l1-l0)/2,mf=(f0+f1)/2,ml=(l0+l1)/2,X=x+mf*c-ml*n-(b[0]+b[1])/2,Y=y+mf*n+ml*c-(b[2]+b[3])/2,h=(b[1]-b[0])/2,k=(b[3]-b[2])/2;
+ return Math.abs(X)<h+p*C+q*N&&Math.abs(Y)<k+p*N+q*C&&Math.abs(X*c+Y*n)<p+h*C+k*N&&Math.abs(-X*n+Y*c)<q+h*N+k*C}
+const walls=()=>BUMP;
+function bump(x,y,a){const h=CAR.half,m=CAR.mir;for(const b of walls()){if(over(b,-CAR.back,CAR.front,-h,h,x,y,a))return b[4];if(!D.fold&&over(b,CAR.mx-.33,CAR.mx,-m,m,x,y,a))return b[4]+' (mirror)'}return''}
+
+// free space on one side of the car, in cm, up to 200
+function gap(k){const h=CAR.half,W=walls(),t=d=>{const q=d/30.48,z=k==='f'?[CAR.front,CAR.front+q,-h,h]:k==='b'?[-CAR.back-q,-CAR.back,-h,h]:k==='l'?[-CAR.back,CAR.front,h,h+q]:[-CAR.back,CAR.front,-h-q,-h];return W.some(b=>over(b,...z))};if(!t(200))return 201;let a=0,b=200;for(let i=0;i<11;i++){const m=(a+b)/2;t(m)?b=m:a=m}return a}
+function drive(dt){const k=w.keys,th=(k.has('f')?1:0)-(k.has('b')?1:0),sd=(k.has('l')?1:0)-(k.has('r')?1:0),top=(th<0?3.6:4.6)*(w.run?2.2:1);
+ D.st+=Math.max(-1,Math.min(1,(sd-D.st)*1e3))*Math.min(Math.abs(sd-D.st),dt*(sd?1.6:4));
+ const aim=k.has('stop')?0:th*top,rate=k.has('stop')||aim*D.v<0?16:th?6:9;D.v+=Math.sign(aim-D.v)*Math.min(Math.abs(aim-D.v),rate*dt);
+ let go=D.v*dt;const n=Math.max(1,Math.ceil(Math.abs(go)/.008));go/=n;
+ if(go){let done=0;for(let i=0;i<n;i++){const a=D.a+go*D.st/CAR.turn,m=(a+D.a)/2,x=D.x+go*Math.cos(m),y=D.y+go*Math.sin(m),b=bump(x,y,a);if(b){D.touch=b;D.v=0;break}D.x=x;D.y=y;D.a=a;done+=go}
+  if(done){D.roll-=done/CAR.r;const s=Math.sign(done);if(s!==D.dir){D.dir=s;D.moves++}if(D.touch&&Math.abs(done)>0&&D.v)D.touch='';D.msg=''}}
+ D.moved=!!go}
+const parked=()=>[[-CAR.back,-CAR.half],[-CAR.back,CAR.half],[CAR.front,-CAR.half],[CAR.front,CAR.half]].map(p=>world(...p)).every(([x,y])=>x<48.2&&x>34.9&&y>15&&y<25);
+// starts, as you face the house: from the left nose first, from the left in reverse, from the right
+const FROM=[['from left',53.9,-9,Math.PI/2],['left, reversing',51.58,-5,-Math.PI/2],['from right',52.2,33,-Math.PI/2]];
+// how far the car reaches over the road line while it stands in the parking, in cm
+const out=()=>{const x=Math.max(...[[-CAR.back,-CAR.half],[-CAR.back,CAR.half],[CAR.front,-CAR.half],[CAR.front,CAR.half]].map(p=>world(...p)[0]));return Math.abs(Math.sin(D.a))<.2&&D.y>15&&D.y<25&&x<50.5?(x-48.2)*30.48:-1};
+function road(){const[,x,y,a]=FROM[D.from];Object.assign(D,{x,y,a,v:0,st:0,moves:0,dir:0,touch:'',msg:'',fresh:false});solids()}
+function leave(){D.v=0;D.st=0;for(const p of[[3.6,-3.9],[3.6,3.9],[-1,-3.9],[-1,3.9],[-4,0],[12.5,0],[8,-3.7],[8,3.7]]){const[x,y]=world(...p);if(!hit(x,y,.35)){P.x=x;P.y=y;P.h=D.a-Math.PI/2;break}}P.seat=null;P.pose='stand';w.yaw=D.a-Math.PI/2;w.pitch=-.2;go('walk')}
 // solids: [x0,x1,y0,y1,tall]; tall ones also stop the camera
 let SOL=[];
 const WALLS=[[-.5,10.4,-.5,0],[13.6,14.5,-.5,0],[-.5,0,-.5,25.5],[-.5,45.2,25,25.5],[14,14.5,0,10.25],[14,14.5,12.75,17.45],[14,14.5,19.85,25],[14,20.2,16.8,17.13],[19.72,20.2,14.67,25],[0,10.3,13.36,13.83],[13.3,14,13.36,13.83],[8,14,22.9,25],
- [14.5,19.72,6.9,7.23],[19.72,20.2,-.5,10.67],[19.72,41.05,-.5,0],[44.15,45.2,-.5,0],[20.2,30.53,10.33,10.67],[23.87,24.2,10.67,14.67],[19.72,30.53,14.67,15],[30.2,30.53,10.67,11.25],[30.2,30.53,13.65,15.35],[30.2,30.53,18.05,25],[30.53,31.25,19.37,19.7],[33.55,34.2,19.37,19.7],[34.2,34.7,0,11.25],[34.2,34.7,14.15,25],[34.2,45.2,15,15.5],[44.7,45.2,-.5,15.5],[44.2,45.2,24.2,25],[20.2,26.4,15,17.05],[20.2,22.2,7.8,10.33],[17,19.72,.3,4.6],[14.5,19.72,4.4,7]].map(a=>[...a,1]);
+ [14.5,19.72,6.9,7.23],[19.72,20.2,-.5,10.67],[19.72,41.05,-.5,0],[44.15,45.2,-.5,0],[20.2,30.53,10.33,10.67],[23.87,24.2,10.67,14.67],[19.72,30.53,14.67,15],[30.2,30.53,10.67,11.25],[30.2,30.53,13.65,15.35],[30.2,30.53,18.05,25],[30.53,31.25,19.37,19.7],[33.55,34.2,19.37,19.7],[34.2,34.7,0,11.25],[34.2,34.7,14.15,15],[34.2,34.92,15,25],[34.2,45.2,14.5,15],[44.7,45.2,-.5,15],[20.2,26.4,15,17.05],[20.2,22.2,7.8,10.33],[17,19.72,.3,4.6],[14.5,19.72,4.4,7]].map(a=>[...a,1]);
 const THINGS=[[-15,48.2,-7,-5.5,1],[-15,-14.5,-6,26],[-14.5,-.5,25.5,26],[-.5,48.2,25.5,26],[58.2,58.7,-34,60],[47.7,48.2,-34,-6],[47.7,48.2,26,60],[48,59,-20,-19],[48,59,44,45],[14.5,17.1,.3,4.6],
  [0,7.25,11.15,13.5],[0,2.05,8.45,11.2],[3.65,5.4,9.45,11.15],[2.3,8.3,.2,3.1],[4.5,6.7,4.7,6.9],[8.4,9.7,2.4,3.6],[8.7,9.5,.4,1.3],[.1,2.3,.1,2.3],[12.95,14,3.75,7.35],[1.8,8,13.8,20.8],[.4,9.4,13.8,15.5],[1.2,5.4,23.6,25],[3.45,4.75,22.85,24.2],
  [18.07,19.72,17.6,19.75],[17.5,19.72,19.95,21.95],[17.02,19.72,22.1,22.3],[14.6,16.3,7.4,9.2],[17.7,19.7,7.6,9.4],[17.4,19.7,14.4,16.8],[21.7,23.87,12.5,14.67],[21.9,23.87,10.67,12.5],
- [41.6,44.7,4.3,10.5],[38.5,40.1,5.8,9],[41.1,44.7,11.2,15],[39.5,40.9,13.4,15],[37.9,39.4,13.4,15],[34.7,36.15,3.2,10.6],[37.15,40.65,0,1.1],[34.7,36.2,0,1.5],[20.2,30.25,0,2.08],[20.2,22.3,2,7.45],[30.4,34.2,0,2.65],[24.8,27.35,7.85,10.33],
+ [41.6,44.7,4.3,10.5],[38.5,40.1,5.8,9],[41.1,44.7,10.7,14.5],[39.5,40.9,12.9,14.5],[37.9,39.4,12.9,14.5],[34.7,36.15,3.2,10.6],[37.15,40.65,0,1.1],[34.7,36.2,0,1.5],[20.2,30.25,0,2.08],[20.2,22.3,2,7.45],[30.4,34.2,0,2.65],[24.8,27.35,7.85,10.33],
  [20.2,27.2,18.75,24.1],[20.2,21.7,17.1,18.3],[28.75,30.2,20.6,24.2],[27.45,29.65,13.25,14.67],[24.2,25.5,11.3,13.3],[31.6,33.1,22.8,25],[33.05,34.2,20.2,21.3],
- [35.4,47.4,17.4,23.2],[-14.5,-13.4,4,17.5],[-9,-1,24.2,25.5],[-9.5,-7.8,13,17.4],[-6.5,-4.3,14.1,18],[-2.3,-.5,10.7,12.5],[-11.5,-10.8,21,21.8],[-11.7,-11,-.6,.2],[7.8,8.6,-1.3,-.5],[38.2,39,-1.3,-.5]];
+ [47.7,48.2,-.5,9.1],[45.2,47.3,25,25.5],[-14.5,-13.4,4,17.5],[-9,-1,24.2,25.5],[-9.5,-7.8,13,17.4],[-6.5,-4.3,14.1,18],[-2.3,-.5,10.7,12.5],[-11.5,-10.8,21,21.8],[-11.7,-11,-.6,.2],[7.8,8.6,-1.3,-.5],[38.2,39,-1.3,-.5]];
 function solids(){SOL=[...WALLS,...THINGS];if(goal.slide<.5)SOL.push([10.3,13.3,13.3,13.55,1]);for(const k in DOORS)SOL.push(goal[k]>.5?DOORS[k][5]:[...DOORS[k][4],1])}
-const hit=(x,y,m=.4)=>SOL.some(([a,b,c,d])=>x>a-m&&x<b+m&&y>c-m&&y<d+m);
-const blocked=(x,y,z,m=.22)=>z>9.2&&zone(x,y)!=='out'||SOL.some(([a,b,c,d,t])=>t&&x>a-m&&x<b+m&&y>c-m&&y<d+m);
+const hit=(x,y,m=.4)=>SOL.some(([a,b,c,d])=>x>a-m&&x<b+m&&y>c-m&&y<d+m)||inCar(x,y,m);
+const blocked=(x,y,z,m=.22)=>z<5.4&&inCar(x,y,m)||z>9.2&&zone(x,y)!=='out'||SOL.some(([a,b,c,d,t])=>t&&x>a-m&&x<b+m&&y>c-m&&y<d+m);
 // a simple jointed person, sizes in feet; origin at the feet, facing yaw 0 = towards the washroom end
 const LOOKS=[{top:'#2f5d6e',leg:'#2c3340',shoe:'#e9e4da',hair:'#1d1714',skin:'#a98672',long:0},{top:'#c8674a',leg:'#38424f',shoe:'#f0ece4',hair:'#241815',skin:'#c09c86',long:1}];
 const me=new THREE.Group,J={},M={};me.rotation.order='YXZ';S.add(me);
@@ -183,13 +220,33 @@ const me=new THREE.Group,J={},M={};me.rotation.order='YXZ';S.add(me);
 const blob=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),q=x.createRadialGradient(64,64,4,64,64,64);q.addColorStop(0,'rgba(20,15,10,.6)');q.addColorStop(.45,'rgba(20,15,10,.28)');q.addColorStop(1,'rgba(20,15,10,0)');x.fillStyle=q;x.fillRect(0,0,128,128);const m=new THREE.Mesh(new THREE.PlaneGeometry(2.6*F,2.6*F),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,toneMapped:false}));m.rotation.x=-Math.PI/2;S.add(m);return m})();
 let who=0;const dress=()=>{const l=LOOKS[who];for(const k in M)M[k].color.set(l[k]);J.long.visible=!!l.long};dress();
 for(const k in DOORS){const[g,x,y]=DOORS[k],n=G['DOOR_'+g+'__p'],p=new THREE.Group,v=V(x,y);p.position.copy(v);n.position.sub(v);S.add(p);p.add(n);hinge[k]=p}
+const car=new THREE.Group,wheel={};S.add(car);{const o=V(37.115,20);for(const n of['BODY','TOP','IN']){const g=G['DOOR_NX'+n+'__p'];g.position.sub(o);car.add(g)}
+ for(const[n,x,y,z]of[['FL',37.115+CAR.wb,20+CAR.half-.38,1.09],['FR',37.115+CAR.wb,20-CAR.half+.38,1.09],['RL',37.115,20+CAR.half-.38,1.09],['RR',37.115,20-CAR.half+.38,1.09],['SW',37.115-CAR.back+7.45,18.75,3.62]]){const q=new THREE.Group,v=V(x,y,z),g=G['DOOR_NX'+n+'__p'];q.rotation.order='YXZ';q.position.copy(v).sub(o);g.position.sub(v);q.add(g);car.add(q);wheel[n]=q}}
+const shade=new THREE.Mesh(new THREE.PlaneGeometry(15.4*F,8.2*F),blob.material);shade.rotation.x=-Math.PI/2;shade.position.set((CAR.front-CAR.back)/2*F,.012,0);car.add(shade);
+const tcam=new THREE.OrthographicCamera(-1,1,1,-1,.01,20);
+function place(){car.position.copy(V(D.x,D.y));car.rotation.y=D.a;const t=Math.atan(CAR.wb/CAR.turn*D.st);for(const k of['FL','FR','RL','RR'])wheel[k].rotation.set(0,k[0]==='F'?t:0,D.roll%6.28318);wheel.SW.rotation.x=-D.st*7}
+const seat=v=>{G.DOOR_NXIN__p.visible=wheel.SW.visible=v;G.DOOR_NXTOP__p.visible=!v};
+const VN=['Behind the car','From above','Driver\'s seat'];
+function aim(){const c=[Math.cos(D.a),Math.sin(D.a)],W=stage.clientWidth/stage.clientHeight;if(D.view===0){const p=Math.max(-1.1,Math.min(-.22,w.pitch)),h=D.a+w.yaw,m=world(4.4,0),d=25*Math.max(1,1.15/W),x=Math.min(84,m[0]-Math.cos(h)*Math.cos(p)*d),y=Math.max(-32,Math.min(57,m[1]-Math.sin(h)*Math.cos(p)*d));cam.position.copy(V(x,y,2-Math.sin(p)*d));cam.lookAt(V(m[0]+c[0]*2,m[1]+c[1]*2,2.2))}
+ else if(D.view===2){const e=world(3.35,-1.25);cam.position.copy(V(...e,4.4));cam.rotation.order='YXZ';cam.rotation.set(w.pitch,D.a-Math.PI/2+w.yaw,0)}}
+// a flat view from 7.9 ft up looking down, so roofs never hide the car
+function above(x,y,half,up,W){tcam.left=-half*W*F;tcam.right=half*W*F;tcam.top=half*F;tcam.bottom=-half*F;tcam.position.copy(V(x,y,7.9));tcam.up.copy(up);tcam.lookAt(V(x,y,0));tcam.updateProjectionMatrix()}
+function inset(){const b=$('inset').getBoundingClientRect(),q=stage.getBoundingClientRect(),x=b.left-q.left,y=q.bottom-b.bottom,m=world(4.4,0);above(...m,10.5,new THREE.Vector3(Math.cos(D.a),0,-Math.sin(D.a)),1);seat(false);const c=cut.value;cut.value=0;R.setScissorTest(true);R.setScissor(x,y,b.width,b.height);R.setViewport(x,y,b.width,b.height);R.render(S,tcam);R.setScissorTest(false);R.setViewport(0,0,stage.clientWidth,stage.clientHeight);cut.value=c;seat(D.view===2)}
+let hud='';const cm=k=>{const g=gap(k);return g>200?'clear':g<10?g.toFixed(1)+' cm':Math.round(g)+' cm'};
+function tell(){const ok=!D.v&&parked(),o=out(),t='<b>'+(o>0&&!D.v?'<span class="bad">Sticking out '+(o<10?o.toFixed(1):Math.round(o))+' cm over the road line'+(Math.abs(Math.sin(D.a))>.009?', not straight yet':'')+'</span>':ok&&D.touch?'<span class="ok">Fits! Fully inside your plot'+(D.moves?' in '+D.moves+(D.moves>1?' moves':' move'):'')+'</span>':D.touch?'<span class="bad">Touching '+D.touch+'</span>':D.msg?'<span class="bad">'+D.msg+'</span>':ok?'<span class="ok">Parked, fully inside your plot'+(D.moves?' in '+D.moves+(D.moves>1?' moves':' move'):'')+'</span>':'Moves: '+D.moves)+'</b>'+(ok?(-o).toFixed(1)+' cm inside the road line':'Front '+cm('f'))+', back '+cm('b')+'<br>Left '+cm('l')+', right '+cm('r');if(t!==hud)$('hint').innerHTML=hud=t;}
+const dv=n=>{D.view=(n+3)%3;w.yaw=0;w.pitch=D.view===2?-.12:-.42;$('vw').textContent='View: '+VN[D.view].toLowerCase();$('inset').hidden=st.view!=='drive'||D.view===1;cam.fov=D.view===2?(stage.clientWidth<stage.clientHeight?88:74):46;cam.updateProjectionMatrix();draw()};
+const fold=()=>{D.fold=!D.fold;$('mir').setAttribute('aria-pressed',D.fold);draw()},again=()=>{road();w.yaw=0;draw()};
+$('vw').onclick=()=>dv(D.view+1);$('mir').onclick=fold;$('rst').onclick=again;const side=()=>{D.from=(D.from+1)%3;$('side').textContent='Start: '+FROM[D.from][0];again()};$('side').onclick=side;place();seat(false);
 // where the visitor is: the person in 'walk', the camera in the other eye-level views
 const spot=()=>st.view==='walk'?[P.x,P.y]:[cam.position.x/F,-cam.position.z/F];
-const isDoor=n=>n.endsWith('door')||n.endsWith('void');
+// the point of the car body closest to the visitor
+const beside=(x,y)=>{const c=Math.cos(D.a),s=Math.sin(D.a),u=(x-D.x)*c+(y-D.y)*s,v=(y-D.y)*c-(x-D.x)*s;return world(Math.max(-CAR.back,Math.min(CAR.front,u)),Math.max(-CAR.half,Math.min(CAR.half,v)))};
+const enter=()=>{D.keep=1;D.view=2;go('drive')};
+const isDoor=n=>/(door|void)$/.test(n);
 const near=()=>{const[px,py]=spot(),o=(k,n)=>(goal[k]>.5?'Close the ':'Open the ')+n;
- const L=[[11.8,13.4,2.4,o('slide','bedroom door'),()=>tog('slide')],[4.5,10.3,2.5,'Sit at your desk',()=>sit(4.51,10.4,0,1.95,'type')],[5.3,2.3,2.5,'Sit on the sofa',()=>sit(4.2,2.0,0,1.8,'sit')],
+ const L=[[11.8,13.4,2.4,o('slide','bedroom door'),()=>tog('slide')],[...beside(px,py),3.2,'Enter the car',enter],[4.5,10.3,2.5,'Sit at your desk',()=>sit(4.51,10.4,0,1.95,'type')],[5.3,2.3,2.5,'Sit on the sofa',()=>sit(4.2,2.0,0,1.8,'sit')],
   [7.6,18,2.4,'Lie down on the bed',()=>lie(6.4,20.7,0)],[2.2,18,2.4,'Lie down on the bed',()=>lie(3.4,20.7,0)],[4.9,20.9,1.6,'Lie down on the bed',()=>lie(3.4,20.7,0)],
-  [42.4,7.4,2.6,'Sit on the sofa',()=>sit(42.9,7.4,Math.PI/2,1.9,'sit')],[42.4,12.6,2.4,'Sit in the reading chair',()=>sit(42.7,13,Math.PI*.75,1.75,'sit')],
+  [42.4,7.4,2.6,'Sit on the sofa',()=>sit(42.9,7.4,Math.PI/2,1.9,'sit')],[42.4,12.1,2.4,'Sit in the reading chair',()=>sit(42.7,12.5,Math.PI*.75,1.75,'sit')],
   [25.5,18.4,2.3,'Lie down on the bed',()=>lie(26.9,20.2,-Math.PI/2)],[27.4,21.4,1.8,'Lie down on the bed',()=>lie(26.9,20.2,-Math.PI/2)],[-7.6,15.2,2.2,'Sit on the bench',()=>sit(-8.5,14.6,-Math.PI/2,1.55,'sit')],[-5.4,17.6,2,'Sit at the tea table',()=>sit(-5.4,17.2,Math.PI,1.75,'sit')]];
  for(const k in DOORS){const d=DOORS[k];L.push([d[7],d[8],2.4,o(k,d[6]),()=>tog(k)])}
  let best=null,bd=9;for(const a of L){const d=Math.hypot(a[0]-px,a[1]-py);if(d<a[2]&&d<bd&&(isDoor(a[3])||st.view==='walk'&&clear(px,py,a[0],a[1]))){best=a;bd=d}}return best};
@@ -199,7 +256,7 @@ const tog=k=>{goal[k]=goal[k]>.5?0:1;solids()};
 const sit=(x,y,h,z,pose)=>{P.seat={x:P.x,y:P.y};Object.assign(P,{x,y,h,pose,z});w.yaw=h+(pose==='type'?-.5:.5);w.pitch=-.25};
 const lie=(x,y,h)=>{P.seat={x:P.x,y:P.y};Object.assign(P,{x,y,h,pose:'lie',z:2.55});w.yaw=h+Math.PI-.5;w.pitch=-.45};
 const stand=()=>{if(P.seat){P.x=P.seat.x;P.y=P.seat.y;P.seat=null}P.pose='stand'};
-const act=()=>{if(orbit())return;if(st.view==='walk'&&P.pose!=='stand')stand();else near()?.[4]();draw()};
+const act=()=>{if(orbit())return;if(st.view==='drive')leave();else if(st.view==='walk'&&P.pose!=='stand')stand();else near()?.[4]();draw()};
 let fp=false;const tp=()=>st.view==='walk';
 function pose(dt,move){const k=Math.min(1,dt*12),to=(o,a,v)=>{o.rotation[a]+=(v-o.rotation[a])*k};P.t+=dt*(w.run?12:8)*(move?1:0);
  const sw=move?Math.sin(P.t)*(w.run?.85:.55):0,sitg=P.pose==='sit'||P.pose==='type',ty=P.pose==='type';
@@ -210,23 +267,24 @@ function follow(){const c=Math.cos(w.pitch),f=[-Math.sin(w.yaw)*c,Math.cos(w.yaw
  let d=0;if(!fp){while(d<7&&!blocked(head[0]-f[0]*(d+.15),head[1]-f[1]*(d+.15),head[2]-f[2]*(d+.15)))d+=.15}
  me.visible=!fp&&d>(P.pose==='stand'?1.3:2.4);blob.visible=me.visible&&P.pose==='stand';blob.position.copy(V(P.x,P.y,.085));const rm=zone(P.x,P.y);if(PR&&M.top.envMap!==PR[rm])for(const k in M){if(!M[k].envMap)M[k].needsUpdate=true;M[k].envMap=PR[rm]}cam.position.copy(V(head[0]-f[0]*d,head[1]-f[1]*d,Math.max(.5,head[2]-f[2]*d)));look()}
 const look=()=>{cam.rotation.order='YXZ';cam.rotation.set(w.pitch,w.yaw,0);draw()};
-function layers(){const x=cam.position.x/F,y=-cam.position.z/F,out=orbit(),zn=out?'':zone(x,y),rk=/^(hall|bed|bath)$/.test(zn),bhk=zn[0]==='p';cut.value=out?1:0;
+function layers(){const x=cam.position.x/F,y=-cam.position.z/F,drv=st.view==='drive',out=orbit(),zn=out?'':drv?'out':zone(x,y),rk=/^(hall|bed|bath)$/.test(zn),bhk=zn[0]==='p';const cw=drv&&D.view===0;cut.value=out||cw?1:0;place();
  // skip whichever home can't be seen from here
- const noP=!out&&(rk||x<13),noR=!out&&(bhk||x>28);
- for(const[k,o]of Object.entries(G))o.visible=/CEIL|^VIEW/.test(k)?!out&&!(noP&&k==='P_CEIL'&&rk)&&!(noR&&/^CEIL(2|_A)$/.test(k)):/^P_(HALL|KIT|BED|BATH)/.test(k)?!noP:/^(HALL|TABLE|BED|WARD|BATH)/.test(k)?!noR:true;
- SKY.visible=!out;FLOOR.visible=!out&&(zn!=='out');for(const m of live){m.visible=!out;m.userData.flat.visible=out}
+ const noP=!out&&!drv&&(rk||x<13),noR=!out&&!drv&&(bhk||x>28);
+ for(const[k,o]of Object.entries(G))o.visible=/CEIL/.test(k)&&cw?false:/CEIL|^VIEW/.test(k)?!out&&!(noP&&k==='P_CEIL'&&rk)&&!(noR&&/^CEIL(2|_A)$/.test(k)):/^P_(HALL|KIT|BED|BATH)/.test(k)?!noP:/^(HALL|TABLE|BED|WARD|BATH)/.test(k)?!noR:/^O_NEIGH/.test(k)?!out:k==='O_BLOCK__p'?out:true;
+ seat(drv&&D.view===2);SKY.visible=!out;FLOOR.visible=!out&&(zn!=='out');for(const m of live){m.visible=!out&&!drv;m.userData.flat.visible=out||drv}
  // brighter outside than inside, so the eye adjusts as you walk out
  const e=st.eve?1:out?.8:zn==='out'?.62:1.08;expo=out||!tp()?e:expo+(e-expo)*.12;if(Math.abs(e-expo)>.004)dirty=Math.max(dirty,2);R.toneMappingExposure=expo;
- for(const k in DOORS)hinge[k].rotation.y=(1-door[k])*DOORS[k][3]*Math.PI/2;G.DOOR_SLIDE__p.position.x=(1-door.slide)*3*F}
+ for(const k in DOORS)hinge[k].rotation.y=(1-door[k])*DOORS[k][3]*Math.PI/2;G.DOOR_SLIDE__p.position.x=(1-door.slide)*3*F;}
 let expo=1;
 function labels(){const show=st.dim&&orbit(),W=stage.clientWidth,H=stage.clientHeight;for(const d of DIMS){const v=show&&d.m.includes(st.home)&&(!d.po||st.view==='plan');d.l.visible=v;const p=d.at.clone().project(cam);d.e.hidden=!v||p.z>1;if(v)d.e.style.transform=`translate(${(p.x+1)/2*W}px,${(1-p.y)/2*H}px) translate(-50%,-50%)`}}
 const SPAN={all:[22,9.7,1.45,166],rk:[8.6,12.2,1,104],bhk:[32.6,12.2,1,104]};
-function go(k){st.view=k;const v=VIEWS[k],o=orbit(),W=stage.clientWidth/stage.clientHeight,touch=matchMedia('(pointer:coarse),(max-width:820px)').matches;oc.enabled=o;$('pad').hidden=o;$('who').hidden=$('fp').hidden=k!=='walk';$('act').hidden=true;w.keys.clear();me.visible=blob.visible=k==='walk';relight();
+function go(k){st.view=k;const v=VIEWS[k],o=orbit(),W=stage.clientWidth/stage.clientHeight,touch=matchMedia('(pointer:coarse),(max-width:820px)').matches;oc.enabled=o;$('pad').hidden=o;$('who').hidden=$('fp').hidden=k!=='walk';$('act').hidden=true;w.keys.clear();me.visible=blob.visible=k==='walk';relight();for(const b of document.querySelectorAll('.dr'))b.hidden=k!=='drive';$('dim').hidden=k==='drive';$('inset').hidden=true;hud='';
  if(!o&&k!=='walk'){for(const d of{bath:['wc'],door:['main'],pass:['pmain','main'],void:['void'],pbath:['pbath'],pwc:['pwc'],pbed:['pbed']}[k]||[])goal[d]=door[d]=1}solids();
  if(o){const[x,y,z,far]=SPAN[st.home];cam.fov=k==='plan'?14:38;const f=z*Math.max(1,(st.home==='all'?1.5:1.25)/W);oc.target.copy(V(x,k==='plan'?y+.01:y,0));cam.position.copy(k==='plan'?V(x,y,Math.max(far,(st.home==='all'?320:125)/W+10)):V(x+17*f,y-25*f,32*f));oc.maxDistance=k==='plan'?140:50;oc.update();$('hint').textContent='Drag to turn, scroll or pinch to zoom.'}
- else if(k==='walk'){stand();if(hit(P.x,P.y,.35)){P.x=11.6;P.y=6}cam.fov=W<1?72:60;follow();$('hint').textContent=touch?'Hold the arrows to walk. Tap a door to open it.':'W A S D to walk, drag to look. Click a door to open it, or press E.'}
- else{cam.fov=W<1?78:64;const[x,y,a,c]=v.at;cam.position.copy(V(x,y,5.3));w.yaw=Math.atan2(-(a-x),c-y);w.pitch=/^p?bath$|pwc/.test(k)?-.3:-.17;look();$('hint').textContent=touch?'Hold the arrows to walk. Tap a door to open it.':'W A S D to walk, drag to look. Click a door to open it.'}
- cam.updateProjectionMatrix();text();draw()}
+ else if(k==='drive'){if(D.fresh&&!D.keep)road();D.keep=0;D.v=0;solids();dv(D.view)}
+ else if(k==='walk'){stand();if(hit(P.x,P.y,.35)){P.x=11.6;P.y=6}cam.fov=W<1?72:60;follow();$('hint').textContent=touch?'Hold the arrows to walk. Tap a door to open it, or the car to enter it.':'W A S D to walk, drag to look. Click a door to open it, or the car to enter it. E also works.'}
+ else{cam.fov=W<1?78:64;const[x,y,a,c,h=5.3]=v.at;cam.position.copy(V(x,y,h));w.yaw=Math.atan2(-(a-x),c-y);w.pitch=/^p?bath$|pwc/.test(k)?-.3:k==='street'?-.02:-.17;look();if(h>6)$('pad').hidden=true;$('hint').textContent=h>6?'Drag to look around. Pick Walk around or Parking to walk.':touch?'Hold the arrows to walk. Tap a door to open it.':'W A S D to walk, drag to look. Click a door to open it.'}
+ cam.updateProjectionMatrix();text();if(k!=='drive')seat(false);draw()}
 let PR=null,job=0;const lmKey=()=>st.eve?'eve':'day';
 async function relight(){const k=lmKey(),e=st.eve;const n=++job;if(relight.k===k)return;const [l,p]=await Promise.all([Promise.all([...'ABC'].map(q=>lightmap(q+'_'+k))),probes(k)]);if(n!==job)return;relight.k=k;PR=p;const at={A:0,B:1,C:2};for(const m of back)m.color.setScalar(e?.03:1.5);SKY.material.color.set('#9cc3e6').multiplyScalar(e?.03:1.5);occ.value=(e?.1:.3);
  for(const m of MATS.values()){m.envMap=p[m.userData.p];m.envMapIntensity=m.name==='floor'?0:4;if(m.userData.lit){m.lightMap=l[at[m.userData.s]];m.lightMapIntensity=LMI[m.userData.s+'_'+k]*Math.PI*(m.name==='car'&&!e?2.6:1)}m.needsUpdate=!m.userData.on;m.userData.on=1}
@@ -238,16 +296,16 @@ vb.onclick=e=>{const k=e.target.dataset.k;if(k)go(k)};
 $('dim').onclick=()=>{st.dim=!st.dim;$('dim').setAttribute('aria-pressed',st.dim);if(st.dim&&!orbit())go('over');draw()};const lights=()=>{st.eve=!st.eve;light()},swap=()=>{who=1-who;dress();draw()},eyes=()=>{fp=!fp;$('fp').setAttribute('aria-pressed',fp);draw()};$('eve').onclick=lights;$('who').onclick=swap;$('fp').onclick=eyes;$('act').onclick=act;
 const c=R.domElement;let drag=null,press=null;
 c.addEventListener('pointerdown',e=>{if(!orbit()){drag=[e.clientX,e.clientY];press=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)}});
-c.addEventListener('pointermove',e=>{if(!drag||orbit())return;w.yaw+=(e.clientX-drag[0])*.005;w.pitch=Math.max(-1.2,Math.min(1.1,w.pitch+(e.clientY-drag[1])*.004));drag=[e.clientX,e.clientY];look()});
-c.addEventListener('pointerup',e=>{if(press&&!orbit()&&Math.hypot(e.clientX-press[0],e.clientY-press[1])<6)knock(e)});
+c.addEventListener('pointermove',e=>{if(!drag||orbit())return;w.yaw+=(e.clientX-drag[0])*.005;w.pitch=Math.max(-1.2,Math.min(1.1,w.pitch+(e.clientY-drag[1])*.004));drag=[e.clientX,e.clientY];st.view==='drive'?draw():look()});
+c.addEventListener('pointerup',e=>{if(press&&!orbit()&&st.view!=='drive'&&Math.hypot(e.clientX-press[0],e.clientY-press[1])<6)knock(e)});
 for(const t of['pointerup','pointercancel'])c.addEventListener(t,()=>drag=press=null);
 // a click or tap on a door within 9 ft opens or closes it, unless a wall is in the way
 const ray=new THREE.Raycaster;
 function knock(e){const b=c.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-b.left)/b.width*2-1,y:1-(e.clientY-b.top)/b.height*2},cam);const[px,py]=spot();let best=null;
- for(const[k,o]of[...Object.entries(hinge),['slide',G.DOOR_SLIDE__p]]){const h=ray.intersectObject(o,true)[0];if(h&&(!best||h.distance<best.h.distance))best={k,h}}
- if(!best)return;const x=best.h.point.x/F,y=-best.h.point.z/F,d=Math.hypot(x-px,y-py),t=Math.max(0,1-.7/d);if(d<9&&clear(px,py,px+(x-px)*t,py+(y-py)*t)){tog(best.k);draw()}}
+ for(const[k,o]of[...Object.entries(hinge),['slide',G.DOOR_SLIDE__p],...Object.entries(G).filter(([k])=>/^DOOR_NX(BODY|TOP|F|R)/.test(k)).map(([,o])=>['car',o])]){const h=ray.intersectObject(o,true)[0];if(h&&(!best||h.distance<best.h.distance))best={k,h}}
+ if(!best)return;const x=best.h.point.x/F,y=-best.h.point.z/F,d=Math.hypot(x-px,y-py),t=Math.max(0,1-.7/d);if(d<9&&clear(px,py,px+(x-px)*t,py+(y-py)*t)){best.k==='car'?tp()&&P.pose==='stand'&&enter():tog(best.k);draw()}}
 const K={KeyW:'f',ArrowUp:'f',KeyS:'b',ArrowDown:'b',KeyA:'l',ArrowLeft:'l',KeyD:'r',ArrowRight:'r'};
-addEventListener('keydown',e=>{w.run=e.shiftKey;if(e.code==='KeyE'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!orbit()){act();return}if(tp()&&!e.repeat&&!e.ctrlKey&&!e.metaKey){const f={KeyV:eyes,KeyC:swap,KeyL:lights}[e.code];if(f){f();return}}if(K[e.code]&&!orbit()&&!e.ctrlKey&&!e.metaKey){e.preventDefault();w.keys.add(K[e.code]);draw()}});addEventListener('keyup',e=>{w.run=e.shiftKey;w.keys.delete(K[e.code])});addEventListener('blur',()=>w.keys.clear());
+addEventListener('keydown',e=>{w.run=e.shiftKey;if(st.view==='drive'&&!e.ctrlKey&&!e.metaKey){if(e.code==='Space'){e.preventDefault();w.keys.add('stop');draw();return}const f={KeyV:()=>dv(D.view+1),KeyM:fold,KeyR:again,KeyB:side,KeyL:lights}[e.code];if(f){if(!e.repeat){f();draw()}return}}if(e.code==='KeyE'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!orbit()){act();return}if(tp()&&!e.repeat&&!e.ctrlKey&&!e.metaKey){const f={KeyV:eyes,KeyC:swap,KeyL:lights}[e.code];if(f){f();return}}if(K[e.code]&&!orbit()&&!e.ctrlKey&&!e.metaKey){e.preventDefault();w.keys.add(K[e.code]);draw()}});addEventListener('keyup',e=>{w.run=e.shiftKey;w.keys.delete(e.code==='Space'?'stop':K[e.code])});addEventListener('blur',()=>w.keys.clear());
 for(const p of $('pad').querySelectorAll('button')){p.onpointerdown=e=>{e.preventDefault();w.keys.add(p.dataset.k);draw()};for(const t of['pointerup','pointerleave','pointercancel'])p.addEventListener(t,()=>w.keys.delete(p.dataset.k))}
 oc.addEventListener('change',draw);
 new ResizeObserver(()=>{const W=stage.clientWidth,H=stage.clientHeight;R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();draw()}).observe(stage);
@@ -258,10 +316,11 @@ let last=0;function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;
   if(mv){const a=Math.atan2(-r,f)+w.yaw,q=(w.run?8:4.2)*dt,nx=P.x-Math.sin(a)*q,ny=P.y+Math.cos(a)*q,s=hit(P.x,P.y,.35);if(s||!hit(nx,P.y))P.x=nx;if(s||!hit(P.x,ny))P.y=ny;
    P.h+=Math.atan2(Math.sin(a-P.h),Math.cos(a-P.h))*Math.min(1,dt*10);if(!fp&&f>=0)w.yaw-=r*1.1*dt}
   pose(dt,mv);follow()}
- else if(mv){const q=5*dt,x=cam.position.x/F,y=-cam.position.z/F,nx=x+(-Math.sin(w.yaw)*f+Math.cos(w.yaw)*r)*q,ny=y+(Math.cos(w.yaw)*f+Math.sin(w.yaw)*r)*q,s=hit(x,y);if(s||!hit(nx,y))cam.position.x=nx*F;if(s||!hit(cam.position.x/F,ny))cam.position.z=-ny*F;draw()}
- if(!orbit()){const n=tp()&&P.pose!=='stand'?'Stand up':near()?.[3];$('act').hidden=!n;if(n&&$('act').textContent!==n)$('act').textContent=n}
- if(dirty>0){dirty--;layers();R.render(S,cam);labels()}requestAnimationFrame(loop)}
+ else if(mv&&st.view!=='drive'&&cam.position.y<6*F){const q=5*dt,x=cam.position.x/F,y=-cam.position.z/F,nx=x+(-Math.sin(w.yaw)*f+Math.cos(w.yaw)*r)*q,ny=y+(Math.cos(w.yaw)*f+Math.sin(w.yaw)*r)*q,s=hit(x,y);if(s||!hit(nx,y))cam.position.x=nx*F;if(s||!hit(cam.position.x/F,ny))cam.position.z=-ny*F;draw()}
+ if(!orbit()){const n=st.view==='drive'?'Get out of the car':tp()&&P.pose!=='stand'?'Stand up':near()?.[3];$('act').hidden=!n;if(n&&$('act').textContent!==n)$('act').textContent=n}
+ if(st.view==='drive'){drive(dt);if(D.moved||D.st||w.keys.size)draw();if(dirty>0){aim();tell();if(D.view===1){const W=stage.clientWidth/stage.clientHeight;above(45.8,Math.max(-14,Math.min(42,world(4.4,0)[1]*.6+8)),Math.max(14.4,19/W),new THREE.Vector3(-1,0,0),W)}}}
+ if(dirty>0){dirty--;layers();R.render(S,st.view==='drive'&&D.view===1?tcam:cam);if(st.view==='drive'&&D.view!==1)inset();labels()}requestAnimationFrame(loop)}
 await light();go('walk');$('load').hidden=true;requestAnimationFrame(loop);
-window.__room={st,P,door,goal,act,near,solids,w,cam,hit,go,R,draw,G,MATS,S};
+window.__room={st,P,door,goal,act,near,solids,D,CAR,bump,gap,parked,road,tell,world,dv,tog,enter,drive,w,cam,hit,go,R,draw,G,MATS,S};
 }catch(e){fail(e)}
 </script></body></html>

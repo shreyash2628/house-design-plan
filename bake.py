@@ -9,7 +9,10 @@ def unwrap(L):
     for o in L: k = o.data.uv_layers.new(name='LM'); o.data.uv_layers['UVMap'].active_render = True; o.data.uv_layers.active = k; o.select_set(True)
     vl.objects.active = L[0]; bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
     bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=0, area_weight=0, correct_aspect=False, scale_to_bounds=False)
-    bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.average_islands_scale(); bpy.ops.uv.pack_islands(margin=.0011, margin_method='FRACTION', shape_method='AABB', rotate=True); bpy.ops.object.mode_set(mode='OBJECT')
+    bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.average_islands_scale(); bpy.ops.object.mode_set(mode='OBJECT')
+    for o in L:   # the neighbours are far away: give them less of the map, so our own walls stay sharp
+        if o.name == 'O_NEIGH': d = o.data.uv_layers['LM'].data; u = np.empty(len(d)*2, np.float32); d.foreach_get('uv', u); d.foreach_set('uv', u*.45)
+    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.pack_islands(margin=.0011, margin_method='FRACTION', shape_method='AABB', rotate=True); bpy.ops.object.mode_set(mode='OBJECT')
 def tris(o): return sum(len(p.vertices)-2 for p in o.data.polygons)
 def prep(R):
     os.makedirs(R+'web_next/light', exist_ok=True)
