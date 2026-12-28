@@ -238,11 +238,26 @@ asset('potted_plant_02', 15.5, 8.3, -.04, 0, 1.1, [('', .3)], nolm=True)
 for z in (3.2, 5.0): box('Wall planter', 15.2, 18.8, 16.35, 16.78, z, z+.45, 'terra', .03); bush(15.2, 18.8, 16.2, 16.75, z+.35, z+1.0, 340, int(80+z), .36)
 boxes('Pebble strip', [(19.0, 19.7, 9.6, 10.6, -.06, .02)], 'stone'); box('Void wall lamp', 19.55, 19.72, 9.0, 9.4, 6.4, 7.2, 'glow', .03)
 group('O_STAIR'); RZ = .7
-boxes('Stair flight 1', [(14.52, 17.0, .3+i*.7, 1.0+i*.7, 0 if i < 1 else i*RZ-.35, (i+1)*RZ-.06) for i in range(6)]+[(14.52, 19.7, 4.5, 6.9, 7*RZ-.5, 7*RZ-.06)]+[(17.2, 19.7, 4.5-(i+1)*.7, 4.5-i*.7, (7+i)*RZ-.35, (8+i)*RZ-.06) for i in range(6)], 'concrete')
+boxes('Stair flight 1', [(14.52, 17.0, .3+i*.7, 1.0+i*.7, 0 if i < 1 else i*RZ-.35, (i+1)*RZ-.06) for i in range(6)]+[(14.52, 19.7, 4.5, 6.9, 7*RZ-.8, 7*RZ-.06)]+[(17.2, 19.7, 4.5-(i+1)*.7, 4.5-i*.7, (7+i)*RZ-.35, (8+i)*RZ-.06) for i in range(6)], 'concrete')
 boxes('Stair treads', [(14.52, 17.05, .24+i*.7, 1.0+i*.7, (i+1)*RZ-.06, (i+1)*RZ) for i in range(6)]+[(14.52, 19.7, 4.45, 6.9, 7*RZ-.06, 7*RZ)]+[(17.15, 19.7, 4.5-(i+1)*.7, 4.56-i*.7, (8+i)*RZ-.06, (8+i)*RZ) for i in range(6)], 'stone')
 wall('Stair and void wall', 'x', 6.9, 7.23, 14.5, 19.72, 'wall')
 for i in range(7): tube('Stair baluster', (17.08, .6+i*.62, max(.0, i*RZ*.88)+.6), (17.08, .6+i*.62, i*RZ*.88+3.6), .025, 'black', 8)
 tube('Stair hand rail', (17.08, .5, 3.5), (17.08, 4.5, 7.4), .05, 'walnut'); box('Stair light', 14.5, 14.62, 5.3, 5.9, 8.0, 8.5, 'glow', .02)
+# ================= TERRACE (over both homes and the parking; the viewer uses the same sizes in UPW) =================
+mat('tankblue', '#2a6db3', .45); mat('tankblack', '#1d1e20', .5)
+group('O_TERR'); RT = H+.3; RP = RT+3.5
+boxes('Flight 2 rail posts', [(17.1, 17.18, 4.3-i*.8, 4.38-i*.8, 5.2+i*.8, 8.5+i*.8) for i in range(5)], 'black'); tube('Flight 2 hand rail', (17.14, 4.4, 8.4), (17.14, .3, 12.5), .05, 'walnut')
+boxes('Landing slab', [(11, 23.7, -2.5, -.5, H, RT), (14.5, 20.2, -.5, .24, H, RT), (17.15, 19.72, .16, .32, RT-.8, RT)], 'concrete')
+UPW = [(-.5, -.1, -.5, 25.5), (-.5, 30.2, 25.1, 25.5), (30.2, 30.6, 25.1, 27), (30.2, 45.2, 26.6, 27), (44.8, 45.2, -.5, 27), (-.5, 11, -.5, -.1), (23.7, 45.2, -.5, -.1),
+       (11, 11.4, -2.5, -.1), (23.3, 23.7, -2.5, -.1), (11, 23.7, -2.5, -2.1), (14.1, 17.15, -.5, -.1), (14.1, 14.5, -.5, 17.2), (19.72, 20.2, -.5, 17.2), (14.1, 20.2, 16.8, 17.2)]
+boxes('Terrace safety wall', [w+(H if w[0] == 19.72 else RT, RP) for w in UPW], 'wall'); boxes('Terrace wall coping', [(a-.05, b+.05, c-.05, d+.05, RP, RP+.1) for a, b, c, d in UPW], 'stone')
+boxes('Terrace floor', [(-.1, 14.1, -.1, 25.1, RT, RT+.06), (14.1, 20.2, 17.2, 25.1, RT, RT+.06), (20.2, 44.8, -.1, 25.1, RT, RT+.06), (30.6, 44.8, 25.1, 26.6, RT, RT+.06), (11.4, 23.3, -2.1, -.5, RT, RT+.06), (11.4, 14.1, -.5, -.1, RT, RT+.06), (17.15, 19.72, -.5, .34, RT, RT+.06), (20.2, 23.3, -.5, -.1, RT, RT+.06)], 'paver')
+boxes('Terrace lamp', [(-.1, 0, 11.7, 12.3, RT+2.4, RT+2.7), (44.7, 44.8, 11.7, 12.3, RT+2.4, RT+2.7), (20.2, 20.3, 11.7, 12.3, RT+2.4, RT+2.7), (14, 14.1, 11.7, 12.3, RT+2.4, RT+2.7)], 'glow')
+for x, m in ((15.6, 'tankblue'), (20.2, 'tankblack')):
+    y, z = 23.1, RT+.41; cyl('Tank base', x, y, 2.0, RT+.02, z, 'concrete', 32)
+    ribs = [p for i in range(5) for p in ((1.8, z+.1+i*.74), (1.8, z+.56+i*.74), (1.72, z+.62+i*.74), (1.72, z+.78+i*.74))]
+    lathe('Water tank', x, y, [(0, z), (1.74, z)]+ribs+[(1.8, z+3.84), (1.74, z+3.98), (1.2, z+4.4), (.72, z+4.55), (.72, z+4.72), (.66, z+4.8), (0, z+4.84)], m, 40)
+    tube('Tank pipe', (x, y-1.75, z+.25), (x, y-2.15, z+.25), .06, 'white', 10); tube('Tank pipe down', (x, y-2.15, z+.3), (x, y-2.15, RT+.05), .06, 'white', 10)
 group('O_FRONT')
 for x, n in ((9.6, '1RK'), (40.2, '1BHK')): box(n+' wall lamp', x-.15, x+.15, -.72, -.5, 5.6, 6.5, 'glow', .03); box(n+' name plate', x-.6, x+.6, -.55, -.5, 4.6, 5.1, 'brass', .01)
 boxes('Door mats', [(10.6, 13.4, -2.2, -.75, -.03, .02), (41.2, 44.0, -2.2, -.75, -.03, .02)], 'terra', bev=.01)

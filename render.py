@@ -14,7 +14,7 @@ def render(out, names=None, samples=96, px=(1600, 1000)):
     C = bpy.data.collections
     for n in names:
         top = n[:2] in ('1_', '6_')
-        for g in ('CEIL', 'CEIL_A', 'CEIL2', 'P_CEIL'): C[g].hide_render = top
+        for g in ('CEIL', 'CEIL_A', 'CEIL2', 'P_CEIL', 'O_TERR'): C[g].hide_render = top
         C['DOOR_NXIN'].hide_render = C['DOOR_NXSW'].hide_render = True
         C['O_NEIGH'].hide_render = top; C['O_BLOCK'].hide_render = not top
         bg = next(q for q in sc.world.node_tree.nodes if q.type == 'BACKGROUND'); bg.inputs[1].default_value = 1.15 if n[:3] in ('19_', '20_', '21_') else .6   # sky above the painted backdrop

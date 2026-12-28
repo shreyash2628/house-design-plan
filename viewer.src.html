@@ -64,6 +64,7 @@ ul{margin:0;padding-left:18px;color:var(--soft)}li{margin-bottom:8px}li b{color:
 <li><b>Windows and vents.</b> Your sketch shows none in the 1BHK. I placed one each in the kitchen, hall and bedroom, and a high window to the void for the washroom. Use frosted glass there for privacy.</li>
 <li><b>Void.</b> It has only the door from your 1RK, so your family can't reach it. It needs a floor drain, and the door needs a raised sill against rain.</li>
 <li><b>Garden.</b> I assumed you reach it from the end of the side passage.</li>
+<li><b>Terrace.</b> Two full 1,000 litre tanks weigh over 2 tonnes. Have a structural engineer check the roof under them, and the landing that sticks out over the passage.</li>
 <li><b>Ceiling and washroom.</b> The 9.5 ft ceiling and washroom sizes are assumptions.</li></ul></aside></main>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
@@ -75,13 +76,14 @@ const HOMES={
  rk:['Your 1RK','For the two of you: hall and workstation in front, bedroom and washroom at the back.'],
  bhk:["Parents' 1BHK",'For your family. The parking is 1.5 ft wider with a pillar at the front corner, and the 3 ft strip lies level with the road.']};
 const VIEWS={
- walk:{n:'Walk around',t:'Walk through your home',p:'You are the person in the home. Go up to a door, sofa, desk or bed and press E. Leave by a main door to reach the passage, garden and road.',d:[['Walk','W A S D or arrow keys'],['Look and turn','Drag with the mouse'],['See yourself','Drag with right click'],['Open, sit, lie down','E, or the orange button'],['Sofa bed','F and R, near the sofa'],['Run','Hold Shift'],['First person','V'],['Lights','L'],['Desk lights','G, near the desk'],['Switch person','C']]},
+ walk:{n:'Walk around',t:'Walk through your home',p:'You are the person in the home. Go up to a door, sofa, desk or bed and press E. Leave by a main door to reach the passage, garden and road, or climb the stairs to the terrace.',d:[['Walk','W A S D or arrow keys'],['Look and turn','Drag with the mouse'],['See yourself','Drag with right click'],['Open, sit, lie down','E, or the orange button'],['Sofa bed','F and R, near the sofa'],['Run','Hold Shift'],['First person','V'],['Lights','L'],['Desk lights','G, near the desk'],['Switch person','C']]},
  drive:{h:'all',n:'Enter the car',t:'Can a Creta fit? Try it',p:'You get in where the car stands, also when it is parked. Drive it out, or press R to start on the road. The car, the parking and the road are all at real size, and the car stops when it touches anything. On the road you start on the left side as you face the house. The 3 ft strip is level with the road, so you can swing over it, also in front of the hall. Mind the pillar at the front corner. Press Show me how to park to watch it, then Let me try and follow the coach. The coach starts from the left, the way you arrive, and ends with the nose facing the road. Press B to practise other starts.',d:[['Step 1','Drive past the parking, until the back of the car is past the pillar'],['Step 2','Wheel fully left, back slowly. The back swings into the parking'],['Step 3','Close to the hall corner or the pillar? Stop. Wheel fully right, forward about 1 to 2 m'],['Step 4','Wheel fully left again, back in until the car is straight'],['Step 5','Wheel straight, back to 15 cm from the wall'],['Remember','Back with the wheel left, forward with the wheel right'],['Watch the demo','P'],['Try with the coach','T'],['Drive and reverse','W and S, or the arrows'],['Steer','A and D'],['Brake','Space'],['Faster','Hold Shift'],['Change view','V'],['Fold mirrors','M'],['Start on the road','R'],['Change where you start','B'],['Get out','E'],['Car','4330 × 1790 mm, turning radius 5.3 m'],['Parking','14.7 ft deep, 11.5 ft wide, 10 ft clear beside the pillar']]},
  over:{n:'Overview',t:'The whole plan',p:'The walls are cut at 6.4 ft so you can see into every room.',d:{all:[['Your 1RK','14 × 25 ft, plus washroom'],["Parents' 1BHK",'About 24.5 × 25 ft, parking 1.5 ft wider'],['Open void','5.2 × 9.6 ft'],['Garden','14 × 31 ft'],['Side passage, by the doors','5 ft'],['Front strip, by the road','3 ft, level with the road'],['Cement road','10 ft'],['Buildings either side','3 floors, 4 ft away, 2.5 ft at the parking']],rk:[['Hall and work','14 × 13.5 ft'],['Bedroom','14 × 11.2 ft'],['Washroom','5.2 × 7.9 ft'],['Void door','Opens from your hall']],bhk:[['Family hall','10 × 14.5 ft'],['Kitchen','14 × 6.7 ft'],['Pooja ghar','3.7 × 2.4 ft, in the kitchen'],['Bedroom','10 × 13.7 ft'],['Washroom','10 × 4 ft'],['Parking','14.7 × 11.5 ft']]}},
  plan:{n:'Plan',like:'over'},
  pass:{h:'all',n:'Passage',at:[47,-3.2,20,-2.6],t:'Side passage',p:'Both main doors open onto this passage, so each home comes and goes on its own. It stays level with the floors, with no steps for your parents.',d:[['Width','5 ft'],['Paving','2 ft matt anti-skid pavers'],['At each door','Lamp, name plate, mat, canopy']]},
  park:{h:'all',n:'Parking',at:[57,6.5,45.5,19],t:'Open car parking',p:'There is no gate, so the car comes straight in from the road. Press Enter the car, or tap it, to drive.',d:[['Parking','14.7 ft deep, 11.5 ft wide'],['Pillar','1 ft round, at the front corner'],['Between hall and pillar','10 ft'],['Front strip','3 ft, level with the road, 32.5 ft long'],['Car shown','Hyundai Creta size, 14.2 × 5.9 ft'],['Spare length','About 14 cm, just under the roof'],['Side passage','Half a foot above the strip']]},
  street:{h:'all',n:'Street',at:[84.5,10,45,10,17],t:'Your house from the road',p:'A cement colony road, with a 3-floor building on each side of your home.',d:[['Neighbours','3 floors, about 35 ft with parapet'],['Gap','4 ft from your boundary, both sides'],['Road','10 ft, cement slabs with joints']]},
+ terr:{h:'all',n:'Terrace',at:[4.5,5.5,20,21,15.2],t:'Terrace',p:'One open terrace over both homes and the parking. To walk up, take the stairs between the two homes, from the side passage. The landing at the top leads left to your roof and right to the 1BHK roof.',d:[['Size','About 45 × 26 ft outside'],['Stairs','14 steps with a turn halfway'],['Landing','2 ft out over the side passage'],['Safety wall','3.5 ft, also around the void'],['Water tanks','One blue, one black, about 1,000 litres each'],['Tank size','3.6 ft wide, about 4.8 ft high']]},
  gard:{h:'all',n:'Garden',at:[-1.6,.6,-9.8,18],t:'Garden',p:'Lawn with a bench, a tea table and two shade trees. A hedge with flowers softens the colony fence.',d:[['Size','14 × 31 ft'],['Path','Stepping stones from the passage'],['Lights','Three low garden lamps']]},
  door:{h:'rk',n:'Main door',at:[12,.9,2.6,9.5],t:'Entry and mini hall',p:'You walk in along a clear passage. Shoes, keys and the laptop bag go on the right wall, and seating stays on the left.',d:[['Hall','14 × 13.5 ft'],['Floor tile','2 × 4 ft glossy white marble, vitrified'],['Sofa','6 ft, 2 to 3 seats'],['Shoe cabinet','3.5 ft, with mirror']]},
  desk:{h:'rk',n:'Workstation',at:[9.9,4.2,4.2,12.4],t:'L-shaped workstation with two screens',p:'The 65 inch on the main wall plays a film, and you can watch it from the sofa. Press Play my movie to choose a video file from your own computer. The 42 inch on the window side shows your code. The ticker shows sample names and arrows, not live prices. The chair rolls between them and tucks away when you watch TV. Press G to change the light colours.',d:[['Main side','8.7 ft wide, 2.75 ft deep'],['Window side','5.2 ft long, 2.2 ft deep'],['Big screen','65 in, straight in front of the sofa'],['Second screen','42 in, on the window wall'],['Laptops','One on a stand beside each screen'],['PC','In the lit cabinet by the bedroom door'],['Stock market','Bull and bear on the shelf, ticker, 2 prints above the sofa'],['Look','Light oak and charcoal, warm light below, violet light above'],['Storage','6 cabinets above, 4 drawers, 1 tall cabinet'],['Bedroom door','Slides behind the wall panel'],['Wiring to ask for','10 sockets, 2 LAN points, HDMI pipe in the wall']]},
@@ -174,7 +176,7 @@ const w={yaw:.3,pitch:-.2,keys:new Set,run:false};
 const DOORS={ // hinge x, y, how far it turns to close, opening it blocks when closed, space the open leaf takes, name, spot to use it from
  main:['MAIN',13.62,.1,1,[10.4,13.6,-.3,.1],[13.5,13.75,0,3.2],'main door',12,-.1],wc:['WC',14.57,17.56,1,[14.3,14.65,17.4,19.9],[14.57,16.9,17.1,17.65],'washroom door',14.3,18.65],void:['VOID',14.57,10.37,1,[14.3,14.65,10.2,12.8],[14.57,16.93,10.28,10.45],'door to the void',14.3,11.5],
  pmain:['PMAIN',44.07,.1,1,[41,44.2,-.3,.1],[43.95,44.2,0,3.2],'main door',42.6,-.1],pbed:['PBED',30.15,11.66,-1,[30.1,30.4,11.55,14.35],[27.4,30.2,11.25,11.75],'bedroom door',30.35,12.95],pbath:['PBATH',30.15,7.41,-1,[30.1,30.4,7.3,9.8],[27.7,30.2,6.8,7.5],'washroom door',30.35,8.55]};
-const door={slide:0,bed:0},goal={slide:0,bed:0};for(const k in DOORS)door[k]=goal[k]=0;const hinge={},P={x:11.6,y:6,h:.3,pose:'stand',t:0,seat:null};
+const door={slide:0,bed:0},goal={slide:0,bed:0};for(const k in DOORS)door[k]=goal[k]=0;const hinge={},P={x:11.6,y:6,h:.3,pose:'stand',t:0,seat:null,up:false};
 // ---- the car: Hyundai Creta size, in feet. x, y is the middle of the rear axle and a its heading (0 = nose to the road)
 const FT=1/F,CAR={back:.87*FT,front:3.46*FT,half:.895*FT,mir:1.03*FT,mx:1.96*FT,turn:3.84*FT,wb:2.61*FT,r:1.13};
 const D={x:33.55,y:20,a:0,v:0,st:0,roll:0,view:0,fold:false,moves:0,dir:0,touch:'',msg:'',keep:0,fresh:true,from:0};
@@ -208,7 +210,7 @@ const FROM=[['from left',53.9,-9,Math.PI/2],['left, reversing',51.58,-5,-Math.PI
 // how far the car reaches over the road line while it stands in the parking, in cm
 const out=()=>{const x=Math.max(...[[-CAR.back,-CAR.half],[-CAR.back,CAR.half],[CAR.front,-CAR.half],[CAR.front,CAR.half]].map(p=>world(...p)[0]));return Math.abs(Math.sin(D.a))<.2&&D.y>15&&D.y<26.5&&x<50.5?(x-48.2)*30.48:-1};
 function road(){const[,x,y,a]=FROM[D.from];Object.assign(D,{x,y,a,v:0,st:0,moves:0,dir:0,touch:'',msg:'',fresh:false});solids()}
-function leave(){D.v=0;D.st=0;for(const p of[[3.6,-3.9],[3.6,3.9],[-1,-3.9],[-1,3.9],[-4,0],[13.2,0],[8,-3.7],[8,3.7]]){const[x,y]=world(...p);if(!hit(x,y,.35)){P.x=x;P.y=y;P.h=D.a-Math.PI/2;break}}P.seat=null;P.pose='stand';w.yaw=D.a-Math.PI/2;w.pitch=-.2;go('walk')}
+function leave(){D.v=0;D.st=0;for(const p of[[3.6,-3.9],[3.6,3.9],[-1,-3.9],[-1,3.9],[-4,0],[13.2,0],[8,-3.7],[8,3.7]]){const[x,y]=world(...p);if(!hit(x,y,.35)){P.x=x;P.y=y;P.up=false;P.h=D.a-Math.PI/2;break}}P.seat=null;P.pose='stand';w.yaw=D.a-Math.PI/2;w.pitch=-.2;go('walk')}
 // solids: [x0,x1,y0,y1,tall]; tall ones also stop the camera
 let SOL=[];
 const WALLS=[[-.5,10.4,-.5,0],[13.6,14.5,-.5,0],[-.5,0,-.5,25.5],[-.5,30.53,25,25.5],[30.2,30.53,25,27],[30.2,45.2,26.5,27],[44.2,45.2,25,26],[14,14.5,0,10.25],[14,14.5,12.75,17.45],[14,14.5,19.85,25],[14,20.2,16.8,17.13],[19.72,20.2,14.67,25],[0,10.3,13.36,13.83],[13.3,14,13.36,13.83],[8,14,22.9,25],
@@ -222,6 +224,20 @@ const THINGS=[[-15,45.2,-7,-5.5,1],[45.2,48.2,-34,-6],[-15,-14.5,-6,26],[-14.5,-
 function solids(){SOL=[...WALLS,...THINGS];if(goal.slide<.5)SOL.push([10.3,13.3,13.3,13.55,1]);if(goal.bed>.5)SOL.push([2.3,8.3,.2,7.1],[8.25,10.35,4.15,6.25]);else SOL.push([2.3,8.3,.2,3.1],[4.5,6.7,4.7,6.9]);for(const k in DOORS)SOL.push(goal[k]>.5?DOORS[k][5]:[...DOORS[k][4],1])}
 const hit=(x,y,m=.4)=>SOL.some(([a,b,c,d])=>x>a-m&&x<b+m&&y>c-m&&y<d+m)||inCar(x,y,m);
 const blocked=(x,y,z,m=.22)=>z<5.4&&inCar(x,y,m)||z>9.2&&zone(x,y)!=='out'||SOL.some(([a,b,c,d,t])=>t&&x>a-m&&x<b+m&&y>c-m&&y<d+m);
+// upstairs: the stairs climb over y 0 to 7, the terrace floor lies at 9.86 ft. Same walls as UPW in house.py
+const UPW=[[-.5,-.1,-.5,25.5],[-.5,30.2,25.1,25.5],[30.2,30.6,25.1,27],[30.2,45.2,26.6,27],[44.8,45.2,-.5,27],[-.5,11,-.5,-.1],[23.7,45.2,-.5,-.1],[11,11.4,-2.5,-.1],[23.3,23.7,-2.5,-.1],[11,23.7,-2.5,-2.1],[14.1,17.15,-.5,-.1],[14.1,14.5,-.5,17.2],[19.72,20.2,-.5,17.2],[14.1,20.2,16.8,17.2]],
+ TANKS=[[15.6,23.1],[20.2,23.1]],BAYW=[[14,14.5,-.5,7.3],[19.72,20.2,-.5,7.3],[14,20.2,6.9,7.3],[17,17.18,-.5,4.4]],UF=9.86;
+const bay=(x,y)=>x>14.5&&x<19.72&&y>-.05&&y<6.9,rise=(x,y)=>x<17.09?Math.max(0,Math.min(4.9,y+.05)):Math.max(4.9,Math.min(UF,9.78-y)),high=()=>P.up||bay(P.x,P.y),inR=(L,x,y,m)=>L.some(([a,b,c,d])=>x>a-m&&x<b+m&&y>c-m&&y<d+m);
+const LAND=[[11,23.7,-2.5,-.5],[14.5,20.2,-.5,.24]],ROOF=[[-.5,14.5,-.5,25.5],[14.5,20.2,16.8,25.5],[20.2,45.2,-.5,25.5],[30.2,45.2,25,27]];
+// may the person step to x, y from where they stand
+const stop=(x,y,m=.35)=>{if(bay(x,y))return inR(BAYW,x,y,m)||!bay(P.x,P.y)&&(P.up?x<17.18:x>17);
+ if(P.up)return inR(UPW,x,y,m)||TANKS.some(([a,b])=>Math.hypot(x-a,y-b)<2+m);
+ return SOL.some(([a,b,c,d])=>!(a===14.5&&b===17.1)&&x>a-m&&x<b+m&&y>c-m&&y<d+m)||inCar(x,y,m)};
+// may the camera be at x, y, z
+const shut=(x,y,z,m=.22)=>{const l=inR(LAND,x,y,m)&&z>9.25&&z<10.1;if(!high())return l||blocked(x,y,z,m);
+ if(l||z<13.6&&z>9.2&&inR(UPW,x,y,m)||z<15&&TANKS.some(([a,b])=>Math.hypot(x-a,y-b)<2+m)||x>-4.5&&x<45.7&&(y<-9.6||y>29.4))return true;
+ if(bay(x,y))return z<rise(x,y)+.4;
+ if(z<9.6&&inR(BAYW.slice(0,3),x,y,m))return true;return z<10.1&&inR(ROOF,x,y,0)||z<.4||z<5.3&&y<-5.3};
 // a simple jointed person, sizes in feet; origin at the feet, facing yaw 0 = towards the washroom end
 const LOOKS=[{top:'#2f5d6e',leg:'#2c3340',shoe:'#e9e4da',hair:'#1d1714',skin:'#a98672',long:0},{top:'#c8674a',leg:'#38424f',shoe:'#f0ece4',hair:'#241815',skin:'#c09c86',long:1}];
 const me=new THREE.Group,J={},M={};me.rotation.order='YXZ';S.add(me);
@@ -323,11 +339,11 @@ $('vw').onclick=()=>dv(D.view+1);$('mir').onclick=fold;$('rst').onclick=again;co
 // where the visitor is: the person in 'walk', the camera in the other eye-level views
 const spot=()=>st.view==='walk'?[P.x,P.y]:[cam.position.x/F,-cam.position.z/F];
 // the point of the car body closest to the visitor
-const step=()=>{const g=ground(P.x,P.y);return P.x>47.9&&P.x<48.5&&(P.y<SE||P.y>SW)?-.5*(P.x-47.9)/.6:g};
+const step=()=>{if(bay(P.x,P.y))return rise(P.x,P.y);if(P.up)return UF;const g=ground(P.x,P.y);return P.x>47.9&&P.x<48.5&&(P.y<SE||P.y>SW)?-.5*(P.x-47.9)/.6:g};
 const beside=(x,y)=>{const c=Math.cos(D.a),s=Math.sin(D.a),u=(x-D.x)*c+(y-D.y)*s,v=(y-D.y)*c-(x-D.x)*s;return world(Math.max(-CAR.back,Math.min(CAR.front,u)),Math.max(-CAR.half,Math.min(CAR.half,v)))};
 const enter=()=>{D.keep=1;D.view=2;go('drive')};
 const isDoor=n=>/(door|void)$/.test(n);
-const near=()=>{const[px,py]=spot(),o=(k,n)=>(goal[k]>.5?'Close the ':'Open the ')+n;
+const near=()=>{if(st.view==='terr')return[0,0,0,'Walk on the terrace',()=>{stand();Object.assign(P,{x:9,y:8,h:-.6,up:true});w.yaw=-.6;w.pitch=-.12;go('walk')}];if(st.view==='walk'&&high())return null;const[px,py]=spot(),o=(k,n)=>(goal[k]>.5?'Close the ':'Open the ')+n;
  const L=[[11.8,13.4,2.4,o('slide','bedroom door'),()=>tog('slide')],[...beside(px,py),3.2,'Enter the car',enter],[5.3,10.3,2.3,'Sit at the 65 inch',()=>{sit(5.3,9.95,0,1.95,'type');P.on='big';w.yaw=-.35}],[3.4,8.3,2.2,'Work on the 42 inch',()=>{sit(3.15,8.3,Math.PI/2,1.95,'type');P.on='small'}],goal.bed>.5?[Math.max(2.4,Math.min(8.2,px)),Math.max(.3,Math.min(7,py)),1.6,'Lie down on the sofa bed',()=>rest('lie'),'sofa']:[5.3,2.6,2.5,'Sit on the sofa',()=>rest('sit'),'sofa'],
   [7.6,18,2.4,'Lie down on the bed',()=>lie(6.4,20.7,0)],[2.2,18,2.4,'Lie down on the bed',()=>lie(3.4,20.7,0)],[4.9,20.9,1.6,'Lie down on the bed',()=>lie(3.4,20.7,0)],
   [38.9,3.2,2.6,'Sit on the sofa',()=>sit(38.9,1.75,0,1.6,'sit')],[42,9.3,2.4,'Sit in the reading chair',()=>sit(42.45,9.1,Math.PI/3,1.75,'sit')],
@@ -359,12 +375,12 @@ function pose(dt,move){const k=Math.min(1,dt*12),to=(o,a,v)=>{o.rotation[a]+=(v-
  me.position.copy(V(P.x,P.y,P.pose==='stand'?step():P.pose==='lie'?P.z:P.z-2.95));me.position.y+=move?Math.abs(Math.cos(P.t))*.05*F:0;
  me.rotation.set(P.pose==='lie'?Math.PI/2:0,P.h,0)}
 function follow(){const c=Math.cos(w.pitch),f=[-Math.sin(w.yaw)*c,Math.cos(w.yaw)*c,Math.sin(w.pitch)],low=P.pose==='lie',head=low?[P.x+Math.sin(P.h)*4.6,P.y-Math.cos(P.h)*4.6,P.on==='sofa'?3.3:4.2]:[P.x,P.y,P.pose==='stand'?5.2+step():P.z+2.35];
- let d=0;if(!fp){while(d<7&&!blocked(head[0]-f[0]*(d+.15),head[1]-f[1]*(d+.15),head[2]-f[2]*(d+.15)))d+=.15}
- me.visible=!fp&&d>(P.pose==='stand'?1.3:P.on==='sofa'&&low?1:2.4);blob.visible=me.visible&&P.pose==='stand';blob.position.copy(V(P.x,P.y,step()+.085));const rm=zone(P.x,P.y);if(PR&&M.top.envMap!==PR[rm])for(const k in M){if(!M[k].envMap)M[k].needsUpdate=true;M[k].envMap=PR[rm]}cam.position.copy(V(head[0]-f[0]*d,head[1]-f[1]*d,Math.max(.5+ground(head[0]-f[0]*d,head[1]-f[1]*d),head[2]-f[2]*d)));look()}
+ let d=0;if(!fp){while(d<7&&!shut(head[0]-f[0]*(d+.15),head[1]-f[1]*(d+.15),head[2]-f[2]*(d+.15)))d+=.15}
+ me.visible=!fp&&d>(P.pose==='stand'?1.3:P.on==='sofa'&&low?1:2.4);blob.visible=me.visible&&P.pose==='stand';blob.position.copy(V(P.x,P.y,step()+.085));const rm=high()?'out':zone(P.x,P.y);if(PR&&M.top.envMap!==PR[rm])for(const k in M){if(!M[k].envMap)M[k].needsUpdate=true;M[k].envMap=PR[rm]}cam.position.copy(V(head[0]-f[0]*d,head[1]-f[1]*d,Math.max(high()?.4:.5+ground(head[0]-f[0]*d,head[1]-f[1]*d),head[2]-f[2]*d)));look()}
 const look=()=>{cam.rotation.order='YXZ';cam.rotation.set(w.pitch,w.yaw,0);draw()};
-function layers(){const x=cam.position.x/F,y=-cam.position.z/F,drv=st.view==='drive',out=orbit(),zn=out?'':drv?'out':zone(x,y),rk=/^(hall|bed|bath)$/.test(zn),bhk=zn[0]==='p';const cw=drv&&D.view===0;cut.value=out||cw?1:0;place();
+function layers(){const x=cam.position.x/F,y=-cam.position.z/F,drv=st.view==='drive',out=orbit(),zn=out?'':drv||cam.position.y>9.6*F?'out':zone(x,y),rk=/^(hall|bed|bath)$/.test(zn),bhk=zn[0]==='p';const cw=drv&&D.view===0;cut.value=out||cw?1:0;place();
  // skip whichever home can't be seen from here
- const noP=!out&&!drv&&(rk||x<13),noR=!out&&!drv&&(bhk||x>28);
+ const top=cam.position.y>9.6*F,noP=!out&&!drv&&!top&&(rk||x<13),noR=!out&&!drv&&!top&&(bhk||x>28);
  for(const[k,o]of Object.entries(G))o.visible=/CEIL/.test(k)&&cw?false:/CEIL|^VIEW/.test(k)?!out&&!(noP&&k==='P_CEIL'&&rk)&&!(noR&&/^CEIL(2|_A)$/.test(k)):/^P_(HALL|KIT|BED|BATH)/.test(k)?!noP:/^(HALL|TABLE|BED|WARD|BATH)/.test(k)?!noR:/^O_NEIGH/.test(k)?!out:k==='O_BLOCK__p'?out:true;
  seat(drv&&D.view===2);SKY.visible=!out;FLOOR.visible=!out&&(zn!=='out');for(const m of live){m.visible=!out&&!drv;m.userData.flat.visible=out||drv}
  // brighter outside than inside, so the eye adjusts as you walk out
@@ -401,8 +417,8 @@ function go(k){if(k==="sofabed"&&goal.bed<.5)pull();if(k!=='drive'&&LES.on)lesso
  if(!o&&k!=='walk'){for(const d of{bath:['wc'],door:['main'],pass:['pmain','main'],void:['void'],pbath:['pbath'],pbed:['pbed']}[k]||[])goal[d]=door[d]=1}solids();
  if(o){const[x,y,z,far]=SPAN[st.home];cam.fov=k==='plan'?14:38;const f=z*Math.max(1,(st.home==='all'?1.5:1.25)/W);oc.target.copy(V(x,k==='plan'?y+.01:y,0));cam.position.copy(k==='plan'?V(x,y,Math.max(far,(st.home==='all'?320:125)/W+10)):V(x+17*f,y-25*f,32*f));oc.maxDistance=k==='plan'?140:50;oc.update();$('hint').textContent='Drag to turn, scroll or pinch to zoom.'}
  else if(k==='drive'){D.keep=0;D.v=0;solids();dv(D.view)}
- else if(k==='walk'){stand();if(hit(P.x,P.y,.35)){P.x=11.6;P.y=6}cam.fov=W<1?72:60;follow();tips()}
- else{cam.fov=W<1?78:64;const[x,y,a,c,h=5.3]=v.at;cam.position.copy(V(x,y,h));w.yaw=Math.atan2(-(a-x),c-y);w.pitch=/^p?bath$|pwc/.test(k)?-.3:k==='street'?-.02:-.17;look();if(h>6)$('pad').hidden=true;$('hint').textContent=h>6?'Drag to look around. Pick Walk around or Parking to walk.':touch?'Hold the arrows to walk. Tap a door to open it.':'W A S D to walk, drag to look. Click a door to open it.'}
+ else if(k==='walk'){stand();if(!high()&&stop(P.x,P.y)){P.x=11.6;P.y=6}cam.fov=W<1?72:60;follow();tips()}
+ else{cam.fov=W<1?78:64;const[x,y,a,c,h=5.3]=v.at;cam.position.copy(V(x,y,h));w.yaw=Math.atan2(-(a-x),c-y);w.pitch=/^p?bath$|pwc/.test(k)?-.3:k==='street'?-.02:-.17;look();if(h>6)$('pad').hidden=true;$('hint').textContent=k==='terr'?'Drag to look around, or press Walk on the terrace.':h>6?'Drag to look around. Pick Walk around or Parking to walk.':touch?'Hold the arrows to walk. Tap a door to open it.':'W A S D to walk, drag to look. Click a door to open it.'}
  cam.updateProjectionMatrix();text();if(k!=='drive')seat(false);draw()}
 const tips=()=>{if(st.view!=='walk')return;const touch=matchMedia('(pointer:coarse),(max-width:820px)').matches;$('hint').textContent=touch?'Hold the arrows to walk. Drag to look. Tap a door to open it, or the car to enter it.':'W A S D to walk, drag to look and turn. Click a door to open it, or the car to enter it. Drag with right click to see yourself.'};
 let PR=null,job=0;const lmKey=()=>st.eve?'eve':'day';
@@ -411,7 +427,7 @@ async function relight(){const k=lmKey(),e=st.eve;const n=++job;if(relight.k===k
  for(const[m,v,q]of glowing){m.emissiveIntensity=q==='outside'?(e?.02:v):v*(e?1:.6);if(q==='outside')m.color.set(e?'#070c14':'#fff')}
  stage.classList.toggle('night',e);draw()}
 function light(){$('eve').setAttribute('aria-pressed',st.eve);return relight()}
-$('modes').onclick=e=>{const k=e.target.dataset.k;if(k){st.home=k;const h=VIEWS[st.view].h;bar();if(tp()){stand();[P.x,P.y,P.h]=k==='bhk'?[42.4,2,.6]:k==='rk'?[11.6,6,.3]:[P.x,P.y,P.h];if(k!=='all')w.yaw=P.h}go(h&&h!==k?'over':st.view)}};
+$('modes').onclick=e=>{const k=e.target.dataset.k;if(k){st.home=k;const h=VIEWS[st.view].h;bar();if(tp()){stand();if(k!=='all')P.up=false;[P.x,P.y,P.h]=k==='bhk'?[42.4,2,.6]:k==='rk'?[11.6,6,.3]:[P.x,P.y,P.h];if(k!=='all')w.yaw=P.h}go(h&&h!==k?'over':st.view)}};
 vb.onclick=e=>{const k=e.target.dataset.k;if(k)k==='drive'&&st.view!=='drive'?enter():go(k)};
 $('dim').onclick=()=>{st.dim=!st.dim;$('dim').setAttribute('aria-pressed',st.dim);if(st.dim&&!orbit())go('over');draw()};const lights=()=>{st.eve=!st.eve;light()},swap=()=>{who=1-who;dress();draw()},eyes=()=>{fp=!fp;$('fp').setAttribute('aria-pressed',fp);draw()};$('eve').onclick=lights;$('who').onclick=swap;$('fp').onclick=eyes;$('act').onclick=act;[...$('more').children].forEach((b,i)=>b.onclick=()=>extra(i));const desk=()=>{rgbMode=(rgbMode+1)%4;$('rgb').textContent='Desk lights: '+RGB[rgbMode].toLowerCase();draw()};$('rgb').onclick=desk;$('rgb').textContent='Desk lights: '+RGB[rgbMode].toLowerCase();
 const c=R.domElement;let drag=null,press=null;
@@ -422,7 +438,7 @@ c.addEventListener('pointerup',e=>{if(press&&e.button===0&&!orbit()&&st.view!=='
 for(const t of['pointerup','pointercancel'])c.addEventListener(t,()=>drag=press=null);
 // a click or tap on a door within 9 ft opens or closes it, unless a wall is in the way
 const ray=new THREE.Raycaster;
-function knock(e){const b=c.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-b.left)/b.width*2-1,y:1-(e.clientY-b.top)/b.height*2},cam);const[px,py]=spot();let best=null;
+function knock(e){if(st.view==='terr'||st.view==='walk'&&high())return;const b=c.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-b.left)/b.width*2-1,y:1-(e.clientY-b.top)/b.height*2},cam);const[px,py]=spot();let best=null;
  for(const[k,o]of[...Object.entries(hinge),['slide',G.DOOR_SLIDE__p],...Object.entries(G).filter(([k])=>/^DOOR_NX(BODY|TOP|F|R)/.test(k)).map(([,o])=>['car',o])]){const h=ray.intersectObject(o,true)[0];if(h&&(!best||h.distance<best.h.distance))best={k,h}}
  if(!best)return;const x=best.h.point.x/F,y=-best.h.point.z/F,d=Math.hypot(x-px,y-py),t=Math.max(0,1-.7/d);if(d<(best.k==='car'?60:9)&&clear(px,py,px+(x-px)*t,py+(y-py)*t)){best.k==='car'?enter():tog(best.k);draw()}}
 const K={KeyW:'f',ArrowUp:'f',KeyS:'b',ArrowDown:'b',KeyA:'l',ArrowLeft:'l',KeyD:'r',ArrowRight:'r'};
@@ -435,12 +451,12 @@ let last=0;function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;
  {const[x,y,a]=seatOf(),q=Math.min(1,dt*6);if(Math.abs(x-CH.x)+Math.abs(y-CH.y)+Math.abs(a-CH.a)>.002){CH.x+=(x-CH.x)*q;CH.y+=(y-CH.y)*q;CH.a+=(a-CH.a)*q;draw()}}
  const k=w.keys,f=(k.has('f')?1:0)-(k.has('b')?1:0),r=(k.has('r')?1:0)-(k.has('l')?1:0),mv=k.size&&!orbit()&&(f||r);
  if(tp()){let turn=false;if(mv&&P.pose!=='stand')stand();
-  if(mv){const a=Math.atan2(-r,f)+w.yaw,q=(w.run?8:4.2)*dt,nx=P.x-Math.sin(a)*q,ny=P.y+Math.cos(a)*q,s=hit(P.x,P.y,.35);if(s||!hit(nx,P.y))P.x=nx;if(s||!hit(P.x,ny))P.y=ny;
+  if(mv){const a=Math.atan2(-r,f)+w.yaw,q=(w.run?8:4.2)*dt,nx=P.x-Math.sin(a)*q,ny=P.y+Math.cos(a)*q,s=stop(P.x,P.y);if(s||!stop(nx,P.y))P.x=nx;if(s||!stop(P.x,ny))P.y=ny;if(bay(P.x,P.y))P.up=P.x>17.09&&P.y<4.4;
    P.h+=Math.atan2(Math.sin(a-P.h),Math.cos(a-P.h))*Math.min(1,dt*10);if(!fp&&f>=0)w.yaw-=r*1.1*dt}
   else if(P.pose==='stand'&&face){const q=wrap(w.yaw-P.h);turn=Math.abs(q)>.4;P.h+=q*Math.min(1,dt*9)}
   pose(dt,mv||turn);follow()}
  else if(mv&&st.view!=='drive'&&cam.position.y<6*F){const q=5*dt,x=cam.position.x/F,y=-cam.position.z/F,nx=x+(-Math.sin(w.yaw)*f+Math.cos(w.yaw)*r)*q,ny=y+(Math.cos(w.yaw)*f+Math.sin(w.yaw)*r)*q,s=hit(x,y);if(s||!hit(nx,y))cam.position.x=nx*F;if(s||!hit(cam.position.x/F,ny))cam.position.z=-ny*F;draw()}
- {const v=!orbit()&&st.view!=='drive'&&zone(cam.position.x/F,-cam.position.z/F)==='hall';if($('rgb').hidden===v)$('rgb').hidden=!v;if(v||orbit()){tint(t/1000);gadgets(t/1000)}if(v){movie(t/1000);draw()}if(vid&&vid.paused===v)v?vid.play().catch(()=>{}):vid.pause();if($('mov').hidden===v)$('mov').hidden=!v;if(v&&rgbMode===0&&!tp())draw()}
+ {const v=!orbit()&&st.view!=='drive'&&cam.position.y<9.6*F&&zone(cam.position.x/F,-cam.position.z/F)==='hall';if($('rgb').hidden===v)$('rgb').hidden=!v;if(v||orbit()){tint(t/1000);gadgets(t/1000)}if(v){movie(t/1000);draw()}if(vid&&vid.paused===v)v?vid.play().catch(()=>{}):vid.pause();if($('mov').hidden===v)$('mov').hidden=!v;if(v&&rgbMode===0&&!tp())draw()}
  if(!orbit()){const n=st.view==='drive'?'Get out of the car':tp()&&P.pose!=='stand'?'Stand up':near()?.[3];$('act').hidden=!n;if(n&&$('act').textContent!==n)$('act').textContent=n;const x=more(),b=$('more').children;for(let i=0;i<2;i++){b[i].hidden=!x[i];if(x[i]&&b[i].textContent!==x[i][0])b[i].textContent=x[i][0]}}else for(const b of $('more').children)b.hidden=true
  if(st.view==='drive'){teach();drive(LES.on?dt*(LES.left&&LES.creep&&!LES.auto?.33:.6):dt);if(D.moved||D.st||w.keys.size)draw();if(dirty>0){aim();tell();if(D.view===1){const W=stage.clientWidth/stage.clientHeight;above(LES.on?44.5:45.8,LES.on?(LES.left?17:6.5):Math.max(-14,Math.min(42,world(4.4,0)[1]*.6+8)),LES.on?Math.max(LES.left?17:15,(LES.left?24:22)/W):Math.max(14.4,19/W),new THREE.Vector3(-1,0,0),W)}}}
  if(dirty>0){dirty--;layers();R.render(S,st.view==='drive'&&D.view===1?tcam:cam);if(st.view==='drive'&&D.view!==1)inset();labels()}requestAnimationFrame(loop)}
