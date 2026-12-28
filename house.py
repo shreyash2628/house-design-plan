@@ -34,6 +34,7 @@ def bar(a, b, r=.05):   # grab bar standing off the wall
 def doorframe(n, axis, t0, t1, a, b): boxes(n, [((t0, t1, u, v) if axis == 'y' else (u, v, t0, t1))+z for u, v, z in ((a, a+.1, (0, 7)), (b-.1, b, (0, 7)), (a, b, (6.9, 7.03)))], 'walnut')
 
 # ================= 1BHK SHELL =================
+PW = 26.5   # draft 5: inner face of the parking's west wall, 1.5 ft further out than the bedroom's wall
 group('P_SHELL')
 boxes('1BHK floor', [(19.7, XC+.25, -.5, 6.83, -.3, 0), (XK+.15, XC+.25, 6.83, 14.75, -.3, 0), (XC+.25, 45.2, -.5, 14.75, -.3, 0), (19.72, XK+.15, 11.17, 25.5, -.3, 0)], 'floor')
 boxes('1BHK wet floor', [(19.9, XK+.15, 6.83, 11.17, -.3, -.02)], 'tilef')
@@ -48,7 +49,7 @@ wall('Bath side wall', 'y', 19.72, XB, 6.67, 11, 'wall', [(8, 10, 6.6, 7.9)]); w
 wall('Bedroom east wall', 'x', 11, 11.33, XB, XW, 'wall'); wall('Bedroom north wall', 'y', XK, XW, 11.33, 25, 'wall', [BD])
 wall('Hall inner wall', 'y', XC, XH, 0, 14.5, 'wall', [HD])
 wall('Hall west wall', 'x', 14.5, 15, XW, 45.2, 'wall'); wall('Hall road wall', 'y', XE, 45.2, 0, 14.5, 'wall', [(5.0, 10.0, 3, 7)]); window('Hall road window', 'y', XE, 45.2, 5.0, 10.0, 3, 7)
-wall('West wall', 'x', 25, 25.5, 20.2, 45.2, 'wall', [(22.6, 27.4, 3, 7)]); window('Parents window', 'x', 25, 25.5, 22.6, 27.4, 3, 7)
+wall('West wall', 'x', 25, 25.5, 20.2, XW, 'wall', [(22.6, 27.4, 3, 7)]); wall('Parking west wall', 'x', PW, PW+.5, XK, 45.2, 'wall'); wall('Parking return wall', 'y', XK, XW, 25.5, PW, 'wall'); window('Parents window', 'x', 25, 25.5, 22.6, 27.4, 3, 7)
 for n, ax, a, b, d in (('1BHK main door frame', 'x', -.5, .06, PD), ('Bedroom door frame', 'y', XK-.05, XW+.05, BD), ('Bath door frame', 'y', XK-.05, XW+.05, SD)): doorframe(n, ax, a, b, *d[:2])
 skirt([(XH, XH+.05, 0, 9.5), (XH, XH+.05, 12.5, 14.5), (XE-.05, XE, 0, 14.5), (XH, XE, 14.45, 14.5), (XH, 41, 0, .05), (XC-.05, XC, 2.5, 9.5), (XC-.05, XC, 12.5, 14.5), (XW, XC, 14.45, 14.5), (XW, XW+.05, 10, 11.35), (XB, XK, 24.95, 25), (XB, XB+.05, 13.4, 25), (XK-.05, XK, 14.55, 25), (27.25, XW, 6.62, 6.67)])
 boxes('Window sills', [(22.5, 27.5, 24.75, 25.05, 2.92, 3), (XE-.25, XE+.05, 4.9, 10.1, 2.92, 3)], 'stone')
@@ -56,7 +57,7 @@ frosted('Bath vent')
 T0 = .04
 wall('Bath tiles', 'x', 7, 7+T0, XB, XK, 'tilew'); wall('Bath tiles', 'x', 11-T0, 11, XB, XK, 'tilew'); wall('Bath tiles', 'y', XK-T0, XK, 7, 11, 'tilew', [SD]); wall('Bath tiles end', 'y', XB, XB+T0, 7, 11, 'tileg', [(8, 10, 6.6, 7.9)])
 # (draft 2: no separate toilet)
-group('P_CEIL'); boxes('1BHK slab', [(20.2, 45.2, -.5, 25.5, H, H+.3)], 'ceiling')
+group('P_CEIL'); boxes('1BHK slab', [(20.2, 45.2, -.5, 25.5, H, H+.3), (XK, 45.2, 25.5, PW+.5, H, H+.3)], 'ceiling'); boxes('Parking beams', [(44.2, 45.2, 15, PW, H-1, H), (XW, 44.2, 25.1, 25.9, H-1, H)], 'ceiling')
 for x0, x1, y0, y1 in ((XH, XE, 0, 14.5), (XB, XK, 11.33, 25)):
     e = 1.1; Z = (9.05, H); boxes('False ceiling', [(x0, x1, y0, y0+e)+Z, (x0, x1, y1-e, y1)+Z, (x0, x0+e, y0+e, y1-e)+Z, (x1-e, x1, y0+e, y1-e)+Z], 'ceiling'); boxes('Cove light', [(x0+e, x1-e, y0+e, y0+e+.05, 9.32, 9.38), (x0+e, x1-e, y1-e-.05, y1-e, 9.32, 9.38)], 'led')
 fan(39.7, 7.4); fan(25.6, 18.6); fan(27.2, 4.3)
@@ -178,13 +179,12 @@ leaf('DOOR_PBED', (27.4, 30.15, 11.6, 11.72), [((27.65, 11.79, 3.3), (28.05, 11.
 
 # ================= OUTDOORS =================
 group('O_GROUND')
-DR, RY = .46, 9.5   # the road lies DR lower, so it is half a foot below the floor and passage; the car slope starts at y RY
-boxes('Land', [(-40, -15, -34, 60, -.4, -.12), (58.7, 86, -34, 60, -.4-DR, -.12-DR), (-15, -4, -34, -6, -.4, -.12), (-15, -4, 26, 60, -.4, -.12)], 'grass'); boxes('Neighbour ground', [(-4, 48.2, -10, -5.5, -.7, -.1), (-4, 48.2, 25.5, 29.5, -.7, -.1), (45.2, 48.2, -34, -10, -.7, -.1), (45.2, 48.2, 29.5, 60, -.7, -.1), (-4, 45.2, -34, -33, -.4, -.1), (-4, 45.2, 56, 60, -.4, -.1)], 'concrete'); boxes('Lawn', [(-14.5, -.5, -5.5, 25.5, -.3, -.06)], 'grass')
-boxes('Passage paving', [(-.5, 48.2, -5.5, -.5, -.7, -.03), (45.2, 48.2, -.5, RY, -.7, -.03), (45.2, 48.2, 25, 25.5, -.7, -.03), (XW, 45.2, 14.9, 25, -.3, -.03)], 'paver'); boxes('Void paving', [(14.5, 19.72, 7.2, 16.8, -.3, -.04)], 'paver'); boxes('Stair base', [(14.5, 19.72, -.5, 7.2, -.3, -.03)], 'concrete')
-boxes('Kerb', [(48.0, 48.2, -34, RY, -.7, -.02), (48.0, 48.2, 25, 60, -.7, -.02)], 'stone'); boxes('Colony road', [(48.2, 58.2, -34, 60, -.35-DR, -.07-DR)], 'cement'); boxes('Road joints', [(48.45, 57.95, -28+i*11, -27.93+i*11, -.075-DR, -.055-DR) for i in range(8)]+[(53.17, 53.24, -34, 60, -.075-DR, -.056-DR)], 'joint'); boxes('Road edge', [(48.2, 48.45, -34, 60, -.3-DR, -.055-DR), (57.95, 58.2, -34, 60, -.3-DR, -.03-DR)], 'concrete')
-slope = lambda x: -.03-(x-45.2)/3*(DR+.02)
-def sloped(name, a, b, up, m): mk(name, [(x*F, y*F, (slope(x)+up)*F) for x, y in ((a, RY), (b, RY), (b, 25), (a, 25))], [(0, 1, 2, 3)], [(x*F/2, y*F/2) for x, y in ((a, RY), (b, RY), (b, 25), (a, 25))], m)
-sloped('Car slope', 45.2, 48.2, 0, 'concrete'); [sloped('Slope groove', 45.6+i*.45, 45.66+i*.45, .006, 'joint') for i in range(6)]
+DR, LV = .46, -.5   # the road lies DR lower, so it is half a foot below the floor and passage; draft 5: the parking and the whole 3 ft front strip lie at road level, LV
+boxes('Land', [(-40, -15, -34, 60, -.4, -.12), (58.7, 86, -34, 60, -.4-DR, -.12-DR), (-15, -4, -34, -6, -.4, -.12), (-15, -4, 26, 60, -.4, -.12)], 'grass'); boxes('Neighbour ground', [(-4, 48.2, -10, -5.5, -.7, -.1), (-4, XK, 25.5, 29.5, -.7, -.1), (XK, 48.2, PW+.5, 29.5, -.7, -.1), (45.2, 48.2, -34, -10, -.7, -.1), (45.2, 48.2, 29.5, 60, -.7, -.1), (-4, 45.2, -34, -33, -.4, -.1), (-4, 45.2, 56, 60, -.4, -.1)], 'concrete'); boxes('Lawn', [(-14.5, -.5, -5.5, 25.5, -.3, -.06)], 'grass')
+boxes('Passage paving', [(-.5, 45.2, -5.5, -.5, -.8, -.03), (45.2, 48.2, -5.5, PW+.5, -.8, LV), (XW, 45.2, 14.9, PW+.1, -.8, LV)], 'paver'); boxes('Void paving', [(14.5, 19.72, 7.2, 16.8, -.3, -.04)], 'paver'); boxes('Stair base', [(14.5, 19.72, -.5, 7.2, -.3, -.03)], 'concrete')
+boxes('Kerb', [(48.0, 48.2, -34, -5.5, -.7, -.02), (48.0, 48.2, PW+.5, 60, -.7, -.02)], 'stone'); boxes('Colony road', [(48.2, 58.2, -34, 60, -.35-DR, -.07-DR)], 'cement'); boxes('Road joints', [(48.45, 57.95, -28+i*11, -27.93+i*11, -.075-DR, -.055-DR) for i in range(8)]+[(53.17, 53.24, -34, 60, -.075-DR, -.056-DR)], 'joint'); boxes('Road edge', [(48.2, 48.45, -34, 60, -.3-DR, -.055-DR), (57.95, 58.2, -34, 60, -.3-DR, -.03-DR)], 'concrete')
+boxes('Plinth', [(45.1, 45.23, -.5, 15.03, -.8, .3), (XW, 45.1, 14.9, 15.03, -.8, .3), (XW-.1, XW+.03, 15.03, PW, -.8, .3), (XW, 45.2, PW-.03, PW+.1, -.8, .3), (45.1, 45.23, PW, PW+.5, -.8, .3)], 'stone')   # base of the walls, seen now that the ground is lower
+cyl('Parking pillar', 44.7, 25.5, .5, -.8, H, 'wall', 40); cyl('Pillar base', 44.7, 25.5, .53, -.8, .3, 'stone', 40)
 for i in range(9): t = i/8; box('Stepping stone', -2.6-5.2*t, -1.2-5.2*t, -2.6+13*t**1.2, -1.2+13*t**1.2, -.08, -.01, 'concrete', .04, 12*i)
 group('O_FENCE')
 for x, d in ((-15, 0), (58.2, -DR)):
@@ -247,7 +247,7 @@ group('O_FRONT')
 for x, n in ((9.6, '1RK'), (40.2, '1BHK')): box(n+' wall lamp', x-.15, x+.15, -.72, -.5, 5.6, 6.5, 'glow', .03); box(n+' name plate', x-.6, x+.6, -.55, -.5, 4.6, 5.1, 'brass', .01)
 boxes('Door mats', [(10.6, 13.4, -2.2, -.75, -.03, .02), (41.2, 44.0, -2.2, -.75, -.03, .02)], 'terra', bev=.01)
 for x in (8.2, 38.6): asset('potted_plant_04', x, -.86, -.03, 0, 1.4)
-boxes('Door canopies', [(9.6, 14.4, -2.4, -.5, 7.9, 8.15), (40.2, 45.0, -2.4, -.5, 7.9, 8.15)], 'walnut'); boxes('Parking lights', [(33.5, 42.0, 18, 18.2, H-.05, H-.01), (33.5, 42.0, 22.4, 22.6, H-.05, H-.01)], 'led'); box('EV charge point', 36.0, 36.8, 24.85, 25, 3.4, 4.8, 'white', .04)
+boxes('Door canopies', [(9.6, 14.4, -2.4, -.5, 7.9, 8.15), (40.2, 45.0, -2.4, -.5, 7.9, 8.15)], 'walnut'); boxes('Parking lights', [(33.5, 42.0, 18, 18.2, H-.05, H-.01), (33.5, 42.0, 22.4, 22.6, H-.05, H-.01)], 'led'); box('EV charge point', 36.0, 36.8, PW-.15, PW, 3.4, 4.8, 'white', .04)
 
 # ---------- hatchback, 11.8 ft ----------
 # the car, at the real size of a Tata Nexon: 3995 x 1804 x 1620 mm, wheelbase 2498 mm. Drawn parked, nose to the road; the viewer drives it
@@ -283,6 +283,17 @@ group('DOOR_NXSW'); C = (cx0+7.45, cyc-1.25, 3.62); P8 = [(C[0], C[1]+.6*math.co
 for a, b in zip(P8, P8[1:]): tube('Steering rim', a, b, .055, 'black', 8)
 for k in (0, 14, 21): tube('Steering spoke', C, P8[k], .05, 'black', 8)
 o = cyl('Steering hub', 0, 0, .17, -.05, .05, 'black', 24); o.rotation_euler = (0, math.pi/2, 0); o.location = tuple(v*F for v in C)
+# draft 5: the shape above is drawn at Nexon size, then fitted to a Hyundai Creta: 4330 x 1790 x 1635 mm, wheelbase 2610 mm. Overhangs and mirror width are estimates
+bpy.context.view_layer.update(); NR, NB, NL, NW, KZC, NCX = .87/F, 2.610/F, 4.330/F, .895/F, 1.635/1.603, 33.55-.87/F
+def fitx(x): return NCX+(x*NR/RAX if x <= RAX else NR+(x-RAX)*NB/WBX if x <= RAX+WBX else NR+NB+(x-RAX-WBX)*(NL-NR-NB)/(L-RAX-WBX))
+for g in ('BODY', 'TOP', 'IN', 'SW'):
+    for o in bpy.data.collections['DOOR_NX'+g].objects:
+        M = o.matrix_world.copy(); I = M.inverted(); out = (1.03/F-3.28*NW/W2) if o.name.startswith('Wing mirror') else 0
+        for v in o.data.vertices:
+            p = M @ v.co; x, y, z = p.x/F, p.y/F-cyc, p.z/F
+            v.co = I @ Vector((((x-C[0]+fitx(C[0]-cx0)) if g == 'SW' else fitx(x-cx0))*F, (cyc+y*NW/W2+math.copysign(out, y))*F, z*KZC*F))
+L, W2, RAX, WBX, WR, cx0 = NL, NW, NR, NB, 1.13, NCX
+bpy.context.view_layer.update(); exact(bpy.data.objects['Car body'], .03, L-.03, W2-.03); exact(bpy.data.objects['Car skirt'], 0, L, W2)
 for n, x, s in (('DOOR_NXFL', RAX+WBX, 1), ('DOOR_NXFR', RAX+WBX, -1), ('DOOR_NXRL', RAX, 1), ('DOOR_NXRR', RAX, -1)):
     group(n); yo = cyc+s*(W2-.38)
     for r, d, t, mm in ((WR, 0, .34, 'tyre'), (.74, .02, .335, 'alu'), (.6, .035, .33, 'black')): o = cyl('Wheel', 0, 0, r, -t, t, mm, 40); o.rotation_euler = (math.pi/2, 0, 0); o.location = ((cx0+x)*F, (yo+s*d)*F, WR*F)
