@@ -65,6 +65,11 @@ def setup(cfg, eve):
     for n in ('glow', 'led'): next(x for x in bpy.data.materials[n].node_tree.nodes if x.type == 'BSDF_PRINCIPLED').inputs['Emission Strength'].default_value = {'glow': 6, 'led': 5}[n]*(1 if eve else .6)
     for n in ('rgb1', 'rgb2', 'rgb3'): next(x for x in bpy.data.materials[n].node_tree.nodes if x.type == 'BSDF_PRINCIPLED').inputs['Emission Strength'].default_value = 0   # their colours change, so the viewer adds this glow live
     next(x for x in bpy.data.materials['outside'].node_tree.nodes if x.type == 'BSDF_PRINCIPLED').inputs['Emission Strength'].default_value = .02 if eve else 1.6
+def daylight_only():
+    """day light maps hold sun and sky alone; the viewer adds the lamps from the evening map, room by room"""
+    for o in bpy.data.objects:
+        if o.type == 'LIGHT' and not ('window' in o.name or o.name == 'Sun'): o.hide_render = True
+    for n in ('glow', 'led'): next(x for x in bpy.data.materials[n].node_tree.nodes if x.type == 'BSDF_PRINCIPLED').inputs['Emission Strength'].default_value = 0
 def srgb(a): return np.where(a <= .0031308, a*12.92, 1.055*np.power(np.maximum(a, 1e-9), 1/2.4)-.055)
 def fill(a, m):
     """grows colours into the empty parts of the map, so nothing blends with black at the edges"""
@@ -127,16 +132,17 @@ def start(R, cfgs, samples=160, probe=True):
             x.select = False
             if x.type == 'NORMAL_MAP': x.inputs['Strength'].default_value = 0
         n.select = True; m.node_tree.nodes.active = n
-    Q = []
+    Q = []; last = None   # day or evening light is set up again whenever it changes, so any order works
     for c in cfgs:
-        cfg, eve = c[0], c.endswith('eve'); Q += [('setup', cfg, eve)] if cfg == cfgs[0][0] else []; Q.append(('bake', c)); Q.append(('save', c))
-        if cfg == 'A' and probe: Q.append(('probe', c))
+        cfg, eve = c[0], c.endswith('eve'); Q += [('setup', cfg, eve)] if eve != last else []; last = eve; Q.append(('bake', c)); Q.append(('save', c))
+        if cfg == cfgs[0][0] and probe: Q.append(('probe', c))
     def step():
         if bpy.app.driver_namespace.get('STOP'): Q.clear(); return None
         try:
             k = Q.pop(0)
             if k[0] == 'setup': setup(k[1], k[2])
             elif k[0] == 'bake':
+                if k[1].endswith('day'): daylight_only()
                 # one joined copy bakes in a single pass; swinging doors stay out so they leave no shadow behind
                 vl = bpy.context.view_layer; bpy.ops.object.select_all(action='DESELECT'); obs = [o for o in bpy.data.objects if o.type == 'MESH' and not o.get('nolm') and atlas(o.name) == k[1][0]]; swing = [o for o in bpy.data.objects if o.name.startswith('DOOR_') and 'MAIN' not in o.name]
                 for o in swing: o.hide_render = True
@@ -152,7 +158,7 @@ def start(R, cfgs, samples=160, probe=True):
                 q = np.empty(N*N*4, np.float32); im.pixels.foreach_get(q); lit = float((q.reshape(-1, 4)[:, :3].sum(1) > 0).mean()); st['lit_'+k[1]] = lit
                 if lit < .2: raise RuntimeError(f'{k[1]} bake is mostly empty: {lit:.2f}')
             elif k[0] == 'save': st['scale'][k[1]], st['mean_'+k[1]] = finish(im, f'{R}web_next/light/lm_{k[1]}.jpg')
-            else: probes(R, k[1][2:], {'hall': (8.6, 7.4, 4.6), 'bed': (9.6, 19.6, 4.6), 'bath': (16.2, 20.4, 4.6), 'phall': (38.8, 10.2, 4.6), 'pkit': (32.0, 5.4, 4.6), 'pbed': (27.8, 16.6, 4.6), 'pbath': (25.6, 8.3, 4.6), 'out': (-5, 9, 6)})
+            else: setup(k[1][0], k[1].endswith('eve')); probes(R, k[1][2:], {'hall': (8.6, 7.4, 4.6), 'bed': (9.6, 19.6, 4.6), 'bath': (16.2, 20.4, 4.6), 'phall': (38.8, 10.2, 4.6), 'pkit': (31.8, 6.4, 4.6), 'pbed': (27.8, 18.0, 4.6), 'pbath': (25.6, 12.2, 4.6), 'out': (-5, 9, 6)})
             st['done'].append([str(k), round(time.time()-st['t0'], 1)])
         except Exception as e: st['error'] = repr(e); Q.clear()
         if not Q: st['finished'] = True; json.dump(st['scale'], open(R+'web_next/light/scale.json', 'w'))

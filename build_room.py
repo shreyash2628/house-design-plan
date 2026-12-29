@@ -165,6 +165,7 @@ finish('tilef', tiled(1024, 2, 2, '#8f8d89', '#6c6a67', '#6a6864', 90, .5), 4*F,
 finish('tilew', tiled(1024, 1, 2, '#ece8e1', '#a89f92', '#cbc5bb', 130, .9), 4*F, .14)
 finish('stone', slab(1024, 1024, 210, '#f1eee9', '#77736e').astype(np.float32), 1.2, .12)
 pbr('tileg', 'long_white_tiles', .95, .16, '#5f8577', 1.0, .8)
+finish('tilebw', tiled(2048, 4, 2, '#74787c', '#94989b', '#a9abac', 330, .7, g=3), 8*F, .36); finish('tilebf', tiled(1024, 4, 4, '#9a9c9e', '#86888b', '#6c6e71', 420, .4, g=4), 4*F, .6); mat('graph', '#4a4e52', .35, .2); mat('graphcloth', tex=cloth('#5a5f63'), r=.95, tile=.12)   # parents' bathroom: graphite
 pbr('oak', 'oak_veneer_01', 1.1, .45, '#c4a27a', 1.1, .4); pbr('walnut', 'walnut_veneer', 1.1, .42, '#74502f', 1.0, .4)
 pbr('sofa', 'rough_linen', .55, .93, '#6f8071', .85, 1.2); pbr('cream', 'rough_linen', .5, .92, '#e4dccd', .7); pbr('linen', 'cotton_jersey', .4, .95, '#f3f0ea', .5, .6)
 pbr('terra', 'rough_linen', .4, .92, '#a9705a', .9); pbr('mustard', 'poly_wool_herringbone', .3, .95, '#b8934f', .8); pbr('headb', 'rough_linen', .55, .93, '#52695e', .85, 1.2); pbr('knit', 'poly_wool_herringbone', .5, .97, '#ab755f', .9)
@@ -284,11 +285,11 @@ def sim(name, key, m, loc, rot=(0, 0, 0), sc=(1, 1, 1), sub=1, sel=None, off=0, 
     if sub: d = ob.modifiers.new('s', 'SUBSURF'); d.levels = d.render_levels = sub
     return ob
 def skirt(L): boxes('Skirting', [q+(0, .33) for q in L], 'white')
-def curtain(name, axis, at, a0, a1, z0, z1, m):
+def curtain(name, axis, at, a0, a1, z0, z1, m, k=1.35):
     n = 60; vs, fs, uv = [], [], []
     for z in (z0, z1):
         for i in range(n+1):
-            p = a0+(a1-a0)*i/n; d = at+.09*math.sin(i*1.35)
+            p = a0+(a1-a0)*i/n; d = at+.09*math.sin(i*k)
             vs.append(((d if axis == 'y' else p)*F, (p if axis == 'y' else d)*F, z*F))
     for i in range(n): fs.append((i, i+1, n+2+i, n+1+i)); uv += [(i*.1, 0), (i*.1+.1, 0), (i*.1+.1, 8), (i*.1, 8)]
     ob = mk(name, vs, fs, uv, m); ob.data.polygons.foreach_set('use_smooth', [True]*n); s = ob.modifiers.new('t', 'SOLIDIFY'); s.thickness = .012
@@ -620,11 +621,13 @@ for (x0, x1, y0, y1) in ((0, 14, 0, YP), (0, 14, YP+.33, 25)):
     e = 1.3; Z = (9.0, H); boxes('False ceiling', [(x0, x1, y0, y0+e)+Z, (x0, x1, y1-e, y1)+Z, (x0, x0+e, y0+e, y1-e)+Z, (x1-e, x1, y0+e, y1-e)+Z], 'ceiling')
     boxes('Cove light', [(x0+e, x1-e, y0+e, y0+e+.05, 9.3, 9.36), (x0+e, x1-e, y1-e-.05, y1-e, 9.3, 9.36), (x0+e, x0+e+.05, y0+e, y1-e, 9.3, 9.36), (x1-e-.05, x1-e, y0+e, y1-e, 9.3, 9.36)], 'rgb1' if y0 == 0 else 'led')
 group('CEIL2')
-def fan(x, y):
+def fan(x, y, g):   # its own group, so the viewer can spin it and it leaves no fixed shadow
+    global cur; keep = cur; group(g)
     cyl('Fan rod', x, y, .05, 8.3, H, 'black', 12); lathe('Fan motor', x, y, [(0, 8.1), (.35, 8.12), (.4, 8.25), (.2, 8.4), (0, 8.4)], 'black')
     for k in range(3):
         a = 120*k+20; r = math.radians(a); box('Fan blade', x+1.35*math.cos(r)-1, x+1.35*math.cos(r)+1, y+1.35*math.sin(r)-.2, y+1.35*math.sin(r)+.2, 8.22, 8.25, 'walnut', 0, a)
-fan(5.4, 6.4); fan(4.9, 19.6)
+    cur = keep
+fan(5.4, 6.4, 'DOOR_FANHALL'); fan(4.9, 19.6, 'DOOR_FANBED')
 for x, y in ((2, 2), (8, 2), (2, 6.5), (8, 6.5), (12, 2), (12, 7), (12, 11), (2, 16), (8, 16), (2, 22), (8, 22), (12, 16), (12, 21), (17.4, 23.6), (17.6, 20.8)): cyl('Downlight', x, y, .22, H-.04, H-.01, 'glow', 20)
 
 move(['BATH'], BX, 0); move(['HALLN', 'DOOR_SLIDE', 'DOOR_CHAIR', 'BEDH'], 0, YP-11.5); move(['DOOR_TABLE'], 0, .5)
@@ -638,11 +641,11 @@ def area(n, x, y, z, sx, sy, w, col=(1, .86, .7)):
 area('Hall light', 6, 6.2, 9.3, 8, 8, 34); area('Bed light', 6, 19.4, 9.3, 8, 7, 26); area('Bath light', 17.1, 21, 9.3, 3, 5, 24); area('Passage light', 12, 16, 9.3, 2, 3, 6)
 for n, x, y, r, sx in (('Hall window light', .1, 2.8, (0, -math.pi/2, 0), 4), ('Bed window light', .1, 20, (0, -math.pi/2, 0), 4.8)):
     o = area(n, x, y, 5, 4, sx, 70, (.85, .93, 1)); o.rotation_euler = r
-for n, x, y, sx, sy, e in (('P hall', 39.7, 7.5, 7, 10, 34), ('P kitchen', 27, 3.7, 11, 4, 30), ('P corridor', 32.4, 10.6, 2, 6, 11), ('P bedroom', 25.2, 18.2, 7, 10, 30), ('P bath', 25.2, 9, 8, 2, 20), ('O parking', 37.8, 20.2, 9, 6, 20), ('O void', 17, 12, 3, 4, 5), ('O stair', 17, 3, 3, 3, 5), ('O terrace', 7, 12, 8, 8, 14), ('O terrace2', 33, 12, 12, 8, 18), ('O front', 12, -1.5, 4, 1, 5), ('O front2', 42.6, -1.5, 4, 1, 5), ('O garden', -7, 11, 8, 14, 9), ('O road', 52, 10, 4, 24, 18)): area(n+' light', x, y, 14 if 'terrace' in n else 9.2 if n[2:] not in ('front', 'front2') else 7.8, sx, sy, e)
+for n, x, y, sx, sy, e in (('P hall', 39.7, 7.5, 7, 10, 34), ('P kitchen', 26.5, 5, 9, 7, 34), ('P corridor', 32.4, 14.5, 2, 8, 9), ('P bedroom', 25.2, 19.6, 7, 8, 27), ('P bath', 25.4, 12.2, 8, 1.6, 34), ('P toilet', 32.4, 22.4, 2, 3, 12), ('O parking', 40, 20.2, 6, 6, 16), ('O void', 17, 12, 3, 4, 5), ('O stair', 17, 3, 3, 3, 5), ('O terrace', 7, 12, 8, 8, 14), ('O terrace2', 33, 12, 12, 8, 18), ('O front', 12, -1.5, 4, 1, 5), ('O front2', 42.6, -1.5, 4, 1, 5), ('O garden', -7, 11, 8, 14, 9), ('O road', 52, 10, 4, 24, 18)): area(n+' light', x, y, 14 if 'terrace' in n else 9.2 if n[2:] not in ('front', 'front2') else 7.8, sx, sy, e)
 for n, x, y, r, sx, e in (('Hall road window light', 44.62, 7.5, (0, math.pi/2, 0), 4.8, 45), ('Kitchen window light', 24.9, .08, (math.pi/2, 0, 0), 3.2, 28), ('Hall side window light', 37.4, .15, (math.pi/2, 0, 0), 3.6, 28), ('Parents window light', 25, 24.72, (-math.pi/2, 0, 0), 4.6, 32)):
     o = area(n, x, y, 5, *((4, sx) if 'road' in n else (sx, 3.4)), e, (.85, .93, 1)); o.rotation_euler = r
 sd = bpy.data.lights.new('Sun', 'SUN'); sd.energy = 5; sd.color = (1, .93, .82); sd.angle = .012; so = bpy.data.objects.new('Sun', sd); so.rotation_euler = (Vector((0, 0, 0))-Vector((-1, -.42, .95))).to_track_quat('-Z', 'Y').to_euler(); cur.objects.link(so)
-CAMS = {'25_terrace': ((3.2, 3.4, 15.4), (19.5, 21.5, 11.2), 20), '22_tv_wall': ((41.9, 1.2, 5.6), (38.6, 14.5, 3.5), 18), '19_street': ((82, -20, 17), (42, 13, 9), 24), '20_open_parking': ((57.6, 8.5, 6.0), (46.6, 20.6, 2.6), 22), '21_side_gap': ((57, -15, 5.6), (44, 14, 9), 20), '1_overview': ((74, -44, 62), (22, 9.5, 0), 38), '8_family_hall': ((36.0, 11.9, 5.6), (39.4, 1.6, 1.9), 17), '9_kitchen': ((33.7, 6.3, 5.7), (23.5, 2.4, 3.0), 17), '18_pooja_ghar': ((32.3, 9.8, 5.3), (32.2, 0, 4.4), 21), '10_parents_bedroom': ((29.7, 15.0, 5.7), (22.4, 21.2, 2.2), 17), '14_parents_bath': ((29.8, 7.9, 5.6), (23.4, 9.9, 2.4), 15), '15_two_doors': ((33.8, 6.3, 5.5), (29.6, 11.8, 3.2), 16), '16_passage': ((46.6, -3.4, 5.4), (20, -2.4, 0.4), 25), '17_corridor': ((32.4, 3.4, 5.6), (32.0, 14.5, 3.4), 17), '11_void': ((15.2, 13.6, 5.4), (20.6, 9.6, 3.0), 16), '12_parking': ((57.4, 11.0, 6.4), (42, 19.6, 2.6), 24), '13_garden': ((-1.6, 1.2, 5.6), (-9.8, 18, 2.6), 20), '2_workstation': ((9.9, 3.7, 5.3), (4.4, 12.4, 3.9), 17), '23_sofa_bed': ((9.9, 11.3, 6.2), (4.9, 3.6, 1.6), 17), '24_from_sofa': ((5.3, .9, 4.0), (5.0, 13, 3.9), 18), '3_hall': ((12.9, 11.6, 5.6), (4.2, 3.4, 2.3), 19), '4_bedroom': ((12.6, 22.4, 5.6), (4.2, 15.4, 2.2), 18), '5_washroom': ((14.8, 17.75, 5.6), (18.1, 21.9, 2.8), 16), '6_plan': ((21.5, 11, 110), (21.5, 11, 0), 50), '7_wardrobe': ((1.0, 15.0, 5.7), (9.4, 23.4, 3.0), 18)}
+CAMS = {'30_ironing': ((23.2, 16.75, 5.5), (29.3, 19.7, 3.1), 18), '28_shower': ((23.0, 11.7, 5.7), (28.2, 12.5, 3.4), 17), '27_neighbour_veranda': ((57.5, 27.0, 6.2), (41, 38.5, 2.6), 20), '25_terrace': ((3.2, 3.4, 15.4), (19.5, 21.5, 11.2), 20), '22_tv_wall': ((41.9, 1.2, 5.6), (38.6, 14.5, 3.5), 18), '19_street': ((82, -20, 17), (42, 13, 9), 24), '20_open_parking': ((57.6, 8.5, 6.0), (46.6, 20.6, 2.6), 22), '21_side_gap': ((57, -15, 5.6), (44, 14, 9), 20), '1_overview': ((74, -44, 62), (22, 9.5, 0), 38), '8_family_hall': ((36.0, 11.9, 5.6), (39.4, 1.6, 1.9), 17), '9_kitchen': ((33.6, 9.7, 5.7), (24.5, 2.6, 3.0), 17), '18_pooja_ghar': ((32.3, 9.8, 5.3), (32.2, 0, 4.4), 21), '10_parents_bedroom': ((29.6, 18.6, 5.6), (22.0, 22.6, 2.2), 17), '14_parents_bath': ((30.05, 12.0, 5.6), (22.5, 12.25, 2.4), 16), '26_washing_machine': ((25.9, 12.1, 5.3), (21.0, 12.2, 2.5), 17), '15_toilet': ((32.2, 19.0, 5.6), (32.5, 24, 2.0), 17), '16_passage': ((46.6, -3.4, 5.4), (20, -2.4, 0.4), 25), '17_corridor': ((32.0, 3.6, 5.6), (32.6, 18, 3.6), 17), '11_void': ((15.2, 13.6, 5.4), (20.6, 9.6, 3.0), 16), '12_parking': ((57.4, 11.0, 6.4), (42, 19.6, 2.6), 24), '13_garden': ((-1.6, 1.2, 5.6), (-9.8, 18, 2.6), 20), '2_workstation': ((9.9, 3.7, 5.3), (4.4, 12.4, 3.9), 17), '23_sofa_bed': ((9.9, 11.3, 6.2), (4.9, 3.6, 1.6), 17), '24_from_sofa': ((5.3, .9, 4.0), (5.0, 13, 3.9), 18), '3_hall': ((12.9, 11.6, 5.6), (4.2, 3.4, 2.3), 19), '4_bedroom': ((12.6, 22.4, 5.6), (4.2, 15.4, 2.2), 18), '5_washroom': ((14.8, 17.75, 5.6), (18.1, 21.9, 2.8), 16), '6_plan': ((21.5, 11, 110), (21.5, 11, 0), 50), '7_wardrobe': ((1.0, 15.0, 5.7), (9.4, 23.4, 3.0), 18)}
 for n, (p, t, l) in CAMS.items():
     c = bpy.data.cameras.new(n); c.lens = l; c.clip_start = .02; o = bpy.data.objects.new(n, c); o.location = Vector(p)*F; cur.objects.link(o)
     o.rotation_euler = (0, 0, 0) if 'plan' in n else (Vector(t)-Vector(p)).to_track_quat('-Z', 'Y').to_euler()
