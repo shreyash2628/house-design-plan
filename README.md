@@ -42,7 +42,8 @@ Made with Blender 5.3 on Windows. The lighting step uses an NVIDIA graphics card
 1. In Blender, run `build_room.py` with `ROOT` set to this folder's path, ending in `/`. It runs `house.py` too.
 2. Day maps hold daylight only and the page adds the lamps from the evening maps, so redo both together. Run `prep(ROOT)` and then `start(ROOT, ["A_day","B_day","C_day","A_eve","B_eve","C_eve"], 64, True)` from `bake.py`. This writes to `web_next/`.
 3. Run `node pack_glb.mjs`.
-4. When the lighting is finished, run `node go_live.mjs`. It moves everything into `web/` and rebuilds `index.html`.
+4. When the lighting is finished, run `node go_live.mjs`. It moves everything into `web/`.
+5. Run `npm i --no-save @gltf-transform/core@4 @gltf-transform/extensions@4 @gltf-transform/functions@4 draco3dgltf sharp` once, then `node shrink.mjs` and `node build_viewer.mjs`. This makes the small files the page loads: it opens with `web/home.glb` and small pictures, and the sharp ones follow in the background.
 
 If you only changed `viewer.src.html`, run `node build_viewer.mjs`.
 

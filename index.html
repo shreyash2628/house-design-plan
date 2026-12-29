@@ -2,7 +2,8 @@
 <html lang="en"><head><meta charset="utf-8"><title>Our home plan</title>
 <meta name="claude:search" content="Interactive 3D plan of a whole home on one plot: a 1RK with hall, developer workstation, bedroom and washroom, and an attached 1BHK with family hall, green kitchen, pooja ghar, bedroom, bath and toilet. Also car parking, a planted open void, garden, side passage and road. Walk around as a character, open doors, sit down, orbit the model, switch between day and evening light, and show sizes. Realistic light, white marble, green, oak and walnut. Also known as an Indian house floor plan or interior design walkthrough.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:dark;--bg:#203a35;--deep:#182d29;--ink:#f3efe6;--soft:#b9cbc3;--hot:#d9825f;--line:#3a5750}
 *{box-sizing:border-box;min-width:0}
@@ -67,7 +68,7 @@ ul{margin:0;padding-left:18px;color:var(--soft)}li{margin-bottom:8px}li b{color:
 <li><b>Terrace.</b> Two full 1,000 litre tanks weigh over 2 tonnes. Have a structural engineer check the roof under them, and the landing that sticks out over the passage.</li>
 <li><b>Ceiling and washroom.</b> The 9.5 ft ceiling, your washroom size and the exact place of the bathroom are assumptions.</li>
 <li><b>Washing machine in the bathroom.</b> It needs its own water tap and drain, a covered socket placed high up, and a safety switch (RCCB) on that line. Keep the cabinet doors closed while bathing and open while the machine runs. Make the cabinet from a waterproof board such as WPC or PVC, not plain plywood. Ask an engineer before the old bathroom end wall comes down.</li>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
 const $=i=>document.getElementById(i),stage=$('stage'),F=.3048;
 const fail=e=>{console.error(e);$('load').hidden=false;$('load').textContent='The 3D view could not start. Check the internet connection, then reload.'};
@@ -107,12 +108,6 @@ function text(){press($('modes'),st.home);press(vb,st.view);$('modetext').textCo
  $('rt').textContent=o.t;$('rp').textContent=o.p;$('rd').innerHTML=d.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}
 text();
 try{
-const THREE=await import('three');const{OrbitControls}=await import('three/addons/controls/OrbitControls.js');const{GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');const{Reflector}=await import('three/addons/objects/Reflector.js');
-const V=(x,y,z=0)=>new THREE.Vector3(x*F,z*F,-y*F);
-const R=new THREE.WebGLRenderer({canvas:$('c'),antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.toneMapping=THREE.ACESFilmicToneMapping;
-const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.05,150),oc=new OrbitControls(cam,R.domElement);oc.maxPolarAngle=1.42;oc.minDistance=2;oc.maxDistance=50;
-let dirty=2;const draw=()=>{dirty=2};
-self.createImageBitmap=undefined; // textures then load through <img>, which works offline and in sandboxed frames
 const say=t=>{$('load').textContent=t};
 // the model is large: if the download goes quiet for 10 seconds, drop it and start again
 async function grab(url,size){for(let n=0;;n++){const ac=new AbortController;let t;const alive=()=>{clearTimeout(t);t=setTimeout(()=>ac.abort(),1e4)};
@@ -120,15 +115,33 @@ async function grab(url,size){for(let n=0;;n++){const ac=new AbortController;let
   for(;;){const{done,value}=await rd.read();if(done)break;alive();parts.push(value);got+=value.length;say('Loading the 3D home… '+Math.min(99,Math.round(got/size*100))+'%')}
   clearTimeout(t);return await new Blob(parts).arrayBuffer()}
  catch(e){clearTimeout(t);if(n>=4)throw e;say('The download paused. Trying again…');await new Promise(r=>setTimeout(r,800*(n+1)))}}}
-const g=await new GLTFLoader().parseAsync(await grab('web/room.glb',29583204),'');S.add(g.scene);say('Switching on the lights…');
+// the model, its light and the 3D library all download at the same time
+const L0='web/light/',early=u=>{const i=new Image;i.src=u;return i},file=grab('web/home.glb',4323676),scale=fetch(L0+'scale.json').then(r=>r.json());file.catch(()=>{});scale.catch(()=>{});
+const first=['A_day','A_eve','B_day','B_eve','C_day','C_eve'].map(k=>early(L0+'lm_'+k+'_s.webp')).concat(['hall','bed','bath','phall','pkit','pbed','pbath','out'].map(k=>early(L0+'probe_'+k+'_day.webp')));
+const[THREE,{OrbitControls},{GLTFLoader},{DRACOLoader},{Reflector}]=await Promise.all(['three','three/addons/controls/OrbitControls.js','three/addons/loaders/GLTFLoader.js','three/addons/loaders/DRACOLoader.js','three/addons/objects/Reflector.js'].map(u=>import(u)));
+const unpack=new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/').preload();
+const V=(x,y,z=0)=>new THREE.Vector3(x*F,z*F,-y*F);
+const R=new THREE.WebGLRenderer({canvas:$('c'),antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.toneMapping=THREE.ACESFilmicToneMapping;
+const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.05,150),oc=new OrbitControls(cam,R.domElement);oc.maxPolarAngle=1.42;oc.minDistance=2;oc.maxDistance=50;
+let dirty=2;const draw=()=>{dirty=2};
+self.createImageBitmap=undefined; // textures then load through <img>, which works offline and in sandboxed frames
+const g=await new GLTFLoader().setDRACOLoader(unpack).parseAsync(await file,'');unpack.dispose();S.add(g.scene);say('Switching on the lights…');
+// the home opens with small pictures; the sharp ones replace them one by one while you walk
+const SHARP={};g.scene.traverse(o=>{if(o.isMesh)for(const v of Object.values(o.material))if(v?.isTexture&&/^t\d+$/.test(v.name))(SHARP[v.name]??=new Set).add(v)});
+const sharpen={left:0,failed:0};
+async function sharp(){const jobs=[...['C_day','A_day','B_day','A_eve','B_eve'].map(k=>[L0+'lm_'+k+'.webp',()=>[keep[k+'_t']]]),...Object.keys(SHARP).map(k=>['web/tex/'+k+'.webp',()=>SHARP[k]]),[L0+'lm_C_eve.webp',()=>[keep.C_eve_t]]];sharpen.left=jobs.length;
+ let turn=Promise.resolve();await Promise.all([0,1,2,3].map(async()=>{for(let j;j=jobs.shift();sharpen.left--){let im;for(let n=0;n<3&&!im;n++){const q=new Image;q.src=j[0]+(n?'?retry='+n:'');try{await q.decode();im=q}catch{await new Promise(r=>setTimeout(r,1500*(n+1)))}}
+  if(!im){sharpen.failed++;continue}
+  // hand them to the graphics card one at a time, so walking stays smooth
+  await(turn=turn.then(()=>new Promise(r=>setTimeout(()=>{const src=new THREE.Source(im);for(const t of j[1]()){t.dispose();t.source=src;t.needsUpdate=true;R.initTexture(t)}draw();r()},40))))}}))}
 const G={};for(const o of [...g.scene.children])G[o.name]=o;
 // ---- baked light and reflections. Light maps hold real bounced light, probes hold what shiny surfaces mirror
 const BOX={hall:[[0,0,0],[14,13.5,9.5],[8.6,7.4,4.6]],bed:[[0,13.83,0],[14,25,9.5],[9.6,19.6,4.6]],bath:[[14.5,17.13,0],[19.7,25,9.5],[16.2,20.4,4.6]],phall:[[34.7,0,0],[44.7,14.5,9.5],[38.8,10.2,4.6]],pkit:[[20.2,0,0],[34.2,10.33,9.5],[31.8,6.4,4.6]],pbed:[[20.2,14,0],[30.2,25,9.5],[27.8,18,4.6]],pbath:[[20.2,10.67,0],[30.2,13.67,9.5],[25.6,12.2,4.6]],out:[[-900,-900,-900],[900,900,900],[-5,9,6]]};
 const zone=(x,y)=>x>0&&x<14.25&&y>0&&y<25?(y<13.66?'hall':'bed'):x>14.2&&x<20&&y>17&&y<25?'bath':x>34.45&&x<44.9&&y>0&&y<14.7?'phall':x>20&&x<34.5&&y>0&&y<10.5||x>30.36&&x<34.5&&y>0&&y<21.75?'pkit':x>20&&x<30.4&&y>13.8&&y<25?'pbed':x>20&&x<30.4&&y>10.5&&y<=13.8||x>30.4&&x<34.3&&y>21.6&&y<25?'pbath':'out';
 for(const k in BOX){const[a,b,c]=BOX[k].map(p=>V(...p));BOX[k]={lo:a.clone().min(b),hi:a.clone().max(b),at:c}}
-const LMI=await(await fetch('web/light/scale.json')).json(),TL=new THREE.TextureLoader(),PM=new THREE.PMREMGenerator(R),tex=u=>TL.loadAsync(u).then(t=>{t.colorSpace=THREE.SRGBColorSpace;return t}),keep={};
-const lightmap=k=>keep[k]??=tex('web/light/lm_'+k+'.jpg').then(t=>{t.flipY=false;t.channel=1;t.generateMipmaps=false;t.minFilter=THREE.LinearFilter;return t});
-const probes=e=>keep['p'+e]??=Promise.all(Object.keys(BOX).map(async k=>{const t=await tex('web/light/probe_'+k+'_'+e+'.jpg');t.mapping=THREE.EquirectangularReflectionMapping;const o=PM.fromEquirectangular(t).texture;t.dispose();return[k,o]})).then(Object.fromEntries);
+const LMI=await scale,TL=new THREE.TextureLoader(),PM=new THREE.PMREMGenerator(R),tex=u=>TL.loadAsync(u).then(t=>{t.colorSpace=THREE.SRGBColorSpace;return t}),keep={};
+const lightmap=k=>keep[k]??=tex(L0+'lm_'+k+'_s.webp').then(t=>{keep[k+'_t']=t;t.flipY=false;t.channel=1;t.generateMipmaps=false;t.minFilter=THREE.LinearFilter;return t});
+const probes=e=>keep['p'+e]??=Promise.all(Object.keys(BOX).map(async k=>{const t=await tex(L0+'probe_'+k+'_'+e+'.webp');t.mapping=THREE.EquirectangularReflectionMapping;const o=PM.fromEquirectangular(t).texture;t.dispose();return[k,o]})).then(Object.fromEntries);
 const occ={value:.3},cut={value:0},C=THREE.ShaderChunk,ENV=C.envmap_physical_pars_fragment.replace('reflectVec = inverseTransformDirection( reflectVec, viewMatrix );','reflectVec = inverseTransformDirection( reflectVec, viewMatrix );\n{vec3 q=reflectVec+step(abs(reflectVec),vec3(1e-5))*1e-5,t=max((bHi-vWP)/q,(bLo-vWP)/q);float d=min(min(t.x,t.y),t.z);if(d>0.)reflectVec=normalize(vWP+reflectVec*d-bAt);}');
 if(ENV===C.envmap_physical_pars_fragment)throw Error('reflection patch did not apply');
 const LMF=C.lights_fragment_maps.replace('iblIrradiance += getIBLIrradiance( geometryNormal );','').replace('irradiance += lightMapIrradiance;','\nlightMapIrradiance=lightMapTexel.rgb*lightMapIntensity*nat+texture2D(lampMap,vLightMapUv).rgb*lampI*rm.x;\nlightMapIrradiance=max(lightMapIrradiance,vec3(occ*.45*mix(.42,1.,rm.y)));\n#ifdef USE_NORMALMAP\nlightMapIrradiance*=clamp(1.+1.1*dot(normal-nonPerturbedNormal,(viewMatrix*vec4(-.55,.7,.45,0.)).xyz),.35,1.7);\n#endif\nirradiance += lightMapIrradiance;')+'\nradiance*=smoothstep(0.,occ,dot(lightMapIrradiance,vec3(.333)));';
@@ -412,7 +425,7 @@ function layers(){const x=cam.position.x/F,y=-cam.position.z/F,drv=st.view==='dr
  // brighter outside than inside, so the eye adjusts as you walk out
  const ri=out?-1:roomIdx(x,y,cam.position.y/F),e=(st.eve?1:out?.8:zn==='out'?.62:1.08)*(ri>=0&&ri<INDOOR?1+(st.eve?1.1:.12)*(1-LV[ri]):1);for(const k in M)M[k].envMapIntensity=4*(ri>=0?rl.value[ri].y:1);for(const[m,i]of OWN){const b=rl.value[i].y;if(m.isMeshStandardMaterial){const q=PR&&PR[ROOMS[i][0]==='pcor'?'pkit':ROOMS[i][0]==='pwc'?'pbath':ROOMS[i][0]];if(m.envMap!==q){m.needsUpdate=!m.envMap;m.envMap=q}m.envMapIntensity=5*b}else m.color.setScalar(.6*b)}expo=out||!tp()?e:expo+(e-expo)*.12;if(Math.abs(e-expo)>.004)dirty=Math.max(dirty,2);R.toneMappingExposure=expo;
  for(const k in DOORS)hinge[k].rotation.y=(1-door[k])*DOORS[k][3]*Math.PI/2;G.DOOR_SLIDE__p.position.x=(1-door.slide)*3*F;moves();extras()}
-const TK=[],CK=[];let mins='';for(const m of MATS.values()){if(m.name==='ticker')for(const k of['map','emissiveMap'])if(m[k]){m[k]=m[k].clone();m[k].wrapS=THREE.RepeatWrapping;m[k].needsUpdate=true;TK.push(m[k])}if(m.name==='clock')CK.push(m)}
+const TK=[],CK=[];let mins='';for(const m of MATS.values()){if(m.name==='ticker')for(const k of['map','emissiveMap'])if(m[k]){m[k]=m[k].clone();m[k].wrapS=THREE.RepeatWrapping;m[k].needsUpdate=true;SHARP[m[k].name]?.add(m[k]);TK.push(m[k])}if(m.name==='clock')CK.push(m)}
 // the ticker runs along its bar and the desk clock shows the real time
 const ck=document.createElement('canvas');ck.width=512;ck.height=220;const ckt=new THREE.CanvasTexture(ck);ckt.flipY=false;ckt.colorSpace=THREE.SRGBColorSpace;for(const m of CK)for(const k of['map','emissiveMap'])if(m[k])m[k]=ckt;
 function gadgets(t){for(const x of TK)x.offset.x=t*.025%1;const d=new Date,s=d.toTimeString().slice(0,5);if(s!==mins){mins=s;const x=ck.getContext('2d');x.fillStyle='#07080c';x.fillRect(0,0,512,220);x.fillStyle='#f4f7ff';x.font='bold 150px Consolas,monospace';x.textAlign='center';x.textBaseline='middle';x.fillText(s,256,116);ckt.needsUpdate=true}}
@@ -537,7 +550,7 @@ let last=0;function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;
  if(!orbit()){const n=st.view==='drive'?'Get out of the car':tp()&&P.pose!=='stand'?'Stand up':near()?.[3];$('act').hidden=!n;if(n&&$('act').textContent!==n)$('act').textContent=n;const x=more(),b=$('more').children;for(let i=0;i<2;i++){b[i].hidden=!x[i];if(x[i]&&b[i].textContent!==x[i][0])b[i].textContent=x[i][0]}}else for(const b of $('more').children)b.hidden=true
  if(st.view==='drive'){teach();drive(LES.on?dt*(LES.left&&LES.creep&&!LES.auto?.33:.6):dt);if(D.moved||D.st||w.keys.size)draw();if(dirty>0){aim();tell();if(D.view===1){const W=stage.clientWidth/stage.clientHeight;above(LES.on?44.5:45.8,LES.on?(LES.left?17:6.5):Math.max(-14,Math.min(42,world(4.4,0)[1]*.6+8)),LES.on?Math.max(LES.left?17:15,(LES.left?24:22)/W):Math.max(14.4,19/W),new THREE.Vector3(-1,0,0),W)}}}
  if(dirty>0){dirty--;layers();R.render(S,st.view==='drive'&&D.view===1?tcam:cam);if(st.view==='drive'&&D.view!==1)inset();labels()}requestAnimationFrame(loop)}
-await light();power();go('walk');$('load').hidden=true;requestAnimationFrame(loop);
-window.__room={LES,lesson,teach,FR,MATS,st,P,door,goal,act,near,solids,D,CAR,bump,gap,parked,road,tell,world,dv,tog,enter,drive,w,cam,hit,go,R,draw,G,S,EL,LV,flip,ROOMS,APPL,SPIN,ACP,here,NEON,rl,knock};
+await light();power();go('walk');$('load').hidden=true;requestAnimationFrame(loop);sharp();
+window.__room={sharpen,LES,lesson,teach,FR,MATS,st,P,door,goal,act,near,solids,D,CAR,bump,gap,parked,road,tell,world,dv,tog,enter,drive,w,cam,hit,go,R,draw,G,S,EL,LV,flip,ROOMS,APPL,SPIN,ACP,here,NEON,rl,knock};
 }catch(e){fail(e)}
 </script></body></html>

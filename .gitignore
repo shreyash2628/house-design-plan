@@ -24,3 +24,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Large originals, made by the build and turned into small files by shrink.mjs
+web/room.glb
+web/light/*.jpg
