@@ -36,23 +36,24 @@ def doorframe(n, axis, t0, t1, a, b): boxes(n, [((t0, t1, u, v) if axis == 'y' e
 
 # ================= 1BHK SHELL =================
 group('P_SHELL')
-boxes('1BHK floor', [(19.7, XC+.25, -.5, 10.5, -.3, 0), (XK+.15, XC+.25, 10.5, 21.76, -.3, 0), (XC+.25, 45.2, -.5, 14.75, -.3, 0), (19.72, XK+.15, 13.84, 25.5, -.3, 0)], 'floor')
-boxes('1BHK wet floor', [(19.72, XK+.15, 10.5, 13.84, -.3, -.02), (XK+.15, XC+.25, 21.76, 25.5, -.3, -.02)], 'tilef')
+boxes('1BHK floor', [(19.7, XC+.25, -.5, 10.5, -.3, 0), (XK+.15, XC+.25, 10.5, 21.76, -.3, 0), (XC+.25, 45.2, -.5, 14.75, -.3, 0), (19.72, XK+.15, 13.84, 26.5, -.3, 0)], 'floor')
+boxes('1BHK wet floor', [(19.72, XK+.15, 10.5, 13.84, -.3, -.02), (XK+.15, XC+.25, 21.76, 26.5, -.3, -.02)], 'tilef')
 group('P_WALLS')
 def frosted(*n):
     for k in n: bpy.data.objects[k+' glass'].data.materials[0] = MAT['frost'][0]
 PD = (41, 44.2, 0, 7); HD = (9.5, 12.5, 0, 7); BD = (15.3, 18.1, 0, 7); SD = (10.9, 13.4, 0, 7); TD = (31.2, 33.6, 0, 7)
 wall('East wall', 'x', -.5, 0, 19.72, 45.2, 'wall', [(23.2, 26.6, 3.4, 7), (35.5, 39.3, 3.4, 7), PD]); window('Kitchen window', 'x', -.5, 0, 23.2, 26.6, 3.4, 7); window('Hall side window', 'x', -.5, 0, 35.5, 39.3, 3.4, 7)   # hall window beside the main door; size assumed
 wall('Kitchen side wall', 'y', 19.72, XB, 0, 16.8, 'wall', [(8.0, 10.0, 8.72, 9.35), (11.2, 13.1, 6.6, 7.9)]); window('Kitchen vent', 'y', 19.72, XB, 8.0, 10.0, 8.72, 9.35); window('Bath vent', 'y', 19.72, XB, 11.2, 13.1, 6.6, 7.9)   # both vents open to the main void now that the small one is part of the bathroom
-wall('Bedroom side wall', 'y', 20.18, XB, 16.8, 25, 'wall')
+wall('Bedroom side wall', 'y', 20.18, XB+.02, 14, 26, 'wall'); wall('Window wall return', 'y', 19.72, 20.2, 25.5, 26.5, 'wall')
 wall('Kitchen west wall', 'x', 10.33, 10.67, XB, XK+.33, 'wall')
-wall('Bedroom east wall', 'x', 13.67, 14, XB, XK+.33, 'wall'); wall('Corridor wall', 'y', XK, XK+.33, 10.67, 13.67, 'wall', [SD]); wall('Corridor wall', 'y', XK, XK+.33, 14, 25, 'wall', [BD])
-wall('Hall inner wall', 'y', XC, XH, 0, 25, 'wall', [HD]); wall('Toilet front wall', 'x', 21.6, 21.93, XK+.33, XC, 'wall', [TD])
-wall('Hall west wall', 'x', 14.5, 15, XH, 45.2, 'wall'); box('Parking back lining', XH, 35.2, 15, 25, -.8, H, 'wall'); wall('Hall road wall', 'y', XE, 45.2, 0, 14.5, 'wall', [(5.0, 10.0, 3, 7)]); window('Hall road window', 'y', XE, 45.2, 5.0, 10.0, 3, 7)
-wall('West wall', 'x', 25, 25.5, 20.2, 45.2, 'wall', [(22.6, 27.4, 3, 7), (31.6, 33.2, 6.8, 8.2)]); window('Parents window', 'x', 25, 25.5, 22.6, 27.4, 3, 7); window('Toilet vent', 'x', 25, 25.5, 31.6, 33.2, 6.8, 8.2)
+wall('Bedroom east wall', 'x', 13.67, 14, XB, XK+.33, 'wall'); wall('Corridor wall', 'y', XK, XK+.33, 10.67, 13.67, 'wall', [SD]); wall('Corridor wall', 'y', XK, XK+.33, 14, 26, 'wall', [BD])
+wall('Hall inner wall', 'y', XC, XH, 0, 26, 'wall', [HD]); wall('Toilet front wall', 'x', 21.6, 21.93, XK+.33, XC, 'wall', [TD])
+wall('Hall west wall', 'x', 14.5, 15, XH, 45.2, 'wall'); box('Parking back lining', XH, 35.2, 15, 26, -.8, H, 'wall'); wall('Hall road wall', 'y', XE, 45.2, 0, 14.5, 'wall', [(5.0, 10.0, 3, 7)]); window('Hall road window', 'y', XE, 45.2, 5.0, 10.0, 3, 7)
+# the bedroom is 12 ft deep: its window wall stands 1 ft further out than the 1RK and the parking
+wall('West wall', 'x', 26, 26.5, 20.2, 35.2, 'wall', [(22.6, 27.4, 3, 7), (31.6, 33.2, 6.8, 8.2)]); wall('Parking side wall', 'x', 25, 25.5, 35.2, 45.2, 'wall'); window('Parents window', 'x', 26, 26.5, 22.6, 27.4, 3, 7); window('Toilet vent', 'x', 26, 26.5, 31.6, 33.2, 6.8, 8.2)
 for n, ax, a, b, d in (('1BHK main door frame', 'x', -.5, .06, PD), ('Bedroom door frame', 'y', XK-.05, XK+.38, BD), ('Bath door frame', 'y', XK-.05, XK+.38, SD), ('Toilet door frame', 'x', 21.55, 21.98, TD)): doorframe(n, ax, a, b, *d[:2])
-skirt([(XH, XH+.05, 0, 9.5), (XH, XH+.05, 12.5, 14.5), (XE-.05, XE, 0, 14.5), (XH, XE, 14.45, 14.5), (XH, 41, 0, .05), (XC-.05, XC, 2.5, 9.5), (XC-.05, XC, 12.5, 21.6), (XK+.33, XK+.38, 13.4, 15.3), (XK+.33, XK+.38, 18.1, 21.6), (XB, XK, 24.95, 25), (XB, XB+.05, 16.05, 25), (XK-.05, XK, 18.1, 25), (22.2, XK+.33, 10.28, 10.33)])
-boxes('Window sills', [(22.5, 27.5, 24.75, 25.05, 2.92, 3), (XE-.25, XE+.05, 4.9, 10.1, 2.92, 3)], 'stone')
+skirt([(XH, XH+.05, 0, 9.5), (XH, XH+.05, 12.5, 14.5), (XE-.05, XE, 0, 14.5), (XH, XE, 14.45, 14.5), (XH, 41, 0, .05), (XC-.05, XC, 2.5, 9.5), (XC-.05, XC, 12.5, 21.6), (XK+.33, XK+.38, 13.4, 15.3), (XK+.33, XK+.38, 18.1, 21.6), (XB, XK, 25.95, 26), (XB, XB+.05, 16.05, 26), (XK-.05, XK, 18.1, 26), (22.2, XK+.33, 10.28, 10.33)])
+boxes('Window sills', [(22.5, 27.5, 25.75, 26.05, 2.92, 3), (XE-.25, XE+.05, 4.9, 10.1, 2.92, 3)], 'stone')
 frosted('Kitchen vent', 'Bath vent', 'Toilet vent')
 T0 = .04
 wall('Bath tiles', 'x', 10.67, 10.67+T0, XB, XK, 'tilebw'); wall('Bath tiles', 'x', 13.67-T0, 13.67, XB, XK, 'tilebw'); wall('Bath tiles', 'y', XK-T0, XK, 10.67, 13.67, 'tilebw', [SD]); wall('Bath tiles end', 'y', XB, XB+T0, 10.67, 13.67, 'tilebw', [(11.2, 13.1, 6.6, 7.9)])
@@ -60,12 +61,12 @@ for o in [q for q in cur.objects if q.name.startswith('Bath tiles')]:   # joints
     M = o.data; U = M.uv_layers[0].data
     for p in M.polygons:
         for l in p.loop_indices: w = M.vertices[M.loops[l].vertex_index].co+o.location; U[l].uv = ((w.x/F-XB if abs(p.normal.y) > .5 else w.y/F-12.17)/8, w.z/F/8)
-wall('Toilet tiles', 'y', XK+.33, XK+.33+T0, 21.93, 25, 'tilew'); wall('Toilet tiles', 'y', XC-T0, XC, 21.93, 25, 'tilew'); wall('Toilet tiles', 'x', 21.93, 21.93+T0, XK+.33, XC, 'tilew', [TD]); wall('Toilet tiles end', 'x', 25-T0, 25, XK+.33, XC, 'tileg', [(31.6, 33.2, 6.8, 8.2)])
-group('P_CEIL'); boxes('1BHK slab', [(20.2, 45.2, -.5, 25.5, H, H+.3)], 'ceiling')
-for x0, x1, y0, y1 in ((XH, XE, 0, 14.5), (XB, XK, 14, 25)):
+wall('Toilet tiles', 'y', XK+.33, XK+.33+T0, 21.93, 26, 'tilew'); wall('Toilet tiles', 'y', XC-T0, XC, 21.93, 26, 'tilew'); wall('Toilet tiles', 'x', 21.93, 21.93+T0, XK+.33, XC, 'tilew', [TD]); wall('Toilet tiles end', 'x', 26-T0, 26, XK+.33, XC, 'tileg', [(31.6, 33.2, 6.8, 8.2)])
+group('P_CEIL'); boxes('1BHK slab', [(20.2, 45.2, -.5, 25.5, H, H+.3), (19.72, 35.2, 25.5, 26.5, H, H+.3)], 'ceiling')
+for x0, x1, y0, y1 in ((XH, XE, 0, 14.5), (XB, XK, 14, 26)):
     e = 1.1; Z = (9.05, H); boxes('False ceiling', [(x0, x1, y0, y0+e)+Z, (x0, x1, y1-e, y1)+Z, (x0, x0+e, y0+e, y1-e)+Z, (x1-e, x1, y0+e, y1-e)+Z], 'ceiling'); boxes('Cove light', [(x0+e, x1-e, y0+e, y0+e+.05, 9.32, 9.38), (x0+e, x1-e, y1-e-.05, y1-e, 9.32, 9.38)], 'led')
 fan(39.7, 7.4, 'DOOR_PFANHALL'); fan(25.6, 20.4, 'DOOR_PFANBED'); fan(26.6, 5.4, 'DOOR_PFANKIT')
-for x, y in ((37, 3), (42.5, 3), (37, 12.5), (42.5, 12.5), (22, 17), (28.5, 17), (22, 23), (28.5, 23), (23.5, 2.6), (28.4, 2.6), (32.5, 6), (32.4, 12.5), (32.4, 16.3), (32.4, 20.0), (21.8, 12.2), (25.4, 12.2), (28.8, 12.2), (32.4, 23.2)): cyl('Downlight', x, y, .22, H-.04, H-.01, 'glow', 20)
+for x, y in ((37, 3), (42.5, 3), (37, 12.5), (42.5, 12.5), (22, 17), (28.5, 17), (22, 24), (28.5, 24), (23.5, 2.6), (28.4, 2.6), (32.5, 6), (32.4, 12.5), (32.4, 16.3), (32.4, 20.0), (21.8, 12.2), (25.4, 12.2), (28.8, 12.2), (32.4, 23.9)): cyl('Downlight', x, y, .22, H-.04, H-.01, 'glow', 20)
 
 # ================= PARENTS' HALL =================
 group('P_HALL')
@@ -147,14 +148,14 @@ lathe('Pooja thali', QC, 1.75, [(0, 1.87), (.4, 1.87), (.46, 1.95), (.44, 1.95),
 box('Pooja mat', 31.1, 33.5, 2.95, 4.75, 0, .05, 'terra', .02)
 
 # ================= PARENTS' BEDROOM =================
-group('P_BED'); by = 22.4; BX0 = XB   # the long side of the bed touches the window wall
+group('P_BED'); by = 23.4; BX0 = XB   # the long side of the bed touches the window wall
 box('Parents headboard', XB, XB+.25, by-3.1, by+2.6, .3, 4.1, 'oak', .03); boxes('Headboard pads', [(XB+.25, XB+.42, by-3.0+i*1.4+.02, by-3.0+(i+1)*1.4-.02, 1.7, 3.9) for i in range(4)], 'terra', bev=.06)
 box('Bed frame', XB+.4, XB+6.95, by-2.6, by+2.6, .35, 1.15, 'oak', .05); box('Mattress', XB+.4, XB+6.8, by-2.5, by+2.5, 1.1, 1.95, 'linen', .13); boxes('Bed feet', [(XB+a, XB+a+.2, b, b+.2, 0, .4) for a in (.7, 6.5) for b in (by-2.4, by+2.2)], 'walnut')
 S = (1, .84, 1); dy = by-20*.84
 sim('Duvet', 'duvet', 'linen', (XB+.1, dy, .12), sc=S, thick=.09); sim('Duvet fold', 'duvet', 'sofa', (XB+.1, dy, .22), sc=S, sel=lambda c: (c[:, 0] > 4.6) & (c[:, 0] < 6.4), thick=.06)
 for k, y in enumerate((by-1.25, by+1.25)): sim('Pillow', 'pillow', 'linen', (XB+1.1, y, 2.47), (44, 0, 90), (.98, 1, .92)); sim('Pillow front', 'pillow', 'cream', (XB+1.65, y+.05, 2.36), (32, 0, 90), (.9, .95, .85))
-T1, T2 = 18.15, 19.2   # bedside table with a drawer that slides out
-boxes('Bedside table', [(XB+.05, XB+1.45, T1, T2, 1.85, 1.95), (XB+.05, XB+1.45, T1, T2, .6, 1.2), (XB+.05, XB+1.45, T1, T1+.05, 1.2, 1.85), (XB+.05, XB+1.45, T2-.05, T2, 1.2, 1.85), (XB+.05, XB+.1, T1, T2, 1.2, 1.85)], 'oak'); tablelamp(XB+.6, 18.5, 1.95); cyl('Water jug', XB+.55, 18.98, .13, 1.95, 2.5, 'glass', 18)
+T1, T2 = 19.15, 20.2   # bedside table with a drawer that slides out
+boxes('Bedside table', [(XB+.05, XB+1.45, T1, T2, 1.85, 1.95), (XB+.05, XB+1.45, T1, T2, .6, 1.2), (XB+.05, XB+1.45, T1, T1+.05, 1.2, 1.85), (XB+.05, XB+1.45, T2-.05, T2, 1.2, 1.85), (XB+.05, XB+.1, T1, T2, 1.2, 1.85)], 'oak'); tablelamp(XB+.6, 19.5, 1.95); cyl('Water jug', XB+.55, 19.98, .13, 1.95, 2.5, 'glass', 18)
 # wardrobe: the middle part is hollow, its shutter slides over the left one
 WA, WB = XB+2.067, XB+4.134; box('Wardrobe plinth', XB, 26.4, 14, 15.8, 0, .25, 'oak')
 boxes('Parents wardrobe', [(XB, WA, 14, 15.95, .25, 9.0), (WB, 26.4, 14, 15.95, .25, 9.0), (WA, WB, 14, 15.95, 7.03, 9.0), (WA, WB, 14, 14.08, .25, 7.03), (WA, WB, 14, 15.95, .25, .33), (WA, WB, 14.08, 15.8, 1.9, 1.97), (WA, WB, 14.08, 15.8, 6.1, 6.17)], 'oak')
@@ -165,25 +166,34 @@ for i in range(3):
     a = XB+i*2.067; box('Wardrobe loft', a+.02, a+2.04, 15.95, 16.03, 7.05, 8.95, 'oak', .01)
     if i != 1: box('Wardrobe shutter', a+.02, a+2.04, 15.95, 16.03, .3, 7.0, 'mirror' if i == 2 else 'cream', .01); box('Wardrobe handle', a+.12, a+.18, 16.03, 16.075, 2.6, 4.2, 'brass')
 # chest of drawers: the top drawer by the door side slides out
-boxes('Chest of drawers', [(28.85, 30.15, 20.6, 24.2, .3, 1.94), (28.85, 30.15, 22.39, 24.2, 1.94, 2.8), (28.85, 30.15, 20.6, 22.39, 2.74, 2.8), (28.85, 30.15, 20.6, 20.65, 1.94, 2.74), (30.1, 30.15, 20.65, 22.39, 1.94, 2.74)], 'oak')
-D6 = [(i, j) for i in range(2) for j in range(3) if (i, j) != (0, 2)]; boxes('Chest fronts', [(28.81, 28.85, 20.65+i*1.76, 22.37+i*1.76, .36+j*.8, 1.12+j*.8) for i, j in D6], 'cream', bev=.01); [cyl('Chest knob', 28.76, 21.5+i*1.76, .06, .72+j*.8, .8+j*.8, 'brass', 12) for i, j in D6]
-asset('ceramic_vase_01', 29.5, 21.2, 2.8, 0, .7); books(29.2, 29.8, 23.0, 23.9, 2.8, 'y', 6); frame('Art 1', XK-.03, 22.4, 5.4, 1.9, 2.6, 'art1', 180)
-box('Bedroom rug', 21.9, 26.9, 17.0, 19.6, 0, .05, 'rug', .02)
-tube('Curtain rod', (21.3, 24.8, 7.75), (28.7, 24.8, 7.75), .05, 'brass'); box('Bedroom AC', XB, XB+.7, 20.9, 23.9, 7.6, 8.5, 'white', .06)
-# ironing corner between the door and the drawers: the wall plate and its covered socket stay, the board folds down
-box('Ironing wall plate', XK-.05, XK, 18.55, 19.95, 2.75, 6.1, 'oak', .01); box('Ironing socket', XK-.09, XK, 20.05, 20.4, 3.2, 3.55, 'white', .02)
-# moving parts: sliding shutter, two drawers, curtains, ironing board
+boxes('Chest of drawers', [(28.85, 30.15, 21.6, 25.2, .3, 1.94), (28.85, 30.15, 23.39, 25.2, 1.94, 2.8), (28.85, 30.15, 21.6, 23.39, 2.74, 2.8), (28.85, 30.15, 21.6, 21.65, 1.94, 2.74), (30.1, 30.15, 21.65, 23.39, 1.94, 2.74)], 'oak')
+D6 = [(i, j) for i in range(2) for j in range(3) if (i, j) != (0, 2)]; boxes('Chest fronts', [(28.81, 28.85, 21.65+i*1.76, 23.37+i*1.76, .36+j*.8, 1.12+j*.8) for i, j in D6], 'cream', bev=.01); [cyl('Chest knob', 28.76, 22.5+i*1.76, .06, .72+j*.8, .8+j*.8, 'brass', 12) for i, j in D6]
+asset('ceramic_vase_01', 29.5, 22.2, 2.8, 0, .7); books(29.2, 29.8, 24.0, 24.9, 2.8, 'y', 6); frame('Art 1', XK-.03, 23.4, 5.4, 1.9, 2.6, 'art1', 180)
+box('Bedroom rug', 21.9, 26.9, 17.3, 20.3, 0, .05, 'rug', .02)
+tube('Curtain rod', (21.3, 25.8, 7.22), (28.7, 25.8, 7.22), .045, 'brass'); box('Bedroom AC', XB, XB+.7, 19.6, 22.6, 7.6, 8.5, 'white', .06)
+# loft cupboard on the shelf above the window, wall to wall: suitcases and blankets go here, so the wardrobe keeps the daily clothes
+LY, LZ, LT = 24.4, 7.35, 9.05; boxes('Loft cupboard', [(XB, XK, LY+.04, 26, LZ, LZ+.08), (XB, XK, LY+.04, 26, LT-.05, LT)]+[(min(XB+i*2, XK-.05), min(XB+i*2, XK-.05)+.05, LY+.04, 26, LZ+.08, LT-.05) for i in range(6)], 'oak'); box('Loft light', XB+.3, XK-.3, LY+.16, LY+.21, LZ-.03, LZ, 'led')
+for i, m in ((0, 'terra'), (3, 'graph')): a = XB+i*2+.2; box('Suitcase', a, a+1.6, 24.62, 25.85, LZ+.08, LZ+.86, m, .09); tube('Suitcase handle', (a+.5, 24.57, LZ+.47), (a+1.1, 24.57, LZ+.47), .035, 'black'); boxes('Suitcase strap', [(a+x, a+x+.09, 24.6, 25.87, LZ+.08, LZ+.875) for x in (.25, 1.26)], 'black')
+box('Travel bag', XB+.35, XB+1.7, 24.7, 25.7, LZ+.88, LZ+1.42, 'graphcloth', .14)
+for i, C3 in ((1, ('linen', 'mustard', 'cream', 'terra')), (4, ('cream', 'knit', 'linen'))): [box('Folded blanket', XB+i*2+.2, XB+i*2+1.8, 24.65, 25.8, LZ+.08+k*.33, LZ+.39+k*.33, m, .1) for k, m in enumerate(C3)]
+for k in range(2): box('Storage box', XB+4.2+k*.82, XB+4.95+k*.82, 24.65, 25.7, LZ+.08, LZ+.95, 'cream' if k else 'linen', .03); box('Storage box lid', XB+4.18+k*.82, XB+4.97+k*.82, 24.63, 25.72, LZ+.95, LZ+1.03, 'oak', .01)
+# switch board between the door and the drawers: three switches, the fan regulator and a covered 16 A socket with USB
+SY, SZ = 19.0, 4.3; box('Switch board frame', XK-.035, XK, SY-.62, SY+.62, SZ-.21, SZ+.21, 'white', .012); box('Switch board plate', XK-.05, XK-.03, SY-.585, SY+.585, SZ-.175, SZ+.175, 'graph', .008)
+box('Regulator base', XK-.06, XK-.045, SY-.17, SY+.05, SZ-.13, SZ+.13, 'white', .006)
+box('Socket base', XK-.06, XK-.045, SY-.555, SY-.2, SZ-.13, SZ+.13, 'white', .006); boxes('Socket holes', [(XK-.064, XK-.058, SY-.345+y-r, SY-.345+y+r, SZ+z-r, SZ+z+r) for y, z, r in ((0, .065, .022), (-.055, -.03, .017), (.055, -.03, .017))]+[(XK-.064, XK-.058, SY-.49, SY-.465, SZ+z-.035, SZ+z+.035) for z in (-.06, .06)], 'black')
+# moving parts: sliding shutter, two drawers, curtains, the three switches
 group('DOOR_PBEDW'); a = WA; box('Sliding shutter', a+.02, a+2.04, 16.0, 16.08, .3, 7.0, 'cream', .01); box('Sliding shutter handle', a+.12, a+.18, 16.08, 16.18, 2.6, 4.2, 'brass')
 def drawer(g, x0, x1, y0, y1, z0, z1, s, cl):   # open box with a cream front on the side s of x
     group(g); f = x1 if s > 0 else x0
     boxes('Drawer box', [(x0, x1, y0, y1, z0, z0+.04), (x0, x1, y0, y0+.04, z0, z1-.1), (x0, x1, y1-.04, y1, z0, z1-.1), ((x0, x0+.04) if s > 0 else (x1-.04, x1))+(y0, y1, z0, z1-.1)], 'oak'); box('Drawer front', *sorted((f, f+s*.04)), y0-.02, y1+.02, z0-.02, z1, 'cream', .01); q = f+s*.09; box('Drawer pull', q-.03, q+.03, (y0+y1)/2-.2, (y0+y1)/2+.2, z1-.22, z1-.17, 'brass')
     n = len(cl); w = (y1-y0-.12)/n; [box('Drawer clothes', x0+.1, x1-.1, y0+.07+i*w, y0+.04+(i+1)*w, z0+.04, z1-.18, m, .05) for i, m in enumerate(cl)]
-drawer('DOOR_PBEDD', 28.85, 30.05, 20.68, 22.35, 1.97, 2.72, -1, ('linen', 'terra', 'graphcloth', 'cream')); drawer('DOOR_PBEDN', XB+.15, XB+1.45, T1+.07, T2-.07, 1.23, 1.82, 1, ('paper', 'green'))
-group('DOOR_PBEDC1'); curtain('Parents curtain', 'x', 24.8, 21.5, 22.7, 2.72, 7.7, 'linen'); group('DOOR_PBEDC2'); curtain('Parents curtain', 'x', 24.8, 27.3, 28.5, 2.72, 7.7, 'linen')
-group('DOOR_PBEDI'); box('Ironing board', 27.2, 30.12, 18.68, 19.78, 2.9, 2.98, 'walnut', .02); box('Ironing pad', 27.22, 30.0, 18.7, 19.76, 2.98, 3.04, 'graphcloth', .025); boxes('Ironing board arms', [(28.0, 30.1, y, y+.06, 2.84, 2.9) for y in (18.85, 19.55)], 'steel')
-group('DOOR_PBEDIX'); box('Shirt', 27.7, 29.0, 18.8, 19.68, 3.04, 3.07, 'linen', .01); lathe('Iron sole', 29.4, 19.2, [(0, 3.04), (.2, 3.04), (.2, 3.09), (0, 3.09)], 'metal', 28, 1.7, .9); lathe('Iron body', 29.42, 19.2, [(0, 3.09), (.18, 3.09), (.13, 3.24), (0, 3.26)], 'terra', 28, 1.6, .85); tube('Iron handle', (29.2, 19.2, 3.42), (29.62, 19.2, 3.42), .04, 'black'); tube('Iron handle', (29.6, 19.2, 3.2), (29.6, 19.2, 3.42), .035, 'black'); tube('Iron handle', (29.22, 19.2, 3.2), (29.22, 19.2, 3.42), .03, 'black')
+drawer('DOOR_PBEDD', 28.85, 30.05, 21.68, 23.35, 1.97, 2.72, -1, ('linen', 'terra', 'graphcloth', 'cream')); drawer('DOOR_PBEDN', XB+.15, XB+1.45, T1+.07, T2-.07, 1.23, 1.82, 1, ('paper', 'green'))
+group('DOOR_PBEDC1'); curtain('Parents curtain', 'x', 25.8, 21.5, 22.7, 2.72, 7.18, 'linen'); group('DOOR_PBEDC2'); curtain('Parents curtain', 'x', 25.8, 27.3, 28.5, 2.72, 7.18, 'linen')
+group('DOOR_PBEDL'); boxes('Loft flap', [(XB+i*2+.02, XB+i*2+1.98, LY, LY+.04, LZ+.01, LT-.05) for i in range(5)], 'oak', bev=.008); [tube('Loft pull', (XB+i*2+.75, LY-.04, LZ+.12), (XB+i*2+1.25, LY-.04, LZ+.12), .025, 'brass', 8) for i in range(5)]
+group('DOOR_PBEDK'); tube('Regulator knob', (XK-.115, SY-.06, SZ), (XK-.055, SY-.06, SZ), .075, 'white', 24); box('Regulator mark', XK-.12, XK-.112, SY-.066, SY-.054, SZ+.01, SZ+.065, 'black')
+for i in range(3): y = SY+.16+i*.16; group('DOOR_PBEDS%d' % i); box('Switch rocker', XK-.075, XK-.045, y-.065, y+.065, SZ-.13, SZ+.13, 'white', .008)
 
-# ================= BATHROOM (10 x 3 ft: dry end by the door, shower, washing machine at the far end) AND THE SEPARATE TOILET (3.7 x 3 ft), WASHBASIN OUTSIDE IT ON THE BEDROOM'S WALL =================
+# ================= BATHROOM (10 x 3 ft: dry end by the door, shower, washing machine at the far end) AND THE SEPARATE TOILET (3.7 x 4 ft), WASHBASIN OUTSIDE IT ON THE BEDROOM'S WALL =================
 group('P_BATH'); YB = 13.67; YW = 10.71; Y2 = YB-.04   # graphite tiles, brushed steel fittings, walnut-look cabinet for the washing machine; no basin (it is in the corridor, outside the toilet)
 def blk(n, *p, r=.04): [tube(n, a, b, r, 'metal') for a, b in zip(p, p[1:])]; [ball(n+' joint', *q, r, 'metal') for q in p[1:-1]]
 # 1 x 1 ft anti-skid floor tiles, ten by three, all whole
@@ -212,8 +222,8 @@ cyl('Detergent bottle', 20.75, 11.95, .16, 4.96, 5.63, 'terra', 20); cyl('Soften
 asset('potted_plant_04', 20.72, 11.2, 4.96, 0, .6)
 tube('Washer tap', (20.38, Y2-.05, 2.9), (20.38, YB-.3, 2.9), .05, 'metal'); tube('Washer hose', (20.38, YB-.3, 2.9), (20.38, YB-.4, 2.3), .035, 'metal'); box('Covered socket', 21.7, 22.05, 10.76, 10.85, 2.55, 2.9, 'white', .02)
 boxes('Exhaust fan', [(XB+.0, XB+.08, 12.4, 13.05, 6.65, 6.73), (XB, XB+.08, 12.4, 13.05, 7.27, 7.35), (XB, XB+.08, 12.4, 12.48, 6.65, 7.35), (XB, XB+.08, 12.97, 13.05, 6.65, 7.35)]+[(XB+.02, XB+.06, 12.48, 12.97, 6.78+i*.1, 6.82+i*.1) for i in range(5)], 'white')
-lathe('WC bowl', 32.36, 23.9, [(0, .55), (.35, .55), (.62, 1.1), (.7, 1.55), (.5, 1.55), (.42, 1.15), (0, 1.05)], 'ceramic', 36, 1, 1.2); lathe('WC seat', 32.36, 23.9, [(0, 1.55), (.72, 1.55), (.72, 1.63), (0, 1.65)], 'white', 36, 1, 1.2); box('WC foot', 31.95, 32.77, 23.5, 24.7, 0, 1.0, 'ceramic', .08); box('WC cistern', 31.65, 33.07, 24.45, 24.95, 1.5, 3.0, 'ceramic', .06)
-bar((33.95, 22.8, 2.5), (33.95, 24.4, 2.5)); bar((33.95, 22.8, 2.5), (33.95, 22.8, 3.9)); bar((30.8, 22.8, 2.5), (30.8, 24.4, 2.5)); tube('Health faucet', (33.9, 24.6, 1.6), (33.9, 24.6, 2.2), .05, 'metal'); cyl('Paper roll', 33.98, 22.5, .16, 2.1, 2.5, 'paper', 18)
+lathe('WC bowl', 32.36, 24.9, [(0, .55), (.35, .55), (.62, 1.1), (.7, 1.55), (.5, 1.55), (.42, 1.15), (0, 1.05)], 'ceramic', 36, 1, 1.2); lathe('WC seat', 32.36, 24.9, [(0, 1.55), (.72, 1.55), (.72, 1.63), (0, 1.65)], 'white', 36, 1, 1.2); box('WC foot', 31.95, 32.77, 24.5, 25.7, 0, 1.0, 'ceramic', .08); box('WC cistern', 31.65, 33.07, 25.45, 25.95, 1.5, 3.0, 'ceramic', .06)
+bar((33.95, 23.8, 2.5), (33.95, 25.4, 2.5)); bar((33.95, 23.8, 2.5), (33.95, 23.8, 3.9)); bar((30.8, 23.8, 2.5), (30.8, 25.4, 2.5)); tube('Health faucet', (33.9, 25.6, 1.6), (33.9, 25.6, 2.2), .05, 'metal'); cyl('Paper roll', 33.98, 23.4, .16, 2.1, 2.5, 'paper', 18)
 # washbasin on the bedroom's wall: 3.5 ft of wall after the bedroom door; under 1 ft deep, so the open toilet door (2.4 ft swing) clears it
 XV = XK+.33; YV = 19.3; box('Basin splashback', XV, XV+.04, 18.5, 20.1, 1.7, 3.8, 'tileg'); box('Basin unit', XV+.04, 31.47, 18.62, 19.98, 1.72, 2.34, 'oak', .02); box('Basin drawer line', 31.465, 31.475, 18.66, 19.94, 2.2, 2.22, 'black'); box('Basin top', XV+.04, 31.5, 18.6, 20.0, 2.34, 2.42, 'stone', .015)
 lathe('Washbasin', 31.05, YV, [(0, 2.42), (.24, 2.42), (.42, 2.8), (.395, 2.8), (.22, 2.5), (0, 2.48)], 'ceramic', 40, 1, 1.32)
@@ -237,7 +247,7 @@ for g, hy, s in (('DOOR_PBATHN', 10.75, 1), ('DOOR_PBATHS', 13.59, -1)):
 group('O_GROUND')
 DR, LV = .46, -.5   # the road lies DR lower, so it is half a foot below the floor and passage; the parking and the whole 3.5 ft front strip lie at road level, LV
 NB, NY = 34.7, 43.8   # the west neighbour starts 14 ft back from the road; the open veranda in front of it is 14 x 14.3 ft (200 sq ft) and slopes down from the road
-boxes('Land', [(-40, -15, -34, 60, -.4, -.12), (59.2, 86, -34, 60, -.4-DR, -.12-DR), (-15, -4, -34, -6, -.4, -.12), (-15, -4, 26, 60, -.4, -.12)], 'grass'); boxes('Neighbour ground', [(-4, 48.7, -10, -5.5, -.7, -.1), (-4, 48.7, 25.5, 29.5, -.7, -.1), (45.2, 48.7, -34, -10, -.7, -.1), (45.2, 48.7, NY, 60, -.7, -.1), (-4, 45.2, -34, -33, -.4, -.1), (-4, 45.2, 56, 60, -.4, -.1)], 'concrete'); boxes('Lawn', [(-14.5, -.5, -5.5, 25.5, -.3, -.06)], 'grass')
+boxes('Land', [(-40, -15, -34, 60, -.4, -.12), (59.2, 86, -34, 60, -.4-DR, -.12-DR), (-15, -4, -34, -6, -.4, -.12), (-15, -4, 26, 60, -.4, -.12)], 'grass'); boxes('Neighbour ground', [(-4, 48.7, -10, -5.5, -.7, -.1), (-4, 48.7, 25.5, 29.5, -.7, -.1), (45.2, 48.7, -34, -10, -.7, -.1), (45.2, 48.7, NY, 60, -.7, -.1), (-4, 45.2, -34, -33, -.4, -.1), (-4, 45.2, 56, 60, -.4, -.1)], 'concrete'); boxes('Lawn', [(-14.5, -.5, -5.5, 25.5, -.3, -.06), (-.5, 4.02, -.5, 25.5, -.3, -.06)], 'grass')
 boxes('Passage paving', [(-.5, 45.2, -5.5, -.5, -.8, -.03), (45.2, 48.7, -5.5, 25.5, -.8, LV), (35.1, 45.2, 14.9, 25.1, -.8, LV)], 'paver'); boxes('Void paving', [(14.5, 19.72, 7.2, 16.8, -.3, -.04)], 'paver'); boxes('Stair base', [(14.5, 19.72, -.5, 7.2, -.3, -.03)], 'concrete')
 boxes('Kerb', [(48.5, 48.7, -34, -5.5, -.7, -.02), (48.5, 48.7, 25.5, 29.5, -.7, -.02), (48.5, 48.7, NY, 60, -.7, -.02)], 'stone'); boxes('Colony road', [(48.7, 58.7, -34, 60, -.35-DR, -.07-DR)], 'cement'); boxes('Road joints', [(48.95, 58.45, -28+i*11, -27.93+i*11, -.075-DR, -.055-DR) for i in range(8)]+[(53.67, 53.74, -34, 60, -.075-DR, -.056-DR)], 'joint'); boxes('Road edge', [(48.7, 48.95, -34, 60, -.3-DR, -.055-DR), (58.45, 58.7, -34, 60, -.3-DR, -.03-DR)], 'concrete')
 boxes('Plinth', [(45.1, 45.23, -.5, 15.03, -.8, .3), (35.2, 45.1, 14.9, 15.03, -.8, .3), (35.1, 35.23, 15.03, 25, -.8, .3), (35.2, 45.2, 24.97, 25.1, -.8, .3), (45.1, 45.23, 25, 25.5, -.8, .3)], 'stone')   # base of the walls, seen now that the ground is lower
@@ -245,7 +255,7 @@ for i in range(9): t = i/8; box('Stepping stone', -2.6-5.2*t, -1.2-5.2*t, -2.6+1
 group('O_FENCE')
 for x, d in ((-15, 0), (58.7, -DR)):
     boxes('Fence base', [(x, x+.5, -34, 60, d-.3, d+1.5)], 'concrete'); boxes('Fence posts', [(x+.1, x+.4, -34+i*6.7, -33.7+i*6.7, d+1.5, d+6) for i in range(15)], 'fence'); boxes('Fence rails', [(x+.18, x+.32, -34, 60, d+z, d+z+.12) for z in (1.8, 3.6, 5.6)], 'fence'); boxes('Fence bars', [(x+.21, x+.29, -34+i*.9, -33.92+i*.9, d+1.8, d+5.7) for i in range(105)], 'fence')
-boxes('Boundary wall', [(-14.5, 45.2, -6, -5.5, -.1, 5), (-14.5, -.5, 25.5, 26, -.1, 5)], 'wall'); boxes('Boundary coping', [(-14.6, 45.25, -6.08, -5.42, 5, 5.12), (-14.6, -.4, 25.42, 26.08, 5, 5.12)], 'stone')
+boxes('Boundary wall', [(-14.5, 45.2, -6, -5.5, -.1, 5), (-14.5, 4, 25.5, 26, -.1, 5)], 'wall'); boxes('Boundary coping', [(-14.6, 45.25, -6.08, -5.42, 5, 5.12), (-14.6, 4.1, 25.42, 26.08, 5, 5.12)], 'stone')
 group('O_NEIGH')   # full 3-floor buildings, 4 ft beyond the boundary on both sides
 def neighbour(y0, y1, s, body, trim, seed, X1=45.2, wall=True, lo=-9):   # s: +1 when our house is towards +y; lo: side windows only from this x on
     X0, FH, TOP = -4, 10.5, 31.5; ys = y1 if s > 0 else y0; q = np.random.default_rng(seed); G, W, S2, B = [], [], [], []
@@ -310,12 +320,12 @@ tube('Stair hand rail', (17.08, .5, 3.5), (17.08, 4.5, 7.4), .05, 'walnut'); box
 mat('tankblue', '#2a6db3', .45); mat('tankblack', '#1d1e20', .5)
 group('O_TERR'); RT = H+.3; RP = RT+3.5
 boxes('Flight 2 rail posts', [(17.1, 17.18, 4.3-i*.8, 4.38-i*.8, 5.2+i*.8, 8.5+i*.8) for i in range(5)], 'black'); tube('Flight 2 hand rail', (17.14, 4.4, 8.4), (17.14, .3, 12.5), .05, 'walnut')
-boxes('Landing slab', [(11, 23.7, -2.5, -.5, H, RT), (14.5, 20.2, -.5, .24, H, RT), (17.15, 19.72, .16, .32, RT-.8, RT)], 'concrete')
-UPW = [(-.5, -.1, -.5, 25.5), (-.5, 45.2, 25.1, 25.5), (44.8, 45.2, -.5, 25.5), (-.5, 11, -.5, -.1), (23.7, 45.2, -.5, -.1),
+box('Window wall roof edge', 19.6, 35.3, 25.5, 26.64, H+.3, H+.4, 'concrete'); boxes('Landing slab', [(11, 23.7, -2.5, -.5, H, RT), (14.5, 20.2, -.5, .24, H, RT), (17.15, 19.72, .16, .32, RT-.8, RT)], 'concrete')
+UPW = [(4, 4.4, -.5, 25.5), (4, 45.2, 25.1, 25.5), (44.8, 45.2, -.5, 25.5), (4, 11, -.5, -.1), (23.7, 45.2, -.5, -.1),
        (11, 11.4, -2.5, -.1), (23.3, 23.7, -2.5, -.1), (11, 23.7, -2.5, -2.1), (14.1, 17.15, -.5, -.1), (14.1, 14.5, -.5, 17.2), (19.72, 20.2, -.5, 17.2), (14.1, 20.2, 16.8, 17.2)]
 boxes('Terrace safety wall', [w+(H if w[0] == 19.72 else RT, RP) for w in UPW], 'wall'); boxes('Terrace wall coping', [(a-.05, b+.05, c-.05, d+.05, RP, RP+.1) for a, b, c, d in UPW], 'stone')
-boxes('Terrace floor', [(-.1, 14.1, -.1, 25.1, RT, RT+.06), (14.1, 20.2, 17.2, 25.1, RT, RT+.06), (20.2, 44.8, -.1, 25.1, RT, RT+.06), (11.4, 23.3, -2.1, -.5, RT, RT+.06), (11.4, 14.1, -.5, -.1, RT, RT+.06), (17.15, 19.72, -.5, .34, RT, RT+.06), (20.2, 23.3, -.5, -.1, RT, RT+.06)], 'paver')
-boxes('Terrace lamp', [(-.1, 0, 11.7, 12.3, RT+2.4, RT+2.7), (44.7, 44.8, 11.7, 12.3, RT+2.4, RT+2.7), (20.2, 20.3, 7.7, 8.3, RT+2.4, RT+2.7), (14, 14.1, 11.7, 12.3, RT+2.4, RT+2.7)], 'glow')
+boxes('Terrace floor', [(4.4, 14.1, -.1, 25.1, RT, RT+.06), (14.1, 20.2, 17.2, 25.1, RT, RT+.06), (20.2, 44.8, -.1, 25.1, RT, RT+.06), (11.4, 23.3, -2.1, -.5, RT, RT+.06), (11.4, 14.1, -.5, -.1, RT, RT+.06), (17.15, 19.72, -.5, .34, RT, RT+.06), (20.2, 23.3, -.5, -.1, RT, RT+.06)], 'paver')
+boxes('Terrace lamp', [(4.4, 4.5, 11.7, 12.3, RT+2.4, RT+2.7), (44.7, 44.8, 11.7, 12.3, RT+2.4, RT+2.7), (20.2, 20.3, 7.7, 8.3, RT+2.4, RT+2.7), (14, 14.1, 11.7, 12.3, RT+2.4, RT+2.7)], 'glow')
 for x, m in ((15.6, 'tankblue'), (20.2, 'tankblack')):
     y, z = 23.1, RT+.41; cyl('Tank base', x, y, 2.0, RT+.02, z, 'concrete', 32)
     ribs = [p for i in range(5) for p in ((1.8, z+.1+i*.74), (1.8, z+.56+i*.74), (1.72, z+.62+i*.74), (1.72, z+.78+i*.74))]

@@ -328,7 +328,8 @@ def tablelamp(x, y, z):
 # ================= SHELL =================
 # Whole-house sketch, 2026-12-27: the washroom stands fully outside the 14 ft width, and a void (open shaft) with its own door is on the right wall
 WX, WY, BX = 14, 16.8, 2.42   # washroom wall line, washroom front wall, shift of the washroom fittings
-YP = 13.5                     # hall face of the new partition, just past the void door
+GX = 4.5      # inside face of the garden wall: the 1RK is 9.5 ft wide (user, 2026-12-29)
+YP = 15.17                    # hall face of the new partition, just past the void door
 VD = (10.2, 12.8, 0, 7); WD = (17.4, 19.9, 0, 7)
 def move(names, dx, dy):
     bpy.context.view_layer.update()
@@ -339,15 +340,15 @@ def turn(col, obs, c1, c2):
     bpy.context.view_layer.update()
     for o in obs: o.matrix_world = Matrix.Translation((c1*F, c2*F, 0)) @ Matrix.Rotation(math.pi/2, 4, 'Z') @ o.matrix_world
 group('SHELL')
-boxes('Room floor', [(-.5, 14.5, -.5, YP+.1, -.3, 0)], 'floor')
+boxes('Room floor', [(GX-.5, 14.5, -.5, YP+.1, -.3, 0)], 'floor')
 boxes('Washroom floor', [(14.5, 20.2, WY+.33, 25.5, -.3, -.04)], 'tilef')
-group('SHELL_BED'); boxes('Bedroom floor', [(-.5, 14.5, YP+.1, 25.5, -.3, 0)], 'floor')
-group('W_S'); skirt([(0, 10.35, 0, .05), (13.65, 14, 0, .05)]); wall('Front wall', 'x', -.5, 0, -.5, 14.5, 'wall', [(10.35, 13.65, 0, 7)])
+group('SHELL_BED'); boxes('Bedroom floor', [(GX-.5, 14.5, YP+.1, 25.5, -.3, 0)], 'floor')
+group('W_S'); skirt([(GX, 10.35, 0, .05), (13.65, 14, 0, .05)]); wall('Front wall', 'x', -.5, 0, GX-.5, 14.5, 'wall', [(10.35, 13.65, 0, 7)])
 boxes('Main door frame', [(10.35, 10.47, -.5, .06, 0, 7), (13.53, 13.65, -.5, .06, 0, 7), (10.35, 13.65, -.5, .06, 6.9, 7.02)], 'walnut')
 def dframe(n, a, b): boxes(n, [(13.95, 14.55, a, a+.1, 0, 7), (13.95, 14.55, b-.1, b, 0, 7), (13.95, 14.55, a, b, 6.9, 7.03)], 'walnut')
 group('W_E'); skirt([(13.95, 14, 0, VD[0]), (13.95, 14, VD[1], WY)]); wall('Right wall', 'y', 14, 14.5, 0, WY, 'wall', [VD]); dframe('Void door frame', *VD[:2])
 group('W_W'); skirt([(0, .05, 0, 25)]); boxes('Window sills', [(-.05, .25, 1, 4.6, 2.92, 3), (-.05, .25, 17.5, 22.5, 2.92, 3)], 'stone'); wall('Left wall', 'y', -.5, 0, 0, 25, 'wall', [(1.1, 4.5, 3, 7), (17.6, 22.4, 3, 7)]); window('Hall window', 'y', -.5, 0, 1.1, 4.5, 3, 7); window('Bedroom window', 'y', -.5, 0, 17.6, 22.4, 3, 7)
-group('W_N'); skirt([(0, WX, 24.95, 25)]); VX = (12.6+BX, 14.2+BX); wall('Back wall', 'x', 25, 25.5, -.5, 20.2, 'wall', [(*VX, 6.8, 8.2)])
+group('W_N'); skirt([(GX, WX, 24.95, 25)]); VX = (12.6+BX, 14.2+BX); wall('Back wall', 'x', 25, 25.5, GX-.5, 20.2, 'wall', [(*VX, 6.8, 8.2)])
 window('Washroom ventilator', 'x', 25, 25.5, *VX, 6.8, 8.2)
 boxes('Shower tiles', [(14.5, VX[0], 24.96, 25, 0, H), (VX[1], 19.72, 24.96, 25, 0, H), (*VX, 24.96, 25, 0, 6.8), (*VX, 24.96, 25, 8.2, H)], 'tileg')
 group('W_X'); wall('Washroom right wall', 'y', 19.72, 20.2, WY, 25, 'wall'); boxes('Washroom tiles R', [(19.68, 19.72, WY+.33, 25, 0, H)], 'tilew')
@@ -355,18 +356,18 @@ group('W_Z'); wall('Washroom front wall', 'x', WY, WY+.33, 14.5, 19.72, 'wall');
 group('W_I'); skirt([(13.95, 14, WY, WD[0]), (13.95, 14, WD[1], 25)]); wall('Washroom left wall', 'y', 14, 14.5, WY, 25, 'wall', [WD]); wall('Washroom tiles L', 'y', 14.5, 14.54, WY+.37, 24.96, 'tilew', [WD]); dframe('Washroom door frame', *WD[:2])
 
 # ================= A: storeroom removed =================
-group('A'); OP = [(10.3, 13.3, 0, 7.2)]
-wall('Partition', 'x', YP, YP+.33, 0, 14, 'wall', OP); skirt([(0, 10.3, YP+.33, YP+.38), (13.3, 14, YP+.33, YP+.38), (7.15, 10.3, YP-.05, YP)])
+group('A'); OP = [(10.9, 13.9, 0, 7.2)]
+wall('Partition', 'x', YP, YP+.33, GX, 14, 'wall', OP); skirt([(GX, 10.9, YP+.33, YP+.38)])
 group('WARD')
-boxes('Wardrobe body', [(8, 14, 23.1, 25, .25, 9.4), (8, 14, 23.25, 24.9, 0, .25)], 'oak')
-for i in range(3):
-    a = 8+2*i; box('Wardrobe shutter', a+.02, a+1.98, 23.02-(i % 2)*.05, 23.1, .3, 7.1, 'mirror' if i == 1 else 'cream', .01); box('Wardrobe loft', a+.02, a+1.98, 23, 23.1, 7.15, 9.35, 'oak', .01)
-    box('Wardrobe handle', a+(.12 if i == 2 else 1.82), a+(.18 if i == 2 else 1.88), 22.91, 23.02, 2.8, 4.4, 'brass')
+boxes('Wardrobe body', [(9.8, 14, 23.1, 25, .25, 9.4), (9.8, 14, 23.25, 24.9, 0, .25)], 'oak')
+for i in range(2):
+    a = 9.8+2.1*i; box('Wardrobe shutter', a+.02, a+2.08, 23.02-(i % 2)*.05, 23.1, .3, 7.1, 'mirror' if i == 1 else 'cream', .01); box('Wardrobe loft', a+.02, a+2.08, 23, 23.1, 7.15, 9.35, 'oak', .01)
+    box('Wardrobe handle', a+(.12 if i else 1.92), a+(.18 if i else 1.98), 22.91, 23.02, 2.8, 4.4, 'brass')
 # ================= HALL, front part =================
 group('DOOR_MAIN')
 box('Main door leaf', 13.55, 13.7, .06, 3.2, .03, 6.88, 'walnut', .01); tube('Door handle', (13.5, 2.9, 3.4), (13.5, 2.9, 4), .04, 'brass'); tube('Door handle in', (13.75, 2.9, 3.4), (13.75, 2.9, 4), .04, 'brass')
 group('HALLS')
-box('Rug', 2.4, 8.4, 2.0, 7.3, 0, .07, 'rug', .03)
+box('Rug', 4.9, 10.3, 2.0, 7.3, 0, .07, 'rug', .03)
 # sofa bed: two sections sit inside the base; the viewer slides them out and lifts them level with the seat
 X0, X1, AR = 2.3, 8.3, .35
 box('Sofa base', X0+.05, X1-.05, .3, 3.05, .3, .97, 'sofa', .06); box('Sofa back frame', X0+.05, X1-.05, .2, .75, .3, 2.4, 'sofa', .14)
@@ -381,11 +382,8 @@ group('DOOR_BEDC')
 for x in (4.0, 6.6): sim('Bed pillow', 'pillow', 'linen', (x, 1.75, 1.72), (12, 0, 180), (1.05, 1, .8))
 box('Bed throw', 2.66, 7.94, 5.3, 6.9, 1.49, 1.56, 'knit', .03); box('Bed throw fold', 2.66, 7.94, 5.25, 5.75, 1.55, 1.62, 'cream', .03)
 group('DOOR_TABLE')
-asset('coffee_table_round_01', 5.6, 5.3, .07, 0, .6); TT = .07+1.19*.6/.74; asset('ceramic_vase_01', 5.95, 5.6, TT, 0, .55); box('Magazine', 4.85, 5.5, 4.85, 5.35, TT+.005, TT+.04, 'bk1', 0, 15); box('Magazine', 4.9, 5.45, 4.9, 5.35, TT+.04, TT+.07, 'paper', 0, 28)
+keep_t = set(bpy.data.objects); asset('coffee_table_round_01', 5.6, 5.3, .07, 0, .6); TT = .07+1.19*.6/.74; asset('ceramic_vase_01', 5.95, 5.6, TT, 0, .55); box('Magazine', 4.85, 5.5, 4.85, 5.35, TT+.005, TT+.04, 'bk1', 0, 15); box('Magazine', 4.9, 5.45, 4.9, 5.35, TT+.04, TT+.07, 'paper', 0, 28)
 cur = bpy.data.collections['HALLS']
-asset('potted_plant_01', 1.2, 1.2, 0, 40, 1.0, [('leaves', .22), ('pebbles', .04), ('pot', .5), ('stem', .4)], nolm=True)
-asset('wicker_basket_01', 9.05, 3.0, 0, 90, 1.25, [('wicker', .5)]); sim('Basket throw', 'square', 'cream', (9.05, 3.0, .42), (8, 0, 20), (.62, .5, .8))
-cyl('Floor lamp foot', 9.1, .85, .42, 0, .07, 'black'); tube('Floor lamp pole', (9.1, .85, 0), (9.1, .85, 5), .04, 'black'); lathe('Floor lamp shade', 9.1, .85, [(.62, 4.7), (.45, 5.6), (0, 5.6)], 'glow')
 box('Shoe cabinet', 13.0, 14, 3.8, 7.3, .4, 2.9, 'oak', .02); boxes('Shoe cabinet fronts', [(12.96, 13, 3.85+i*1.15, 4.95+i*1.15, .45+j*1.22, 1.62+j*1.22) for i in range(3) for j in range(2)], 'cream')
 box('Shoe cabinet top', 12.95, 14, 3.75, 7.35, 2.9, 2.98, 'stone'); boxes('Shoe cabinet legs', [(13.1, 13.2, 3.9, 4, 0, .4), (13.1, 13.2, 7.1, 7.2, 0, .4), (13.8, 13.9, 3.9, 4, 0, .4), (13.8, 13.9, 7.1, 7.2, 0, .4)], 'black')
 lathe('Key bowl', 13.5, 4.4, [(0, 2.98), (.14, 2.98), (.3, 3.12), (.28, 3.13), (.13, 3.01), (0, 3.01)], 'brass'); asset('potted_plant_04', 13.5, 6.75, 2.98, 0, 1.1); asset('ceramic_vase_03', 13.55, 5.0, 2.98, 20, .8)
@@ -443,15 +441,14 @@ def trail(x, y, z, k, drop, seed, front):   # pot with a trailing plant: vines r
 def neon(n, P, m, r=.018, close=True):
     P = P+[P[0]] if close else P
     for a0, b0 in zip(P, P[1:]): tube(n, a0, b0, r, m, 8);
-mat('code4', tex=code(1376, 774, 3), r=.35, em=1, es=1.0); T = DZ+.1; DW = 8.7   # main side: x = depth from the wall, y = along it. The bedroom door slides behind the panel, so everything starts .22 ft off the wall
+mat('code4', tex=code(1376, 774, 3), r=.35, em=1, es=1.0); T = DZ+.1; DW = 4.75   # main side: x = depth from the wall, y = along it. The bedroom door slides behind the panel, so everything starts .22 ft off the wall
 box('Desk top', .22, 2.75, 0, DW, DZ-.04, T, 'oak', .012)
-box('Wall panel', .22, .28, 0, DW+.02, DZ-.3, 8.96, 'char'); boxes('Wall ribs', [(.28, .37, .02+i*.2, .02+i*.2+.13, T, 6.86) for i in range(43)], 'char', bev=.02)
-box('Upper cabinet', .28, 1.2, 0, DW, 6.88, 8.96, 'char'); boxes('Upper shutters', [(1.2, 1.26, i*DW/6+.008, (i+1)*DW/6-.008, 6.9, 8.94) for i in range(6)], 'oak', bev=.008); box('Cabinet light', .5, .58, .1, DW-.1, 6.85, 6.88, 'rgb1')
-box('Floating shelf', .37, 1.02, .3, DW-.3, 5.8, 5.88, 'oak', .008); box('Shelf light', .4, .46, .35, DW-.35, 5.77, 5.8, 'rgb3')
-boxes('Light lines', [(.37, .4, a, a+.05, T+.08, 5.7) for a in (2.8, 7.85)], 'rgb2'); box('Desk back light', .38, .42, .1, DW-.1, T+.01, T+.06, 'rgb1')
-screen('65in screen', .52, 5.3, 4.17, 4.72, 2.66, 'film', 0); box('Screen back light', .4, .46, 3.2, 7.4, 3.1, 5.25, 'rgb1'); box('Soundbar', .62, .95, 3.9, 6.7, T, T+.2, 'black', .04)
-boxes('Hanging drawers', [(.4, 2.45, 7.3, 8.66, 1.3, DZ-.04)], 'oak', bev=.01); boxes('Hanging drawer fronts', [(2.45, 2.51, 7.32, 8.64, z, z+.52) for z in (1.31, 1.85)], 'char', bev=.008); [pull(2.51, 7.98, z, .5, 'y') for z in (1.7, 2.24)]
-box('Cable tray', .4, .8, 2.4, 7.2, 1.95, 2.15, 'black')
+box('Wall panel', .22, .28, 0, DW+.02, DZ-.3, 8.96, 'char'); boxes('Wall ribs', [(.28, .37, .02+i*.2, .02+i*.2+.13, T, 6.86) for i in range(23)], 'char', bev=.02)
+box('Upper cabinet', .28, 1.2, 0, DW, 6.88, 8.96, 'char'); boxes('Upper shutters', [(1.2, 1.26, i*DW/3+.008, (i+1)*DW/3-.008, 6.9, 8.94) for i in range(3)], 'oak', bev=.008); box('Cabinet light', .5, .58, .1, DW-.1, 6.85, 6.88, 'rgb1')
+box('Floating shelf', .37, 1.02, .08, DW-.08, 5.8, 5.88, 'oak', .008); box('Shelf light', .4, .46, .12, DW-.12, 5.77, 5.8, 'rgb3')
+box('Desk back light', .38, .42, .1, DW-.1, T+.01, T+.06, 'rgb1')
+screen('65in screen', .52, 2.4, 4.17, 4.72, 2.66, 'film', 0); box('Screen back light', .4, .46, .4, 4.4, 3.1, 5.25, 'rgb1'); box('Soundbar', .62, .95, 1.0, 3.8, T, T+.2, 'black', .04)
+box('Cable tray', .4, .8, 2.3, 4.6, 1.95, 2.15, 'black')
 def keys(x, y, a, b):   # keyboard, mouse and mat, centred at (x, y)
     box('Desk mat', x-.5, x+.42, y-1.45, y+1.35, T, T+.015, 'dmat')
     box('Keyboard glow', x-.25, x+.25, y-.95, y+.35, T+.016, T+.032, a, .005); box('Mouse glow', x-.18, x+.21, y+.56, y+.79, T+.016, T+.028, b, .005); box('Mechanical keyboard', x-.225, x+.225, y-.925, y+.325, T+.015, T+.08, 'black', .02)
@@ -462,10 +459,10 @@ def laptop(lx, ly, rz):
     b('Laptop stand', 0, 0, .34, .36, T, T+.03, 'alu', .01); b('Laptop stand', -.27, 0, .025, .16, T+.02, T+.36, 'alu', .01); b('Laptop stand', 0, 0, .34, .4, T+.35, T+.38, 'alu', .01)
     b('Laptop base', 0, 0, .38, .58, T+.38, T+.43, 'alu', .015); b('Laptop keyboard', -.08, 0, .17, .5, T+.431, T+.437, 'black'); b('Laptop trackpad', .23, 0, .1, .17, T+.431, T+.436, 'metal')
     screen('Laptop display', *at(-.42, 0), T+.82, 1.12, .72, 'code3', rz)
-keys(2.2, 5.5, 'rgb2', 'rgb3'); laptop(1.55, 7.95, -22)
-lathe('Coffee mug', 2.3, 3.75, [(0, T+.005), (.13, T+.005), (.14, T+.33), (.12, T+.33), (.11, T+.06), (0, T+.06)], 'terra'); box('Thunderbolt dock', .8, 1.05, 7.15, 7.6, T, T+.12, 'alu', .02)
+keys(2.2, 3.1, 'rgb2', 'rgb3')
+lathe('Coffee mug', 1.3, 4.5, [(0, T+.005), (.13, T+.005), (.14, T+.33), (.12, T+.33), (.11, T+.06), (0, T+.06)], 'terra')
 # lit cabinet beside the bedroom door: storage, glass bay with the PC, shelves
-C0, C1 = DW+.03, 10.27
+C0, C1 = DW+.03, DW+1.57
 boxes('PC cabinet', [(.22, 1.6, C0, C0+.06, 0, 8.96), (.22, 1.6, C1-.06, C1, 0, 8.96), (.22, .28, C0, C1, 0, 8.96)]+[(.28, 1.56, C0+.06, C1-.06, z, z+.07) for z in (.25, 2.48, 5.0, 5.95, 6.88, 8.89)], 'oak', bev=.006); box('PC cabinet plinth', .3, 1.5, C0+.06, C1-.06, 0, .25, 'black')
 boxes('PC cabinet doors', [(1.56, 1.62, a0+.01, a1-.01, z0, z1) for a0, a1 in ((C0, (C0+C1)/2), ((C0+C1)/2, C1)) for z0, z1 in ((.27, 2.48), (6.92, 8.94))], 'char', bev=.008); [pull(1.62, (C0+C1)/2+d, z, .6) for d in (-.1, .1) for z in (1.9, 7.4)]
 boxes('PC bay light', [(1.4, 1.45, C0+.07, C0+.11, 2.6, 4.95), (1.4, 1.45, C1-.11, C1-.07, 2.6, 4.95)], 'rgb2'); boxes('Shelf lights', [(.5, .56, C0+.1, C1-.1, z, z+.03) for z in (5.91, 6.85)], 'rgb3')
@@ -478,19 +475,19 @@ for y, z, R0, m in ((p1-.2, 3.0, .15, 'rgb2'), (p1-.2, 3.6, .15, 'rgb1'), (p1-.2
 dbooks(.5, 1.1, C1-.62, C1-.12, 6.02, 4)
 # ---- main wall: shelf collection, ticker, desk toys (x = depth, y = along) ----
 S0 = 5.88
-trail(.68, 1.55, S0, 9, 1.15, 4, 1.02)
-ball('Moon lamp', .7, 2.95, S0+.36, .32, 'moon'); cyl('Moon lamp foot', .7, 2.95, .16, S0, S0+.07, 'oak')
+trail(.68, .4, S0, 9, 1.15, 4, 1.02)
+ball('Moon lamp', .7, .98, S0+.36, .3, 'moon'); cyl('Moon lamp foot', .7, .98, .16, S0, S0+.07, 'oak')
 def astronaut(x, y, z):
     for d in (-.09, .09): soft('Astronaut leg', x-.08, x+.08, y+d-.075, y+d+.075, z, z+.34, 'white', .7); soft('Astronaut boot', x-.09, x+.13, y+d-.08, y+d+.08, z, z+.1, 'alu', .6)
     soft('Astronaut body', x-.13, x+.13, y-.18, y+.18, z+.26, z+.62, 'white', .6); soft('Astronaut pack', x-.24, x-.1, y-.15, y+.15, z+.3, z+.64, 'alu', .4); box('Astronaut panel', x+.115, x+.14, y-.07, y+.07, z+.42, z+.52, 'char'); box('Astronaut light', x+.14, x+.146, y-.05, y-.01, z+.45, z+.48, 'rgb2')
     for d in (-1, 1): tube('Astronaut arm', (x, y+d*.17, z+.54), (x+.05, y+d*.27, z+.32), .055, 'white', 12); ball('Astronaut glove', x+.05, y+d*.275, z+.29, .062, 'alu')
     ball('Astronaut helmet', x, y, z+.76, .17, 'white'); soft('Astronaut visor', x+.05, x+.185, y-.125, y+.125, z+.67, z+.86, 'black', .85)
-astronaut(.7, 3.75, S0)
+astronaut(.7, 1.56, S0)
 def car(x, y, z):   # little sports car, side on
     soft('Model car body', x-.21, x+.21, y-.56, y+.56, z+.06, z+.27, 'terra2', .5); soft('Model car cabin', x-.16, x+.16, y-.36, y+.24, z+.18, z+.42, 'black', .7); box('Model car lights', x+.0, x+.17, y+.525, y+.545, z+.13, z+.16, 'led')
     for a in (-.34, .34):
         for d in (-.2, .13): o = lathe('Model car wheel', 0, 0, [(0, 0), (.1, 0), (.1, .07), (0, .07)], 'black', 24); o.location = ((x+d)*F, (y+a)*F, (z+.1)*F); o.rotation_euler = (0, math.pi/2, 0); o = lathe('Model car rim', 0, 0, [(0, 0), (.06, 0), (.06, .075), (0, .075)], 'alu', 16); o.location = ((x+d)*F, (y+a)*F, (z+.1)*F); o.rotation_euler = (0, math.pi/2, 0)
-car(.7, 4.95, S0)
+car(.7, 2.4, S0)
 def bull(x, y, z):   # brass bull, head down and charging along the shelf
     box('Bull base', x-.22, x+.22, y-.5, y+.5, z, z+.05, 'black', .01); z += .05
     soft('Bull body', x-.15, x+.15, y-.4, y+.18, z+.2, z+.52, 'brass', .85); soft('Bull shoulders', x-.18, x+.18, y-.06, y+.32, z+.2, z+.66, 'brass', .9); soft('Bull neck', x-.12, x+.12, y+.16, y+.42, z+.22, z+.5, 'brass', .9); soft('Bull head', x-.085, x+.085, y+.3, y+.5, z+.1, z+.36, 'brass', .8)
@@ -498,31 +495,29 @@ def bull(x, y, z):   # brass bull, head down and charging along the shelf
         d = .09 if r0 == .06 and a == -.3 or b0 == .3 else -.09; tube('Bull thigh', (x+d, y+a, z+.36), (x+d, y+(a+b0)/2, z+.17), r0+.02, 'brass', 12); tube('Bull leg', (x+d, y+(a+b0)/2, z+.19), (x+d, y+b0, z), .035, 'brass', 10)
     for d in (-1, 1): tube('Bull horn', (x+d*.06, y+.4, z+.32), (x+d*.2, y+.42, z+.36), .028, 'brass', 10); tube('Bull horn', (x+d*.2, y+.42, z+.36), (x+d*.2, y+.54, z+.46), .018, 'brass', 10)
     tube('Bull tail', (x, y-.39, z+.46), (x+.02, y-.47, z+.62), .018, 'brass', 8); tube('Bull tail', (x+.02, y-.47, z+.62), (x+.04, y-.36, z+.7), .022, 'brass', 8)
-bull(.7, 6.25, S0); 
+bull(.7, 3.46, S0); 
 def bear(x, y, z):   # silver bear rearing up, facing the bull
     box('Bear base', x-.22, x+.22, y-.34, y+.34, z, z+.05, 'black', .01); z += .05
     soft('Bear body', x-.17, x+.17, y-.12, y+.2, z+.12, z+.58, 'alu', .9); soft('Bear chest', x-.15, x+.15, y-.17, y+.14, z+.36, z+.66, 'alu', .9); soft('Bear head', x-.1, x+.1, y-.24, y+.02, z+.58, z+.78, 'alu', .9); soft('Bear nose', x-.045, x+.045, y-.34, y-.18, z+.61, z+.7, 'alu', .8)
     for d in (-1, 1):
         ball('Bear ear', x+d*.08, y-.06, z+.77, .035, 'alu'); tube('Bear leg', (x+d*.1, y+.06, z+.26), (x+d*.11, y+.0, z+.04), .07, 'alu', 12); soft('Bear foot', x+d*.11-.06, x+d*.11+.06, y-.12, y+.06, z, z+.08, 'alu', .8)
         tube('Bear arm', (x+d*.14, y-.06, z+.54), (x+d*.15, y-.24, z+.44), .05, 'alu', 12); ball('Bear paw', x+d*.15, y-.27, z+.44, .055, 'alu')
-bear(.7, 7.12, S0)
-dbooks(.42, .95, .42, 1.15, S0, 6); dbooks(.42, .95, 7.7, 8.35, S0, 5)
-box('Ticker case', .4, .58, 2.92, 7.68, 5.55, 5.765, 'black', .01); pic('Ticker screen', .586, 5.3, 5.657, 4.7, .18, 'ticker', 0)
+bear(.7, 4.3, S0)
+box('Ticker case', .4, .58, .06, 4.72, 5.55, 5.765, 'black', .01); pic('Ticker screen', .586, 2.39, 5.657, 4.6, .18, 'ticker', 0)
 def speaker(x, y):
     box('Speaker', x-.2, x+.2, y-.21, y+.21, T, T+.82, 'black', .04)
     for z, R0, m in ((T+.26, .14, 'rgb2'), (T+.6, .09, 'rgb1')):
         o = lathe('Speaker ring', 0, 0, [(R0-.02, 0), (R0, 0), (R0, .012), (R0-.02, .012), (R0-.02, 0)], m, 32); o.location = ((x+.2)*F, y*F, z*F); o.rotation_euler = (0, math.pi/2, 0); o = lathe('Speaker cone', 0, 0, [(0, .004), (R0-.03, .008), (0, .008)], 'mesh', 24); o.location = ((x+.2)*F, y*F, z*F); o.rotation_euler = (0, math.pi/2, 0)
-speaker(.85, 2.45); speaker(.7, 8.38)
-box('Desk clock', 1.12, 1.3, 4.93, 5.67, T, T+.33, 'black', .06); pic('Desk clock face', 1.306, 5.3, T+.165, .6, .25, 'clock', 0)
+box('Desk clock', 1.12, 1.3, 2.03, 2.77, T, T+.33, 'black', .06); pic('Desk clock face', 1.306, 2.4, T+.165, .6, .25, 'clock', 0)
 def pad(x, y, z):
     soft('Gamepad body', x-.12, x+.13, y-.2, y+.2, z, z+.13, 'white', .6)
     for d in (-1, 1): soft('Gamepad grip', x-.02, x+.26, y+d*.21-.075, y+d*.21+.075, z, z+.12, 'white', .75); cyl('Gamepad stick', x+.07, y+d*.08, .035, z+.1, z+.165, 'black', 14); cyl('Gamepad buttons', x-.01, y+d*.16, .04, z+.1, z+.135, 'char', 14)
     box('Gamepad light', x-.1, x-.02, y-.07, y+.07, z+.125, z+.134, 'rgb2')
-pad(2.1, 2.75, T); lathe('Water bottle', 1.0, 3.0, [(0, T), (.13, T), (.13, T+.6), (.07, T+.7), (.07, T+.82), (0, T+.82)], 'black', 24)
-asset('potted_plant_02', .95, .85, T, 0, .55, [('', .3)], nolm=True)
+pad(1.75, 1.0, T); lathe('Water bottle', .85, 4.5, [(0, T), (.13, T), (.13, T+.6), (.07, T+.7), (.07, T+.82), (0, T+.82)], 'black', 24)
+asset('potted_plant_02', .95, .5, T, 0, .55, [('', .3)], nolm=True)
 trail(.85, C0+.42, 6.02, 7, .55, 9, 1.55)
 neon('Code sign', [(1.0, C0+.44, 5.55), (1.0, C0+.22, 5.4), (1.0, C0+.44, 5.25)], 'rgb2', .02, False); neon('Code sign', [(1.0, C0+.62, 5.22), (1.0, C0+.78, 5.6)], 'rgb1', .02, False); neon('Code sign', [(1.0, C0+.96, 5.55), (1.0, C0+1.18, 5.4), (1.0, C0+.96, 5.25)], 'rgb3', .02, False); box('Code sign foot', .9, 1.1, C0+.2, C0+1.2, 5.07, 5.13, 'black', .01)
-box('Modesty panel', .3, .36, 2.3, 7.3, .95, DZ-.04, 'char'); boxes('Warm floor light', [(.34, .42, 2.3, 7.3, .9, .95), (2.3, 2.38, 7.32, 8.64, 1.25, 1.3), (1.44, 1.5, C0+.08, C1-.08, .2, .25)], 'amber'); box('Desk edge light', 2.6, 2.66, 2.2, 7.2, DZ-.08, DZ-.045, 'amber')
+box('Modesty panel', .3, .36, 2.3, 4.7, .95, DZ-.04, 'char'); boxes('Warm floor light', [(.34, .42, 2.3, 4.7, .9, .95), (1.44, 1.5, C0+.08, C1-.08, .2, .25)], 'amber'); box('Desk edge light', 2.6, 2.66, 2.2, 4.7, DZ-.08, DZ-.045, 'amber')
 # turn the main side onto the partition
 bpy.context.view_layer.update(); M = Matrix.Translation((0, 11.5*F, 0)) @ Matrix.Rotation(-math.pi/2, 4, 'Z')
 for o in set(cur.objects)-TURN: o.matrix_world = M @ o.matrix_world
@@ -554,12 +549,12 @@ hx, hy = 1.75, 3.86; cyl('Headphone stand', hx, hy, .2, T, T+.05, 'black'); box(
 for a in range(10): tube('Headphone band', *[(hx, hy+.27*math.cos(math.pi*k/10), T+.62+.29*math.sin(math.pi*k/10)) for k in (a, a+1)], .035, 'black', 8)
 for d in (-.27, .27): soft('Headphone cup', hx-.17, hx+.17, hy+d-.075, hy+d+.075, T+.4, T+.78, 'black', .7)
 box('Wing modesty panel', .06, .1, 4.8, 8.7, .95, DZ-.04, 'char'); boxes('Warm floor light', [(.08, .16, 4.8, 8.7, .9, .95), (1.8, 1.88, Y0+.15, 4.72, 1.25, 1.3), (2.05, 2.1, Y0+.2, YC, DZ-.08, DZ-.045)], 'amber')
-box('Desk rug', 2.7, 8.2, 5.5, 8.7, 0, .05, 'rugg', .02)
-for a in (1.2, 3.2, 5.2, 7.2): cyl('Cabinet downlight', a, 9.7, .13, 8.97, 8.995, 'glow', 18)
-asset('wall_clock', 11.8, 11.47, 8.35, 0, .95)
+box('Desk rug', 2.4, 6.4, 5.5, 8.7, 0, .05, 'rugg', .02)
+for a in (.8, 2.4, 4.0): cyl('Cabinet downlight', a, 9.7, .13, 8.97, 8.995, 'glow', 18)
+asset('wall_clock', 7.9, 11.47, 8.35, 0, .95)
 # sliding door
-box('Sliding track', 7.25, 13.4, 11.3, 11.5, 7.2, 7.4, 'black')
-cur = bpy.data.collections['HALLS_onS']; frame('Stock print 1', 4.4, .03, 5.6, 1.7, 2.4, 'stock1', 90); frame('Stock print 2', 6.5, .03, 5.6, 1.7, 2.4, 'stock2', 90)
+box('Sliding track', 3.3, 9.45, 11.3, 11.5, 7.2, 7.4, 'black')
+cur = bpy.data.collections['HALLS_onS']; frame('Stock print 1', 6.4, .03, 5.6, 1.7, 2.4, 'stock1', 90); frame('Stock print 2', 8.5, .03, 5.6, 1.7, 2.4, 'stock2', 90)
 group('DOOR_SLIDE'); boxes('Sliding door frame', [(7.3, 10.3, 11.36, 11.46, .05, .2), (7.3, 10.3, 11.36, 11.46, 7.05, 7.2)]+[(a, a+.1, 11.36, 11.46, .05, 7.2) for a in (7.3, 8.25, 9.2, 10.2)], 'black'); box('Sliding fluted glass', 7.35, 10.25, 11.4, 11.42, .15, 7.1, 'frost')
 group('DOOR_CHAIR')   # rolls between the two screens in the viewer
 # ergonomic chair
@@ -573,33 +568,33 @@ for d in (-1, 1): tube('Chair arm post', (cx+.2, cy+d*.88, 1.5), (cx+.2, cy+d*.9
 
 # ================= BEDROOM =================
 group('BEDH'); by = 20.0
-boxes('Headboard panels', [(.0, .3, 15.6+i*.55, 15.6+i*.55+.545, .3, 4.5) for i in range(16)], 'headb', bev=.11); box('Headboard ledge', 0, .4, 15.6, 24.4, 4.5, 4.58, 'walnut', .01); box('Headboard light', .02, .1, 15.7, 24.3, 4.6, 4.64, 'led')
+boxes('Headboard panels', [(.0, .3, 16.4+i*.568, 16.4+i*.568+.563, .3, 4.5) for i in range(11)], 'headb', bev=.11); box('Headboard ledge', 0, .4, 16.4, 22.65, 4.5, 4.58, 'walnut', .01); box('Headboard light', .02, .1, 16.5, 22.55, 4.6, 4.64, 'led')
 box('Bed frame', .3, 6.95, by-3.12, by+3.12, .42, 1.0, 'headb', .1); boxes('Bed feet', [(a, a+.18, b, b+.18, 0, .45) for a in (.6, 6.5) for b in (by-2.9, by+2.72)], 'walnut')
 box('Mattress', .3, 6.72, by-2.98, by+2.98, .95, 1.86, 'linen', .13)
 sim('Duvet', 'duvet', 'linen', (0, 0, .03), thick=.09); sim('Duvet fold', 'duvet', 'cream', (0, 0, .13), sel=lambda c: c[:, 0] < 3.2, thick=.07); sim('Throw', 'duvet', 'knit', (0, 0, .13), sel=lambda c: (c[:, 0] > 5.1) & (c[:, 0] < 6.45), thick=.05)
 for k, y in enumerate((by-1.45, by+1.45)):
     sim('Pillow', 'pillow', 'linen', (.95, y, 2.38), (48, 0, 90), (1.08, 1, .95-.07*k)); sim('Pillow front', 'pillow', 'cream', (1.5, y+.05, 2.28), (36, 0, 90), (1, .95, .9-.06*k))
 sim('Accent cushion', 'square', 'mustard', (2.05, by, 2.42), (52, 0, 90), (.95, .95, .95))
-for y in (by-3.8, by+3.8):
-    box('Bedside table', .18, 1.6, y-.68, y+.68, .8, 1.75, 'walnut', .03); box('Bedside drawer', 1.6, 1.63, y-.62, y+.62, .87, 1.68, 'cream'); tablelamp(.7, y, 1.75)
-box('Phone', 1.15, 1.42, by-4.1, by-3.6, 1.75, 1.78, 'black'); books(.9, 1.4, by+4.0, by+4.4, 1.75, 'y', 2)
-box('Bedroom rug', 3.6, 9.2, by-4, by+4, 0, .07, 'rug', .03)
+for y in (16.95,):   # one bedside table, on the door side
+    box('Bedside table', .18, 1.6, y-.42, y+.42, .8, 1.75, 'walnut', .03); box('Bedside drawer', 1.6, 1.63, y-.37, y+.37, .87, 1.68, 'cream'); tablelamp(.7, y, 1.75)
+box('Phone', 1.15, 1.42, 16.62, 17.12, 1.75, 1.78, 'black')
+box('Bedroom rug', 3.2, 7.4, 15.8, 22.3, 0, .07, 'rug', .03)
 # bed set above is drawn against the left wall, then turned so the headboard is on the east (partition) wall
 for o in cur.objects:
-    o.location = ((24.9-o.location.y/F)*F, (11.83+o.location.x/F)*F, o.location.z); o.rotation_euler = (Matrix.Rotation(math.pi/2, 3, 'Z') @ o.rotation_euler.to_matrix()).to_euler()
+    o.location = ((27.2-o.location.y/F)*F, (11.83+o.location.x/F)*F, o.location.z); o.rotation_euler = (Matrix.Rotation(math.pi/2, 3, 'Z') @ o.rotation_euler.to_matrix()).to_euler()
 group('BED')
 # dressing table against washroom wall
 box('Dresser top', 10.35, 11.75, 20.4, 24.6, 2.42, 2.52, 'oak', .02); box('Dresser drawers', 10.45, 11.75, 22.9, 24.55, .3, 2.42, 'cream', .02); boxes('Dresser drawer gaps', [(10.435, 10.45, 22.95, 24.5, z, z+.02) for z in (1.0, 1.7)], 'walnut'); box('Dresser leg', 10.45, 11.75, 20.45, 20.55, 0, 2.42, 'oak'); box('Dresser plinth', 10.6, 11.7, 23, 24.5, 0, .3, 'black')
-cyl('Stool seat', 10.25, 21.7, .65, 1.05, 1.45, 'terra', 32); cyl('Stool base', 10.25, 21.7, .5, 0, 1.05, 'walnut', 32)
+cyl('Stool seat', 10.95, 21.7, .65, 1.05, 1.45, 'terra', 32); cyl('Stool base', 10.95, 21.7, .5, 0, 1.05, 'walnut', 32)
 for i, y in enumerate((23.2, 23.5, 23.75)): cyl('Perfume', 11.2, y, .09+.02*i, 2.52, 2.85+.1*(i % 2), ('brass', 'glass', 'terra')[i], 16)
 lathe('Dresser vase', 11.2, 24.2, [(0, 2.52), (.16, 2.52), (.24, 2.8), (.08, 3.2)], 'paper')
-turn('BED', list(cur.objects), 25.8, 13.25)
-group('BED_onN'); rmirror('Dresser mirror', 11.73, 21.7, 4.6, 1.15, 180, 'brass'); turn('BED_onN', list(cur.objects), 25.8, 13.25)
+turn('BED', list(cur.objects), 29.2, 13.25)
+group('BED_onN'); rmirror('Dresser mirror', 11.73, 21.7, 4.6, 1.15, 180, 'brass'); turn('BED_onN', list(cur.objects), 29.2, 13.25)
 group('BED_onI')
 box('Split AC', 13.3, 14, 19.7, 22.7, 7.6, 8.55, 'white', .06); box('AC vent', 13.29, 13.31, 19.85, 22.55, 7.68, 7.8, 'mesh')
 group('DOOR_WC'); box('Washroom door leaf', 14.57, 16.87, 17.5, 17.62, .03, 6.88, 'walnut', .01); tube('Door handle', (16.6, 17.48, 3.3), (16.6, 17.4, 3.3), .05, 'brass'); tube('Door handle', (16.6, 17.4, 3.3), (16.2, 17.4, 3.3), .035, 'brass')
 group('DOOR_VOID'); boxes('Void door frame leaf', [(14.57, 14.8, 10.32, 10.42, .03, 6.88), (16.7, 16.93, 10.32, 10.42, .03, 6.88), (14.8, 16.7, 10.32, 10.42, .03, .5), (14.8, 16.7, 10.32, 10.42, 6.5, 6.88), (14.8, 16.7, 10.33, 10.41, 3.3, 3.42)], 'black'); box('Void door glass', 14.8, 16.7, 10.36, 10.38, .5, 6.5, 'glass')
-group('BED_onW'); curtain('Bedroom curtain', 'y', .2, 16.6, 17.8, .1, 7.7, 'linen'); curtain('Bedroom curtain', 'y', .2, 22.1, 22.85, .1, 7.7, 'linen'); tube('Curtain rod', (.2, 16.4, 7.75), (.2, 22.9, 7.75), .05, 'brass')
+group('BED_onW'); curtain('Bedroom curtain', 'y', .2, 16.6, 17.8, 2.62, 7.7, 'linen'); curtain('Bedroom curtain', 'y', .2, 22.1, 22.85, 2.62, 7.7, 'linen'); tube('Curtain rod', (.2, 16.4, 7.75), (.2, 22.9, 7.75), .05, 'brass')
 
 # ================= WASHROOM =================
 group('BATH')
@@ -615,9 +610,9 @@ boxes('Shower niche', [(17.0, 17.26, 23.1, 24.6, 3.5, 3.56), (17.0, 17.26, 23.1,
 tube('Towel rail', (12.3, 20.3, 4.2), (12.3, 21.9, 4.2), .04, 'brass'); box('Towel', 12.22, 12.38, 20.5, 21.6, 2.6, 4.24, 'terra', .04); box('Bath mat', 12.6, 14.4, 21.1, 22.0, -.04, .03, 'cream', .02) ; asset('potted_plant_04', 16.95, 18.0, 2.67, 0, .6)
 
 # ================= CEILING (viewer hides it from above) =================
-group('CEIL'); boxes('Ceiling slab', [(-.5, 14.5, -.5, 25.5, H, H+.3), (14.5, 20.2, WY, 25.5, H, H+.3)], 'ceiling')
+group('CEIL'); boxes('Ceiling slab', [(GX-.5, 14.5, -.5, 25.5, H, H+.3), (14.5, 20.2, WY, 25.5, H, H+.3)], 'ceiling')
 group('CEIL_A')
-for (x0, x1, y0, y1) in ((0, 14, 0, YP), (0, 14, YP+.33, 25)):
+for (x0, x1, y0, y1) in ((GX, 14, 0, YP), (GX, 14, YP+.33, 25)):
     e = 1.3; Z = (9.0, H); boxes('False ceiling', [(x0, x1, y0, y0+e)+Z, (x0, x1, y1-e, y1)+Z, (x0, x0+e, y0+e, y1-e)+Z, (x1-e, x1, y0+e, y1-e)+Z], 'ceiling')
     boxes('Cove light', [(x0+e, x1-e, y0+e, y0+e+.05, 9.3, 9.36), (x0+e, x1-e, y1-e-.05, y1-e, 9.3, 9.36), (x0+e, x0+e+.05, y0+e, y1-e, 9.3, 9.36), (x1-e-.05, x1-e, y0+e, y1-e, 9.3, 9.36)], 'rgb1' if y0 == 0 else 'led')
 group('CEIL2')
@@ -627,10 +622,16 @@ def fan(x, y, g):   # its own group, so the viewer can spin it and it leaves no 
     for k in range(3):
         a = 120*k+20; r = math.radians(a); box('Fan blade', x+1.35*math.cos(r)-1, x+1.35*math.cos(r)+1, y+1.35*math.sin(r)-.2, y+1.35*math.sin(r)+.2, 8.22, 8.25, 'walnut', 0, a)
     cur = keep
-fan(5.4, 6.4, 'DOOR_FANHALL'); fan(4.9, 19.6, 'DOOR_FANBED')
-for x, y in ((2, 2), (8, 2), (2, 6.5), (8, 6.5), (12, 2), (12, 7), (12, 11), (2, 16), (8, 16), (2, 22), (8, 22), (12, 16), (12, 21), (17.4, 23.6), (17.6, 20.8)): cyl('Downlight', x, y, .22, H-.04, H-.01, 'glow', 20)
+fan(9.2, 7.5, 'DOOR_FANHALL'); fan(9.3, 20.0, 'DOOR_FANBED')
+for x, y in ((6.4, 2.2), (12, 2.2), (6.4, 6.5), (12.1, 6.5), (6.4, 11), (12.1, 11), (6.4, 17.5), (12.1, 17.5), (6.4, 22.8), (12.1, 22), (17.4, 23.6), (17.6, 20.8)): cyl('Downlight', x, y, .22, H-.04, H-.01, 'glow', 20)
 
-move(['BATH'], BX, 0); move(['HALLN', 'DOOR_SLIDE', 'DOOR_CHAIR', 'BEDH'], 0, YP-11.5); move(['DOOR_TABLE'], 0, .5)
+move(['BATH'], BX, 0); move(['HALLN', 'DOOR_CHAIR'], GX, YP-11.5); move(['DOOR_SLIDE'], .6, YP-11.5); move(['BEDH'], 0, YP-11.5); move(['DOOR_TABLE'], 1.85, .5); move(['W_W', 'HALLS_onW', 'BED_onW'], GX, 0)
+def fit(obs, x0, x1, kx, y0=0, ky=1):
+    """narrower pieces: x around x0 lands around x1, scaled by kx; y scaled around y0"""
+    bpy.context.view_layer.update(); A = Matrix.Translation((x1*F, y0*F, 0))@Matrix.Diagonal((kx, ky, 1, 1))@Matrix.Translation((-x0*F, -y0*F, 0))
+    for o in obs: M0 = o.matrix_world.copy(); o.data = o.data.copy(); o.data.transform(A@M0); o.matrix_world = Matrix.Identity(4)
+fit([o for n in ('HALLS', 'DOOR_BEDA', 'DOOR_BEDB', 'DOOR_BEDC') for o in bpy.data.collections[n].objects if n != 'HALLS' or o.name.startswith(('Sofa', 'Cushion'))], 2.3, 4.7, 5.5/6)
+fit([o for o in bpy.data.collections['BEDH'].objects if o.name.startswith(('Bed frame', 'Bed feet', 'Mattress', 'Duvet', 'Throw', 'Pillow', 'Accent'))], 7.2, 7.2, 5/6, 15.5, .935)
 
 exec(compile(open(ROOT+'house.py', encoding='utf8').read(), 'house', 'exec'))
 
@@ -638,14 +639,14 @@ exec(compile(open(ROOT+'house.py', encoding='utf8').read(), 'house', 'exec'))
 group('RIG')
 def area(n, x, y, z, sx, sy, w, col=(1, .86, .7)):
     d = bpy.data.lights.new(n, 'AREA'); d.shape = 'RECTANGLE'; d.size = sx*F; d.size_y = sy*F; d.energy = w; d.color = col; o = bpy.data.objects.new(n, d); o.location = (x*F, y*F, z*F); o.visible_camera = o.visible_glossy = False; cur.objects.link(o); return o
-area('Hall light', 6, 6.2, 9.3, 8, 8, 34); area('Bed light', 6, 19.4, 9.3, 8, 7, 26); area('Bath light', 17.1, 21, 9.3, 3, 5, 24); area('Passage light', 12, 16, 9.3, 2, 3, 6)
-for n, x, y, r, sx in (('Hall window light', .1, 2.8, (0, -math.pi/2, 0), 4), ('Bed window light', .1, 20, (0, -math.pi/2, 0), 4.8)):
+area('Hall light', 9.25, 7.6, 9.3, 7, 10, 34); area('Bed light', 9.25, 20.2, 9.3, 7, 7, 24); area('Bath light', 17.1, 21, 9.3, 3, 5, 24); area('Passage light', 12.4, 16.6, 9.3, 2, 2, 4)
+for n, x, y, r, sx in (('Hall window light', 4.6, 2.8, (0, -math.pi/2, 0), 4), ('Bed window light', 4.6, 20, (0, -math.pi/2, 0), 4.8)):
     o = area(n, x, y, 5, 4, sx, 70, (.85, .93, 1)); o.rotation_euler = r
-for n, x, y, sx, sy, e in (('P hall', 39.7, 7.5, 7, 10, 34), ('P kitchen', 26.5, 5, 9, 7, 34), ('P corridor', 32.4, 15.8, 2, 10, 11), ('P bedroom', 25.2, 19.6, 7, 8, 27), ('P bath', 25.4, 12.2, 8, 1.6, 34), ('P toilet', 32.4, 23.4, 2, 2, 9), ('O parking', 40, 20.2, 6, 6, 16), ('O void', 17, 12, 3, 4, 5), ('O stair', 17, 3, 3, 3, 5), ('O terrace', 7, 12, 8, 8, 14), ('O terrace2', 33, 12, 12, 8, 18), ('O front', 12, -1.5, 4, 1, 5), ('O front2', 42.6, -1.5, 4, 1, 5), ('O garden', -7, 11, 8, 14, 9), ('O road', 52, 10, 4, 24, 18)): area(n+' light', x, y, 14 if 'terrace' in n else 9.2 if n[2:] not in ('front', 'front2') else 7.8, sx, sy, e)
-for n, x, y, r, sx, e in (('Hall road window light', 44.62, 7.5, (0, math.pi/2, 0), 4.8, 45), ('Kitchen window light', 24.9, .08, (math.pi/2, 0, 0), 3.2, 28), ('Hall side window light', 37.4, .15, (math.pi/2, 0, 0), 3.6, 28), ('Parents window light', 25, 24.72, (-math.pi/2, 0, 0), 4.6, 32)):
+for n, x, y, sx, sy, e in (('P hall', 39.7, 7.5, 7, 10, 34), ('P kitchen', 26.5, 5, 9, 7, 34), ('P corridor', 32.4, 15.8, 2, 10, 11), ('P bedroom', 25.2, 20.1, 7, 9, 29), ('P bath', 25.4, 12.2, 8, 1.6, 34), ('P toilet', 32.4, 23.9, 2, 2.8, 11), ('O parking', 40, 20.2, 6, 6, 16), ('O void', 17, 12, 3, 4, 5), ('O stair', 17, 3, 3, 3, 5), ('O terrace', 7, 12, 8, 8, 14), ('O terrace2', 33, 12, 12, 8, 18), ('O front', 12, -1.5, 4, 1, 5), ('O front2', 42.6, -1.5, 4, 1, 5), ('O garden', -7, 11, 8, 14, 9), ('O road', 52, 10, 4, 24, 18)): area(n+' light', x, y, 14 if 'terrace' in n else 9.2 if n[2:] not in ('front', 'front2') else 7.8, sx, sy, e)
+for n, x, y, r, sx, e in (('Hall road window light', 44.62, 7.5, (0, math.pi/2, 0), 4.8, 45), ('Kitchen window light', 24.9, .08, (math.pi/2, 0, 0), 3.2, 28), ('Hall side window light', 37.4, .15, (math.pi/2, 0, 0), 3.6, 28), ('Parents window light', 25, 25.72, (-math.pi/2, 0, 0), 4.6, 32)):
     o = area(n, x, y, 5, *((4, sx) if 'road' in n else (sx, 3.4)), e, (.85, .93, 1)); o.rotation_euler = r
 sd = bpy.data.lights.new('Sun', 'SUN'); sd.energy = 5; sd.color = (1, .93, .82); sd.angle = .012; so = bpy.data.objects.new('Sun', sd); so.rotation_euler = (Vector((0, 0, 0))-Vector((-1, -.42, .95))).to_track_quat('-Z', 'Y').to_euler(); cur.objects.link(so)
-CAMS = {'30_ironing': ((23.2, 16.75, 5.5), (29.3, 19.7, 3.1), 18), '28_shower': ((23.0, 11.7, 5.7), (28.2, 12.5, 3.4), 17), '27_neighbour_veranda': ((57.5, 27.0, 6.2), (41, 38.5, 2.6), 20), '25_terrace': ((3.2, 3.4, 15.4), (19.5, 21.5, 11.2), 20), '22_tv_wall': ((41.9, 1.2, 5.6), (38.6, 14.5, 3.5), 18), '19_street': ((82, -20, 17), (42, 13, 9), 24), '20_open_parking': ((57.6, 8.5, 6.0), (46.6, 20.6, 2.6), 22), '21_side_gap': ((57, -15, 5.6), (44, 14, 9), 20), '1_overview': ((74, -44, 62), (22, 9.5, 0), 38), '8_family_hall': ((36.0, 11.9, 5.6), (39.4, 1.6, 1.9), 17), '9_kitchen': ((33.6, 9.7, 5.7), (24.5, 2.6, 3.0), 17), '18_pooja_ghar': ((32.3, 9.8, 5.3), (32.2, 0, 4.4), 21), '10_parents_bedroom': ((29.6, 18.6, 5.6), (22.0, 22.6, 2.2), 17), '14_parents_bath': ((30.05, 12.0, 5.6), (22.5, 12.25, 2.4), 16), '26_washing_machine': ((25.9, 12.1, 5.3), (21.0, 12.2, 2.5), 17), '32_washbasin': ((33.75, 16.2, 5.5), (30.9, 20.0, 3.2), 18), '15_toilet': ((32.2, 20.9, 5.6), (32.45, 24.4, 1.7), 17), '16_passage': ((46.6, -3.4, 5.4), (20, -2.4, 0.4), 25), '17_corridor': ((32.0, 3.6, 5.6), (32.6, 18, 3.6), 17), '11_void': ((15.2, 13.6, 5.4), (20.6, 9.6, 3.0), 16), '12_parking': ((57.4, 11.0, 6.4), (42, 19.6, 2.6), 24), '13_garden': ((-1.6, 1.2, 5.6), (-9.8, 18, 2.6), 20), '2_workstation': ((9.9, 3.7, 5.3), (4.4, 12.4, 3.9), 17), '23_sofa_bed': ((9.9, 11.3, 6.2), (4.9, 3.6, 1.6), 17), '24_from_sofa': ((5.3, .9, 4.0), (5.0, 13, 3.9), 18), '3_hall': ((12.9, 11.6, 5.6), (4.2, 3.4, 2.3), 19), '4_bedroom': ((12.6, 22.4, 5.6), (4.2, 15.4, 2.2), 18), '5_washroom': ((14.8, 17.75, 5.6), (18.1, 21.9, 2.8), 16), '6_plan': ((21.5, 11, 110), (21.5, 11, 0), 50), '7_wardrobe': ((1.0, 15.0, 5.7), (9.4, 23.4, 3.0), 18)}
+CAMS = {'33_loft_cupboard': ((24.6, 16.7, 5.2), (25.3, 25.0, 6.1), 17), '30_switch_board': ((25.6, 17.4, 5.3), (30.2, 19.6, 4.0), 20), '28_shower': ((23.0, 11.7, 5.7), (28.2, 12.5, 3.4), 17), '27_neighbour_veranda': ((57.5, 27.0, 6.2), (41, 38.5, 2.6), 20), '25_terrace': ((5.6, 3.4, 15.4), (19.5, 21.5, 11.2), 20), '22_tv_wall': ((41.9, 1.2, 5.6), (38.6, 14.5, 3.5), 18), '19_street': ((82, -20, 17), (42, 13, 9), 24), '20_open_parking': ((57.6, 8.5, 6.0), (46.6, 20.6, 2.6), 22), '21_side_gap': ((57, -15, 5.6), (44, 14, 9), 20), '1_overview': ((74, -44, 62), (22, 9.5, 0), 38), '8_family_hall': ((36.0, 11.9, 5.6), (39.4, 1.6, 1.9), 17), '9_kitchen': ((33.6, 9.7, 5.7), (24.5, 2.6, 3.0), 17), '18_pooja_ghar': ((32.3, 9.8, 5.3), (32.2, 0, 4.4), 21), '10_parents_bedroom': ((29.6, 18.4, 5.6), (22.0, 23.2, 2.2), 17), '14_parents_bath': ((30.05, 12.0, 5.6), (22.5, 12.25, 2.4), 16), '26_washing_machine': ((25.9, 12.1, 5.3), (21.0, 12.2, 2.5), 17), '32_washbasin': ((33.75, 16.2, 5.5), (30.9, 20.0, 3.2), 18), '15_toilet': ((32.2, 20.9, 5.6), (32.45, 25.2, 1.5), 17), '16_passage': ((46.6, -3.4, 5.4), (20, -2.4, 0.4), 25), '17_corridor': ((32.0, 3.6, 5.6), (32.6, 18, 3.6), 17), '11_void': ((15.2, 13.6, 5.4), (20.6, 9.6, 3.0), 16), '12_parking': ((57.4, 11.0, 6.4), (42, 19.6, 2.6), 24), '13_garden': ((2.8, 1.2, 5.6), (-8.5, 18, 2.4), 19), '2_workstation': ((11.6, 5.4, 5.3), (7.2, 14.2, 3.9), 17), '23_sofa_bed': ((11.9, 12.4, 6.2), (7.2, 3.6, 1.6), 17), '24_from_sofa': ((7.45, .9, 4.0), (7.3, 14.7, 3.9), 18), '3_hall': ((13.1, 13.6, 5.6), (6.4, 3.4, 2.1), 18), '4_bedroom': ((13.6, 22.6, 5.7), (6.6, 16.4, 2.0), 17), '5_washroom': ((14.8, 17.75, 5.6), (18.1, 21.9, 2.8), 16), '6_plan': ((21.5, 11, 110), (21.5, 11, 0), 50), '7_wardrobe': ((10.4, 16.0, 5.6), (10.6, 24.6, 3.6), 17)}
 for n, (p, t, l) in CAMS.items():
     c = bpy.data.cameras.new(n); c.lens = l; c.clip_start = .02; o = bpy.data.objects.new(n, c); o.location = Vector(p)*F; cur.objects.link(o)
     o.rotation_euler = (0, 0, 0) if 'plan' in n else (Vector(t)-Vector(p)).to_track_quat('-Z', 'Y').to_euler()
